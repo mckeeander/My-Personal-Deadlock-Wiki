@@ -1133,7 +1133,7 @@ body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.sbk{transition:none}}
 .hnavrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)} /* the page's navigation, set apart from the hero */.hnavrow .back{margin:0}
 .hlks{display:flex;gap:6px}.hlks .hlk{width:46px;height:37px;padding:0;border-radius:999px}.hlks .hlk span{display:none}.hlk{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 4px;line-height:1;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--dim);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}.hlk svg{width:16px;height:16px;flex:none;color:var(--gold);display:block}.hlk span{display:block;line-height:16px}.hlk:active,.hlk.on{border-color:var(--gold)}.hlk{transition:border-color .25s ease}.hlk:active{transition:none}
-.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.ssnote{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.45}.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .scsm span{display:block;margin-bottom:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .sctl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px} /* each tile as wide as its name or value */.sctb.odd{border-color:var(--c)!important;color:var(--c)} /* this hero is the one exception */
 .sctb{border:1px dashed #3d3450;border-radius:9px;padding:6px 10px;min-width:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3227,7 +3227,14 @@ var BOON_SLIDE = { // stats whose pop-up has a boon slider and every hero's line
   "wep|Damage per second": { name: "DPS", per: function () { return dpsGrowthPool(); } },
   "vit|Health": { name: "Health", per: function () { return boonPool()["vit|Health"] || []; } },
   "wep|Bullet damage": { name: "Bullet damage", per: function () { return (boonPool()["wep|Bullet damage"] || []).map(function (b) { // per boon is per bullet; the stat is per shot, so a shotgun's pellets count
-    var w = state.byClass[(b.h.items || {}).weapon_primary], i = w && w.weapon_info; return { h: b.h, n: b.n * ((i && i.bullets) || 1) }; }); } } };
+    var w = state.byClass[(b.h.items || {}).weapon_primary], i = w && w.weapon_info; return { h: b.h, n: b.n * ((i && i.bullets) || 1) }; }); } },
+  "wep|Light melee": { name: "Light melee", per: function () { return (statPool()["wep|Light melee"] || []).map(function (x) { return { h: x.h, n: meleePerBoon(x.h, false) }; }); } },
+  "wep|Heavy melee": { name: "Heavy melee", per: function () { return (statPool()["wep|Heavy melee"] || []).map(function (x) { return { h: x.h, n: meleePerBoon(x.h, true) }; }); } } }; // heavy grows in proportion to its base, as in the boon preview
+function heroList(xs) { var n = xs.map(function (x) { return x.h.name; }).sort(); return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1]; }
+var STATNOTE = { // a line under the value in a stat's pop-up, where the name alone is easy to misread
+  "wep|Headshot bonus": function () { var cr = statPool()["vit|Crit reduction"] || []; return "Extra damage this hero\u2019s own headshots deal. It doesn\u2019t change how much headshots hurt them; that\u2019s Crit reduction" + (cr.length ? ", which only " + heroList(cr) + " have" : "") + "."; },
+  "vit|Crit reduction": function () { return "Less damage this hero takes from headshots. It doesn\u2019t change their own headshots; that\u2019s Headshot bonus."; } };
+function statNote(sk) { var f = STATNOTE[sk]; return f ? '<p class="ssnote">' + esc(f()) + "</p>" : ""; }
 var MAX_BOONS = 35; // one boon at each level from 2 to 36 (level_info)
 function dpsGrowthPool() { // how much DPS each boon adds, per hero: the boon's bullet damage times the gun's rate (DPS / bullet damage counts pellets and bursts)
   if (dpsGrowthPool.sig === state.sig && dpsGrowthPool.p) return dpsGrowthPool.p;
@@ -3294,11 +3301,11 @@ function statSheet(sk, title, sec) { // a pop-up for one stat: a big line from l
   var slider = atBoon ? '<div class="gslide ssb"><div class="gslh"><span>' + esc(slide.name) + ' at</span><b id="ssbn">0 boons</b></div><input type="range" id="ssbr" min="0" max="' + MAX_BOONS + '" step="1" value="0" aria-label="Boons"><div class="gsticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span></div></div>' : "";
   var cat = sk.indexOf("spi|") === 0 ? "spi" : sec ? (sec.classList.contains("vit") ? "vit" : sec.classList.contains("spi") ? "spi" : "wep") : "wep";
   if (xs.length < 2) { // only this hero has it
-    var one = '<div class="gsh ssh ' + cat + '"><div class="gcat2">' + esc(h.name) + "</div><h3>" + esc(boon ? r.l + " per boon" : sk.indexOf("spi|") === 0 && r.l !== "Spirit power" ? r.l + " per Spirit Power" : r.l) + '</h3><div class="ssv"><b>' + esc(fmt(xs[0].n)) + '</b></div><p class="ssame">Only ' + esc(xs[0].h.name) + " has this.</p></div>" + '<div class="gsbtns"><button class="ibtn" id="close">Close</button></div>';
+    var one = '<div class="gsh ssh ' + cat + '"><div class="gcat2">' + esc(h.name) + "</div><h3>" + esc(boon ? r.l + " per boon" : sk.indexOf("spi|") === 0 && r.l !== "Spirit power" ? r.l + " per Spirit Power" : r.l) + '</h3><div class="ssv"><b>' + esc(fmt(xs[0].n)) + '</b></div>' + statNote(sk) + '<p class="ssame">Only ' + esc(xs[0].h.name) + " has this.</p></div>" + '<div class="gsbtns"><button class="ibtn" id="close">Close</button></div>';
     ISTACK = []; FSTACK = []; clearTimeout(SWAPT); resetSwap(); $("sheetin").innerHTML = '<div class="swc">' + one + "</div>"; lockBody(); $("sheet").hidden = false; $("sheetin").scrollTop = 0; $("close").onclick = sinkSheet; return;
   }
   var html = '<div class="gsh ssh ' + cat + '"><div class="gcat2">' + esc(h.name) + "</div><h3>" + esc(boon ? r.l + " per boon" : sk.indexOf("spi|") === 0 && r.l !== "Spirit power" ? r.l + " per Spirit Power" : r.l) + "</h3>" +
-    '<div class="ssv"><b id="ssval">' + esc(me ? fmt(me.n) : "") + "</b>" + (lowb ? "<span>lower is better</span>" : "") + "</div>" +
+    '<div class="ssv"><b id="ssval">' + esc(me ? fmt(me.n) : "") + "</b>" + (lowb ? "<span>lower is better</span>" : "") + "</div>" + statNote(sk) +
     chart + slider + '<div class="ssl" id="ssline">' + cardLine(h, xs, me ? me.n : 0, { l: "" }, fmt) + "</div>" + // the note above already says lower is better
     '<ol class="ssx" id="sslist" style="--vw:' + vw() + '">' + list + "</ol></div>" + '<div class="gsbtns"><button class="ibtn" id="close">Close</button></div>';
   ISTACK = []; FSTACK = [];
