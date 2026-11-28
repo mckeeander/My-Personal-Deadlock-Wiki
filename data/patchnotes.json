@@ -2,6 +2,66 @@
  "source": "github.com/deadlock-wiki/deadlock-data (MIT)",
  "patches": [
   {
+   "date": "2026-11-27",
+   "title": "Minor Update - 11-27-2026",
+   "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852992007",
+   "general": [],
+   "items": [],
+   "heroes": [
+    {
+     "hero": "Apollo",
+     "hc": "hero_fencer",
+     "groups": [
+      {
+       "ability": "Riposte",
+       "ac": "ability_fencer_riposte",
+       "lines": [
+        "Now procs on melee hits",
+        "Cooldown reduced from 22s to 20s",
+        "T2 debuff duration increased from +1s to +1.25s"
+       ]
+      }
+     ]
+    },
+    {
+     "hero": "Baba",
+     "hc": "hero_baba",
+     "groups": [
+      {
+       "label": "Stats",
+       "lines": [
+        "Base bullet resistance increased from -7% to -4%"
+       ]
+      },
+      {
+       "ability": "Threadsap",
+       "ac": "ability_baba_bubbling_brew",
+       "lines": [
+        "Cooldown reduced from 28s to 26s",
+        "Spirit Damage Per Bullet increased from 12 + 0.26 to 18 + 0.3"
+       ]
+      },
+      {
+       "ability": "Granny Long Legs",
+       "ac": "ability_baba_bench_run",
+       "lines": [
+        "Cooldown reduced from 32s to 30s",
+        "Heavy Melee now takes 0.1s less time to play out",
+        "Heavy Melee spirit damage scaling increased from 0.6 to 0.9"
+       ]
+      },
+      {
+       "ability": "Feed The Birds",
+       "ac": "ability_baba_ultimate_2",
+       "lines": [
+        "T1 increased from +4m Cast Range to +5m"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-11-26",
    "title": "Minor Update - 11-26-2026",
    "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852986472",
