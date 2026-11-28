@@ -1194,9 +1194,11 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .stat.scaled.s-bn b,.minor .scaled.s-bn > b{color:#c4dcff}.stat.scaled.s-bn{background-image:linear-gradient(to top,rgba(106,166,255,.16),transparent 60%)}
 .stat.scaled.btile b{color:#c4dcff}.stat.scaled.btile{background-image:linear-gradient(to top,rgba(106,166,255,.2),transparent 60%)} /* the glow follows the card's own colour when it has one: a barrier stays blue, a heal green, weapon damage orange, whatever it scales with */
 .stat.scaled.htile b{color:#cdf2c9}.stat.scaled.htile{background-image:linear-gradient(to top,rgba(111,197,109,.2),transparent 60%)}
+.stat.scaled.big:not(.wtile):not(.htile):not(.btile):not(.ptile) b{color:#d6c2ff}.stat.scaled.big:not(.wtile):not(.htile):not(.btile):not(.ptile){background-image:linear-gradient(to top,rgba(181,131,240,.18),transparent 60%)} /* a spirit-damage card stays purple even when weapon damage raised it (Kinetic Carbine) */
 .stat.scaled.wtile b{color:#ffd9a8}.stat.scaled.wtile{background-image:linear-gradient(to top,rgba(232,162,74,.2),transparent 60%)}
 .minor .scaled.s-sp > b{color:#c4a2ff}.minor .scaled.s-wp > b{color:#ffc985}.minor .scaled.s-bn > b{color:#9fc4ff} /* small stats: a stronger shade, their numbers are cream rather than white */
-.bstip{position:fixed;z-index:30;background:#2f2840;color:var(--fg);border:1px solid #5a4d73;border-radius:8px;padding:6px 11px;font-size:12.5px;line-height:1.35;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5);pointer-events:none;animation:tipfade .15s ease-out both}
+.bstip{position:fixed;z-index:30;background:#2f2840;color:var(--fg);border:1px solid #5a4d73;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5);pointer-events:none;animation:tipin .15s ease-out both} /* the chip tooltip's look */
+.bstip::after{content:"";position:absolute;bottom:-5px;left:var(--ax,50%);width:8px;height:8px;margin-left:-4px;background:#2f2840;border-right:1px solid #5a4d73;border-bottom:1px solid #5a4d73;transform:rotate(45deg)}
 .bstip b{font-weight:700}.bstip .sp{color:var(--spirit)}.bstip .wp{color:var(--weapon)}.bstip .bn{color:#6AA6FF}.bstip .dv{color:var(--dim);margin:0 5px}
 .bpvsep{height:1px;margin:18px -2px 2px;background:rgba(255,255,255,.07)} /* between the boon slider and the investment sliders (none between two investment sliders) */
 .bpvr{--ssc:#6AA6FF}
@@ -1706,7 +1708,7 @@ function propRec0(it, key) {
     if (sk.kind === "melee" && Math.abs(parseFloat(p0.value)) < 0.05) { // pure melee scaling: the game shows hero melee damage x rate (plus any flat damage a tier adds)
       var ss = CTX.hero.starting_stats || {}, mm = ss[/Heavy/.test(sk.sub) ? "heavy_melee_damage" : "light_melee_damage"];
       if (mm && mm.value != null) { nv = (mm.value + (CTX.boons || 0) * meleePerBoon(CTX.hero, /Heavy/.test(sk.sub))) * sk.rate + (n >= 0.05 ? n : 0); if (CTX.boons) LAST_D = { d: (CTX.boons * meleePerBoon(CTX.hero, /Heavy/.test(sk.sub))) * sk.rate, kind: "weapon" }; }
-    } else if (cn === "scale_function_kinetic_carbine_damage" && CTX.bullet && sk.kind === "weapon") { nv = n * CTX.bullet * sk.rate; var b0 = bulletOf(CTX.hero); if (CTX.bullet !== b0) LAST_D = { d: n * (CTX.bullet - b0) * sk.rate, kind: "weapon" }; }
+    } else if (cn === "scale_function_kinetic_carbine_damage" && CTX.bullet && sk.kind === "weapon") { nv = n * CTX.bullet * sk.rate; sk = { kind: sk.kind, rate: n * sk.rate, sub: sk.sub }; /* the tag shows the whole multiple of bullet damage (5 x 2.1 = x10.5), so weapon damage's effect reads straight off it */ var b0 = bulletOf(CTX.hero); if (CTX.bullet !== b0) LAST_D = { d: (CTX.bullet - b0) * sk.rate, kind: "weapon" }; } /* sk.rate is already the whole multiple here */
     else if ((CTX.boons || CTX.spx || CTX.wpp) && n !== 0 && (sk.kind === "spirit" || sk.kind === "boons" || (sk.kind === "weapon" && CTX.wpp))) { // boon preview: what boons and investment add (spirit power from boons and spirit investment; weapon damage % on weapon-scaled stats)
       var unit = String(p.value).replace(/^\s*[-+]?[\d.]+/, "");
       nv = sk.kind === "weapon" ? n * (1 + sk.rate * CTX.wpp / 100) : n + sk.rate * (sk.kind === "spirit" ? CTX.boons * spPerBoon(CTX.hero) + CTX.spx : CTX.boons);
@@ -6707,8 +6709,8 @@ document.addEventListener("click", function (e) { // tap a tinted value: its bas
   bsTipOff(); if (!el || el === was) return;
   var bse = el.querySelector(".bse"); if (!bse) return;
   var d = document.createElement("div"); d.className = "bstip"; d.innerHTML = "Base <b>" + esc(bse.textContent) + "</b>"; document.body.appendChild(d); window._bsEl = el;
-  var r = (el.querySelector("b") || el).getBoundingClientRect(), w = d.offsetWidth;
-  d.style.left = Math.max(8, Math.min((r.left + r.right) / 2 - w / 2, window.innerWidth - w - 8)) + "px"; d.style.top = Math.max(8, r.top - d.offsetHeight - 10) + "px";
+  var r = (el.querySelector("b") || el).getBoundingClientRect(), w = d.offsetWidth, mid = (r.left + r.right) / 2, lx = Math.max(8, Math.min(mid - w / 2, window.innerWidth - w - 8));
+  d.style.left = lx + "px"; d.style.top = Math.max(8, r.top - d.offsetHeight - 9) + "px"; d.style.setProperty("--ax", Math.max(12, Math.min(w - 12, mid - lx)) + "px"); // the caret points at the number
   clearTimeout(window._bsT); window._bsT = setTimeout(bsTipOff, 3200);
 });
 window.addEventListener("scroll", bsTipOff, { passive: true });
