@@ -1223,21 +1223,21 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .bpvs .gslh .lb{display:flex;gap:5px;align-items:baseline}.bpvs .gslh .lb .pr{color:var(--fg)}.bpvs .gslh .lb .bn2{color:var(--fg)}.bpvs .gslh .lb .s2{color:var(--spirit)}.bpvs .gslh .lb .w2{color:var(--weapon)}.bpvs .gslh .lb .dv{color:var(--dim);font-weight:400}.bpvs .gslh .bn2{color:var(--fg)}
 
 /* the weapon's banner: the gun large on a warm glow, its name and tags over the left side; DPS and its growth as two joined cards under it */
-.wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(70% 95% at 74% 48%,color-mix(in srgb,var(--weapon) 30%,transparent) 0,transparent 72%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
+.wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(85% 115% at 74% 48%,color-mix(in srgb,var(--weapon) 36%,transparent) 0,transparent 74%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
 .wpc .wban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.4) 0,rgba(12,9,6,.12) 45%,transparent 65%);pointer-events:none}
 .wpc .wban .wimg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:70%;display:flex;justify-content:flex-end}
-.wpc .wban .wimg img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.wpc .wban .wimg img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}.wpc .wban.cut .wimg{top:auto;bottom:-1px;transform:none;width:78%;right:-4%}.wpc .wban.cut .wimg img{max-height:none;filter:drop-shadow(-6px 0 16px rgba(0,0,0,.55))} /* cut off at the bottom: it stands on the edge instead of floating */
 .wpc .wban .wttl{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:156px;max-width:62%;padding:14px 12px 13px 14px;text-align:left!important}
 .wpc .wban h3{font-size:23px;line-height:1.08;margin:0 0 9px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .wpc .wban .wtags{justify-content:flex-start!important;margin:0;gap:5px}
-.wpc .wban .wtags{gap:7px}.wpc .wban .wtags .chip{background:color-mix(in srgb,var(--weapon) 78%,#3a2410);border:0;color:#1c1209;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;padding:4px 8px;border-radius:2px;box-shadow:2px 3px 0 rgba(0,0,0,.55)}.wpc .wban .wtags .chip:nth-child(3n+1){transform:rotate(-2deg)}.wpc .wban .wtags .chip:nth-child(3n+2){transform:rotate(1.5deg)}.wpc .wban .wtags .chip:nth-child(3n){transform:rotate(-1deg)} /* like the hero card: stuck-on labels, each tilted a little */
+.wpc .wban .wtags{gap:6px}.wpc .wban .wtags .chip{background:color-mix(in srgb,var(--weapon) 78%,#3a2410);border:0;color:#1c1209;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:9px;padding:3px 6px;border-radius:2px;box-shadow:2px 2px 0 color-mix(in srgb,var(--weapon) 38%,#3b2a1a)}.wpc .wban .wtags .chip:nth-child(3n+1){transform:rotate(-2deg)}.wpc .wban .wtags .chip:nth-child(3n+2){transform:rotate(1.5deg)}.wpc .wban .wtags .chip:nth-child(3n){transform:rotate(-1deg)} /* like the hero card: stuck-on labels, each tilted a little */
 .wpc .wban .wdps1{justify-content:flex-start!important;margin-top:8px}
-.wpc .wdpair{margin:10px 0 2px;border-color:#4a3a2c;background:var(--panel);--c:var(--weapon)}.wpc .wdpair > .scd + .scd{border-left-color:#4a3a2c}.wpc .wdpair.one{grid-template-columns:1fr}.wpc .wdpair .sch{flex-wrap:wrap;row-gap:2px}.wpc .wdpair .sch b{order:3;width:100%;font-size:22px;margin-top:3px} /* the value under its label, like the bullet card */
+.wpc .wdpair{margin:10px 0 2px;border-color:#4a3a2c;background:var(--panel);--c:var(--weapon)}.wpc .wdpair > .scd + .scd{border-left-color:#4a3a2c}.wpc .wdpair.one{grid-template-columns:1fr}.wpc .wdpair > .scd{padding-left:12px;padding-right:11px}.wpc .wdpair .sch{flex-wrap:nowrap;gap:5px}.wpc .wdpair .sch b{order:0;width:auto;margin:0 0 0 auto;font-size:17px}.wpc .wdpair .sct{flex:1;letter-spacing:.03em}@media (max-width:370px){.wpc .wdpair .sch b{font-size:15px}.wpc .wdpair .sct{font-size:10px;letter-spacing:.02em}.wpc .wdpair .sch > svg{display:none}}
 
 /* the boon preview: each slider resets on its own with the × at the end of its line */
 #bpvbox .bpvsw{margin-right:30px}#bpvbox .bpvlb{margin-right:30px}
-.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
-.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;pointer-events:none}.bpvx:active{background:rgba(255,255,255,.12)}
+.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s ease,transform .3s ease}.bpvx svg{transition:transform .3s ease}
+.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.off svg{transform:rotate(-90deg)}.bpvs .gslh .rgt{transition:opacity .25s ease}.bpvs .gslh .rgt.gz{opacity:0}@media (prefers-reduced-motion:reduce){.bpvx,.bpvx svg,.bpvs .gslh .rgt{transition:none}}.bpvx:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body class="boot">
@@ -2832,6 +2832,15 @@ function setForm(on, keepEl) { // keep the tapped switch where it is on screen w
 var NOGUN = { citadel_weapon_werewolf_claws: 1 };
 var WNAME = { citadel_weapon_werewolf_claws: "Loose Muzzle" }; // the game file still calls it Lycan Claws; in game it's Loose Muzzle
 function ordinal(n) { var t = n % 100, u = n % 10; return n + (t >= 11 && t <= 13 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); }
+var GUNCUT = {}; // per picture: true when it runs off its bottom edge (a hard cut, not a fade)
+function gunCut(src) { // looks once at the picture's bottom row; the banner moves the picture down to meet it
+  GUNCUT[src] = false; var im = new Image(); im.crossOrigin = "anonymous";
+  im.onload = function () { try { var c = document.createElement("canvas"), W = c.width = im.naturalWidth, H = c.height = im.naturalHeight, x = c.getContext("2d"); x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, H - 1, W, 1).data, n = 0; for (var i = 3; i < d.length; i += 4) if (d[i] > 200) n++;
+    GUNCUT[src] = n > 15; if (GUNCUT[src]) Array.prototype.forEach.call(document.querySelectorAll(".wban"), function (b) { if (b.getAttribute("data-gsrc") === src) b.classList.add("cut"); });
+  } catch (e) {} };
+  im.src = src;
+}
 function dpsPair(h, dps) { // the weapon's DPS and DPS per boon, side by side like a stat and its growth
   var dp = statPool()["wep|Damage per second"] || [], me = dp.filter(function (x) { return x.h === h; })[0], gp = dpsGrowthPool(), mg = gp.filter(function (x) { return x.h === h; })[0];
   if (!me) return "";
@@ -2916,8 +2925,8 @@ function weaponCard(h, alt) { // alt: a second weapon the hero swaps to (Silver'
         '<div class="wfax">' + (showStart ? '<span style="left:' + (s0 / mx * 100).toFixed(1) + '%">full to ' + meters(i.damage_falloff_start_range) + "</span>" : "") + '<span class="fe">' + (!showStart && !flat && !nofall && !(cm && s0 >= cm) ? "full to " + meters(i.damage_falloff_start_range) + ", " : "") + endTxt + "</span></div></div>";
     }
     var cl2 = cn ? '<div class="wrow"><span class="wrl2">Clip <b class="wcn">' + cn + '</b></span><span class="wclip wfill" style="grid-template-columns:repeat(' + Math.min(cn, 60) + ',1fr);gap:' + (cn > 40 ? 1 : cn > 20 ? 2 : 3) + 'px">' + new Array(Math.min(cn, 60) + 1).join("<i></i>") + "</span>" + (crl ? "<em><b>" + esc(crl) + "</b> reload</em>" : "") + "</div>" : ""; // the clip size with its label, the reload on its own
-    var pair = dps && !alt ? dpsPair(h, dps) : ""; // DPS and its growth per boon: two cards joined, each opening its own pop-up
-    return '<section class="wpn wpc"><div class="wph wban">' + '<div class="wimg">' + imgTag(alt ? itemImg(w) : (gunImg(h) || itemImg(w))) + '</div><div class="wttl"><h3>' + esc(title) + "</h3>" + (attrs ? '<div class="wtags">' + attrs + "</div>" : "") +
+    var pair = dps && !alt ? dpsPair(h, dps) : "", gsrc = alt ? itemImg(w) : (gunImg(h) || itemImg(w)), cut = GUNCUT[gsrc]; if (cut == null && gsrc) gunCut(gsrc); // DPS and its growth per boon: two cards joined, each opening its own pop-up
+    return '<section class="wpn wpc"><div class="wph wban' + (cut ? " cut" : "") + '" data-gsrc="' + esc(gsrc) + '">' + '<div class="wimg">' + imgTag(alt ? itemImg(w) : (gunImg(h) || itemImg(w))) + '</div><div class="wttl"><h3>' + esc(title) + "</h3>" + (attrs ? '<div class="wtags">' + attrs + "</div>" : "") +
       (dps && !pair ? '<div class="wdps1">' + siIcon("dmg") + "<b>" + fmtNum(Math.round(dps)) + "</b> DPS</div>" : "") + "</div></div>" + pair + fo2 + cl2 + notesBlock(wa) + "</section>" + cmp;
   }
   return '<section class="wpn"><h3>' + esc(title) + "</h3>" + (attrs ? '<div class="wtags">' + attrs + "</div>" : "") +
@@ -3271,7 +3280,7 @@ function sameSheet(t) { // a stat every hero shares: the value and a line saying
     slideForward(function () { state.from = null; renderHero(to); showBack(fromHero, fromY, { same: label }); setTimeout(function () { openSameOn(label); }, 200); });
   }; });
 }
-var BUCKET = { "wep|Damage per second": 10, "wep|DPS per boon": 0.5, "boon|vit|Health": 5, "wep|Bullet velocity": 100, "wep|Bullets per sec": 1, "wep|Reload time": 0.25,
+var BUCKET = { "wep|Damage per second": 10, "wep|DPS per boon": 0.5, "boon|vit|Health": 5, "wep|Bullet velocity": 100, "wep|Bullets per sec": 2, "wep|Reload time": 0.25,
   "wep|Ammo": 5, "wep|Bullet damage": 2.5, "boon|wep|Bullet damage": 0.1 }; // stats whose ranked list groups heroes by range (this wide) rather than by exact value
 var BOON_SLIDE = { // stats whose pop-up has a boon slider and every hero's line from 0 to 35 boons: what one boon adds, per hero
   "wep|Damage per second": { name: "DPS", per: function () { return dpsGrowthPool(); } },
@@ -3316,6 +3325,13 @@ function growthChart(box, h, xs0, per, b, pick, fmt) { // every hero's DPS from 
   var n = $("ssgn"); if (n) n.innerHTML = pkL ? '<span class="sgn">' + esc(pkL.h.name) + " " + esc(fmt(Math.round((pkL.a + b * pkL.s) * 10) / 10)) + "</span>" : ""; // a tapped line: its hero, at the slider's boons
   box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + o + "</svg>";
 }
+var LINEALL = { "vit|Dash speed": 1 }; // pop-up lines that label every value, not just the ends
+function popLine(h, xs, v, fmt, lowb, sk) { // a pop-up's lowest-to-highest line, with "Lower is better" under it where that holds
+  var ln = cardLine(h, xs, v, { l: "" }, fmt);
+  if (LINEALL[sk]) { var ts = []; xs.forEach(function (x) { if (ts.indexOf(x.n) < 0) ts.push(x.n); }); ts.sort(function (a, b) { return a - b; }); var lo = ts[0], hi = ts[ts.length - 1];
+    ln = ln.replace(/<span class="rkl">[\s\S]*$/, "") + '<div class="ssgl">' + ts.map(function (t, i) { return '<span style="left:' + (hi > lo ? 4 + 92 * (t - lo) / (hi - lo) : 50).toFixed(2) + '%"' + (!i ? ' class="a0"' : i === ts.length - 1 ? ' class="a1"' : "") + ">" + esc(fmt(t)) + "</span>"; }).join("") + "</div>"; }
+  return ln + (lowb ? '<div class="ssglb">Lower is better</div>' : "");
+}
 function statSheet(sk, title, sec) { // a pop-up for one stat: a big line from lowest to highest, then every hero in order, this one picked out
   var h = state.heroes.filter(function (x) { return x.class_name === state.hero; })[0]; if (!h) return;
   var growth = sk === "wep|DPS per boon", boon = sk.indexOf("boon|") === 0, key = boon ? sk.slice(5) : sk, r = growth ? (dpsGrowthPool()[0] || null) : (statPool()[key] || [])[0], xs;
@@ -3352,8 +3368,8 @@ function statSheet(sk, title, sec) { // a pop-up for one stat: a big line from l
     ISTACK = []; FSTACK = []; clearTimeout(SWAPT); resetSwap(); $("sheetin").innerHTML = '<div class="swc">' + one + "</div>"; lockBody(); $("sheet").hidden = false; $("sheetin").scrollTop = 0; $("close").onclick = sinkSheet; return;
   }
   var html = '<div class="gsh ssh ' + cat + '"><div class="gcat2">' + esc(h.name) + "</div><h3>" + esc(boon ? r.l + " per boon" : sk.indexOf("spi|") === 0 && r.l !== "Spirit power" ? r.l + " per Spirit Power" : r.l) + "</h3>" +
-    '<div class="ssv"><b id="ssval">' + esc(me ? fmt(me.n) : "") + "</b>" + (lowb ? "<span>lower is better</span>" : "") + "</div>" + statNote(sk) +
-    chart + slider + '<div class="ssl" id="ssline">' + cardLine(h, xs, me ? me.n : 0, { l: "" }, fmt) + "</div>" + // the note above already says lower is better
+    '<div class="ssv"><b id="ssval">' + esc(me ? fmt(me.n) : "") + "</b></div>" + statNote(sk) +
+    chart + slider + '<div class="ssl" id="ssline">' + popLine(h, xs, me ? me.n : 0, fmt, lowb, sk) + "</div>" + // the note above already says lower is better
     '<ol class="ssx" id="sslist" style="--vw:' + vw() + '">' + list + "</ol></div>" + '<div class="gsbtns"><button class="ibtn" id="close">Close</button></div>';
   ISTACK = []; FSTACK = [];
   clearTimeout(SWAPT); resetSwap(); $("sheetin").innerHTML = '<div class="swc">' + html + "</div>"; lockBody(); $("sheet").hidden = false; $("sheetin").scrollTop = 0;
@@ -3372,7 +3388,7 @@ function statSheet(sk, title, sec) { // a pop-up for one stat: a big line from l
   if (atBoon) $("ssbr").oninput = function () { // drag: every hero's DPS after that many boons; the line and the ranking follow
     var b = +this.value; gb = b; atBoonMoved = b > 0; gdraw(); $("ssbn").textContent = b + (b === 1 ? " boon" : " boons"); this.style.setProperty("--p", (b / MAX_BOONS * 100) + "%");
     var xb = xs0.map(function (x) { return { h: x.h, n: Math.round((x.n + b * (per[x.h.class_name] || 0)) * 10) / 10, r: x.r }; });
-    build(xb); $("ssval").textContent = me ? fmt(me.n) : ""; $("ssline").innerHTML = cardLine(h, xb, me ? me.n : 0, { l: "" }, fmt);
+    build(xb); $("ssval").textContent = me ? fmt(me.n) : ""; $("ssline").innerHTML = popLine(h, xb, me ? me.n : 0, fmt, lowb, sk);
     var ol = $("sslist"); ol.innerHTML = list; ol.style.setProperty("--vw", vw()); bindRh();
   };
   function bindRh() {
@@ -6776,6 +6792,12 @@ function bpvSlider(h) {
 }
 function bpvCtx(h) { var w = bpvInv(h, "weapon"), sp = bpvInv(h, "spirit"); return { boons: BOONS_PAGE, wpp: w ? w.bonus : 0, spx: sp ? sp.bonus : 0 }; }
 var BPV_RAF = 0;
+function bpvFade(el, html) { // fades only when the text appears or disappears; a change of number swaps in place
+  if (!el) return; clearTimeout(el._ft);
+  if (!html) { if (el.innerHTML && !el.classList.contains("gz")) { el.classList.add("gz"); el._ft = setTimeout(function () { el.innerHTML = ""; }, 260); } return; }
+  var fresh = !el.innerHTML || el.classList.contains("gz"); el.innerHTML = html;
+  if (fresh) { el.classList.add("gz"); void el.offsetWidth; el.classList.remove("gz"); }
+}
 function bpvPage() { // the page's cards at the slider's boons and the picked investment; the box's labels follow (its controls stay, so a drag isn't cut off)
   if (BPV_RAF) return;
   BPV_RAF = requestAnimationFrame(function () {
@@ -6787,8 +6809,8 @@ function bpvPage() { // the page's cards at the slider's boons and the picked in
     var tr = $("bpvtr"), bw = tr.parentNode; tr.value = BOONS_PAGE; bw.style.setProperty("--p", (BOONS_PAGE / MAX_BOONS * 100) + "%");
     Array.prototype.forEach.call(bw.querySelectorAll(".dt"), function (d) { d.classList.toggle("got", +d.getAttribute("data-dk") < BOONS_PAGE); });
     Array.prototype.forEach.call(box.querySelectorAll(".bpvx"), function (x) { var k = x.getAttribute("data-bpvx"); x.classList.toggle("off", k === "boons" ? !BOONS_PAGE : BPV_INV[k] < 0); });
-    box.querySelector("[data-bpvbl]").textContent = bpvBoonLbl(h); box.querySelector("[data-bpvbr]").innerHTML = bpvBoonGain(h);
-    Array.prototype.forEach.call(box.querySelectorAll(".bpvs.sp,.bpvs.wp"), function (e) { var sl = e.classList.contains("wp") ? "weapon" : "spirit"; e.querySelector("[data-bpvl]").textContent = bpvCur(h, sl); e.querySelector("[data-bpvr]").innerHTML = bpvGain(h, sl); });
+    box.querySelector("[data-bpvbl]").textContent = bpvBoonLbl(h); bpvFade(box.querySelector("[data-bpvbr]"), bpvBoonGain(h));
+    Array.prototype.forEach.call(box.querySelectorAll(".bpvs.sp,.bpvs.wp"), function (e) { var sl = e.classList.contains("wp") ? "weapon" : "spirit"; e.querySelector("[data-bpvl]").textContent = bpvCur(h, sl); bpvFade(e.querySelector("[data-bpvr]"), bpvGain(h, sl)); });
     Array.prototype.forEach.call(box.querySelectorAll("[data-bpvsl]"), function (e) { var slot = e.getAttribute("data-bpvsl"), v = BPV_INV[slot] + 1, st = bpvStops(h, slot), w = e.parentNode;
       if (document.activeElement !== e) e.value = Math.round(st[v] * 1000); w.style.setProperty("--p", (st[v] * 100).toFixed(2) + "%");
       Array.prototype.forEach.call(w.querySelectorAll(".dt"), function (d) { d.classList.toggle("got", +d.getAttribute("data-dk") <= v); }); });
