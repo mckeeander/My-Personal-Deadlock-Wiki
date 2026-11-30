@@ -407,11 +407,8 @@ details.notes > summary + *{margin-top:2px} /* content starts the same distance 
 .wpn{text-align:center}
 .wpn h3{margin:2px 0 8px;font-size:22px;font-family:var(--disp);letter-spacing:.03em}
 .wtags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.wdps1[data-sk]{cursor:pointer;-webkit-tap-highlight-color:transparent}.wdps1{margin:14px 0 4px;font-size:16px;color:var(--dim)}
+.wdps1{margin:14px 0 4px;font-size:16px;color:var(--dim)}
 .wdps1 b{font-size:20px;color:var(--fg);margin-right:3px}
-.wpb{display:block;font-size:12px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}.wrank.wgrow{margin-top:2px;padding:2px 0}.wrank.wgrow .wpb{margin:0}.wpc .wph .wpb{text-align:center}
-.wrank{display:block;width:100%;max-width:130px;margin:6px auto 0;padding:4px 0;background:none;border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;--c:var(--weapon)}
-.wrank .trk{height:10px}.wrank .trk::before{top:4px;height:1.5px;opacity:.7}.wrank .trk i{top:3.25px;width:3.5px;height:3.5px;margin-left:-1.75px;opacity:.55}.wrank .trk b{top:0;width:10px;height:10px;margin-left:-5px;border-width:1.5px}.wrank .rkl{display:none}
 .wdps1 .si{height:1.3em;width:1.3em;vertical-align:-.3em;margin-right:6px;color:var(--weapon)}
 .wimg img{width:100%;max-width:240px;height:150px;object-fit:contain}
 .fr{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px}
@@ -1236,8 +1233,8 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 
 /* the boon preview: each slider resets on its own with the × at the end of its line */
 #bpvbox .bpvsw{margin-right:30px}#bpvbox .bpvlb{margin-right:30px}
-.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1}
-.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.goff{animation:bxoff .45s ease both}.bpvx.gon{animation:bxon .45s ease both}@keyframes bxoff{from{opacity:1;transform:none}to{opacity:.45;transform:scale(.86)}}@keyframes bxon{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
+.bpvx{position:absolute;right:-28px;top:14px;width:24px;height:24px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1}
+.bpvs.bn .bpvx{top:4px}.bpvx svg{width:11px;height:11px}.bpvx.off{opacity:.45;pointer-events:none}.bpvx.goff{animation:bxoff .68s ease both}.bpvx.gon{animation:bxon .68s ease both}@keyframes bxoff{from{opacity:1}to{opacity:.45}}@keyframes bxon{from{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body class="boot">
@@ -2849,16 +2846,6 @@ function dpsPair(h, dps) { // the weapon's DPS and DPS per boon, side by side li
   var c2 = mg && gp.length > 1 ? '<div class="scd boon cmp" data-sk="wep|DPS per boon" data-st="DPS per boon"><div class="sch">' + GROW + '<span class="sct">Per boon</span><b>+' + mg.n.toFixed(2) + "</b></div>" + cardLine(h, gp, mg.n, mg.r, function (x) { return sfmt(x, mg.r); }) + "</div>" : "";
   return '<div class="jn wdpair' + (c2 ? "" : " one") + '">' + c1 + c2 + "</div>";
 }
-function dpsPerBoon(h) { // DPS added per boon, with its own comparison line; tap for every hero's growth (the first line's sheet has a boon slider)
-  var xs = dpsGrowthPool(), me = xs.filter(function (x) { return x.h === h; })[0]; if (!me || xs.length < 2) return "";
-  var place = 1 + xs.filter(function (x) { return x.n > me.n; }).length, r = me.r;
-  return '<button class="wrank wgrow" data-sk="wep|DPS per boon" aria-label="DPS per boon: ' + ordinal(place) + " of " + xs.length + ' heroes. Show every hero"><span class="wpb">+' + me.n.toFixed(2) + " DPS per boon</span></button>";
-}
-function dpsRank(h) { // where this hero's weapon DPS ranks among every hero (heroes on the same DPS share a place); tap for the full list, as on the stat cards
-  var xs = statPool()["wep|Damage per second"] || [], me = xs.filter(function (x) { return x.h === h; })[0]; if (!me || xs.length < 2) return "";
-  var place = 1 + xs.filter(function (x) { return x.n > me.n; }).length, r = me.r; // a lowest-to-highest line like the stat cards' (the rank-as-text version: commit d5b1f3f)
-  return '<button class="wrank" data-sk="wep|Damage per second" aria-label="Weapon DPS: ' + ordinal(place) + " of " + xs.length + ' heroes. Show every hero">' + cardLine(h, xs, me.n, r, function (x) { return sfmt(x, r); }) + "</button>";
-}
 function weaponCard(h, alt) { // alt: a second weapon the hero swaps to (Silver's claws, Venator's crossbow)
   var w = alt || state.byClass[(h.items || {}).weapon_primary];
   if (!w || !w.weapon_info) return "";
@@ -3244,7 +3231,6 @@ function catCards(h, c0, opt) { // one category's cards; opt.noviz leaves out th
     return '<section class="scs ' + c[0] + '"><div class="scbox">' + (c[1] ? "<h4>" + c[1] + "</h4>" : "") + body + foot + "</div></section>"; // the title inside the section's box
   }).join("");
 }
-document.addEventListener("click", function (e) { var w = e.target.closest ? e.target.closest(".wrank[data-sk], .wdps1[data-sk]") : null; if (w) statSheet(w.getAttribute("data-sk"), w.getAttribute("data-sk") === "wep|DPS per boon" ? "DPS per boon" : "Damage per second", null); }); // the DPS line and the per-boon line under the weapon's name
 document.addEventListener("click", function (e) { var c = e.target.closest ? e.target.closest(".scd.cmp[data-sk]") : null; if (c && !e.target.closest("a,button")) statSheet(c.getAttribute("data-sk"), c.getAttribute("data-st"), c.closest(".scs")); }); // a stat card opens every hero's value for it
 document.addEventListener("click", function (e) { var t = e.target.closest ? e.target.closest(".sctb") : null; if (t) sameSheet(t); });
 function linkOdd(txt, t) { // each hero named in the note: bold with their picture; another hero's name opens their page with this same card up, this hero's own doesn't
@@ -3281,7 +3267,7 @@ function sameSheet(t) { // a stat every hero shares: the value and a line saying
     slideForward(function () { state.from = null; renderHero(to); showBack(fromHero, fromY, { same: label }); setTimeout(function () { openSameOn(label); }, 200); });
   }; });
 }
-var BUCKET = { "wep|Damage per second": 10, "wep|DPS per boon": 0.5, "boon|vit|Health": 5, "wep|Bullet velocity": 100, "wep|Shots per sec": 2, "wep|Reload time": 0.25,
+var BUCKET = { "wep|Damage per second": 10, "wep|DPS per boon": 0.5, "boon|vit|Health": 5, "wep|Bullet velocity": 100, "wep|Shots per sec": 1, "wep|Reload time": 0.25,
   "wep|Ammo": 5, "wep|Bullet damage": 2.5, "boon|wep|Bullet damage": 0.1 }; // stats whose ranked list groups heroes by range (this wide) rather than by exact value
 var BOON_SLIDE = { // stats whose pop-up has a boon slider and every hero's line from 0 to 35 boons: what one boon adds, per hero
   "wep|Damage per second": { name: "DPS", per: function () { return dpsGrowthPool(); } },
