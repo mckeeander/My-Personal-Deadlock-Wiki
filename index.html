@@ -2818,7 +2818,7 @@ function ordinal(n) { var t = n % 100, u = n % 10; return n + (t >= 11 && t <= 1
 function dpsPerBoon(h) { // DPS added per boon, with its own comparison line; tap for every hero's growth (the first line's sheet has a boon slider)
   var xs = dpsGrowthPool(), me = xs.filter(function (x) { return x.h === h; })[0]; if (!me || xs.length < 2) return "";
   var place = 1 + xs.filter(function (x) { return x.n > me.n; }).length, r = me.r;
-  return '<button class="wrank wgrow" data-sk="wep|DPS per boon" aria-label="DPS per boon: ' + ordinal(place) + " of " + xs.length + ' heroes. Show every hero"><span class="wpb">+' + fmtNum(Math.round(me.n * 10) / 10) + " DPS per boon</span></button>";
+  return '<button class="wrank wgrow" data-sk="wep|DPS per boon" aria-label="DPS per boon: ' + ordinal(place) + " of " + xs.length + ' heroes. Show every hero"><span class="wpb">+' + me.n.toFixed(2) + " DPS per boon</span></button>";
 }
 function dpsRank(h) { // where this hero's weapon DPS ranks among every hero (heroes on the same DPS share a place); tap for the full list, as on the stat cards
   var xs = statPool()["wep|Damage per second"] || [], me = xs.filter(function (x) { return x.h === h; })[0]; if (!me || xs.length < 2) return "";
@@ -3046,6 +3046,7 @@ function statPool() { // every hero's rows by stat, built once per data load
 function sbetter(r, a, b) { if (a == null || b == null || a === b) return 0; return (LOWBETTER[r.l] ? a < b : a > b) ? 1 : -1; }
 function sfmt(n, r) { // a number with its row's unit, for the ends of a line and the ranked list
   if (r.l === "Bullet damage") return fmtNum(Math.round(n * 10) / 10) + " / shot";
+  if (r.l === "DPS per boon") return "+" + Number(n).toFixed(2); // always two decimals, so 1.80 and 0.51 read alike
   var u = r.unit === "/ boon" ? " / boon" : r.unit ? (/^[a-z%/]/i.test(r.unit) && r.unit !== "m" ? r.unit : " " + r.unit) : "";
   return (r.val && /^\+/.test(r.val) ? "+" : "") + fmtNum(n) + u;
 }
@@ -3138,10 +3139,14 @@ function catCards(h, c0, opt) { // one category's cards; opt.noviz leaves out th
       } else if (r.l === "Crit reduction") { // only a few heroes have it: a tile among the small stats, outlined, rather than a row of its own
         r.inSmall = true;
         var crs = xs.slice().sort(function (a, b) { return b.n - a.n || (a.h.name < b.h.name ? -1 : 1); });
-        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: "", r: r, self: true, who: crs.map(function (x) { return x.h; }), note: "Only " + (crs.length === 4 ? "four" : crs.length) + " heroes have it: " + crs.map(function (x) { return x.h.name + " " + sfmt(x.n, r); }).join(", ") + "." });
+        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: "", r: r, self: true, who: crs.map(function (x) { return x.h; }), note: "Affects only " + (crs.length === 4 ? "four" : crs.length) + " heroes: " + crs.map(function (x) { return x.h.name + " " + sfmt(x.n, r); }).join(", ") + "." });
       } else if (!spsc && (r.n == null || xs.length < 2 || shared(xs, r.n) || nearly(xs))) {
         r.inSmall = true;
         var nr = r.n != null && xs.length >= 2 && !shared(xs, r.n) && nearly(xs), note = "";
+        if (r.n != null && xs.length >= 2 && shared(xs, r.n)) { // the same on every hero: say so (a dash's distance is, its time isn't)
+          var exs = []; xs.forEach(function (x) { var e = x.r && x.r.extra; if (e && exs.indexOf(e) < 0) exs.push(e); }); exs.sort(function (a, b) { return parseFloat(a) - parseFloat(b); });
+          note = exs.length > 1 ? "The distance is the same for all heroes. The time varies: " + exs.slice(0, -1).join(", ") + " or " + exs[exs.length - 1] + "." : "Same for all heroes.";
+        }
         if (nr) { var f = function (v) { return sfmt(v, r); }; var oddh = nr.odd.h.class_name; note = nr.odd.h === h ? h.name + " is the only hero with " + f(nr.odd.n) + ". Every other hero has " + f(nr.common) + "." : "Every hero has " + f(nr.common) + " except " + nr.odd.h.name + ", who has " + f(nr.odd.n) + "."; }
         small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: r.extra && r.val !== "" && boonOf(r) == null ? r.extra : "", r: r, note: note, who: nr ? [nr.odd.h] : [], self: !!(nr && nr.odd.h === h) });
       } else {
@@ -3297,7 +3302,7 @@ function statSheet(sk, title, sec) { // a pop-up for one stat: a big line from l
   list = groups.map(function (g) {
     var me = g.xs.some(function (x) { return x.h === h; });
     return '<li' + (me ? ' class="me"' : "") + '><span class="rvv">' + esc(bk ? fmtNum(g.k) + "–" + fmtNum(Math.round((g.k + bk) * 100) / 100) : fmt(g.n)) + '</span><span class="rhs">' + g.xs.map(function (x) {
-      return '<span class="rh' + (x.h === h ? " on" : "") + '" data-rhero="' + esc(x.h.class_name) + '"><img alt="" src="' + esc(heroHead(x.h)) + '">' + esc(x.h.name) + (bk ? '<i class="rhv">' + esc(sk === "wep|Bullet damage" && x.r && x.r.val && !atBoonMoved ? x.r.val : fmtNum(Math.round(x.n * (x.n < 1 ? 100 : 10)) / (x.n < 1 ? 100 : 10))) + "</i>" : "") + "</span>";
+      return '<span class="rh' + (x.h === h ? " on" : "") + '" data-rhero="' + esc(x.h.class_name) + '"><img alt="" src="' + esc(heroHead(x.h)) + '">' + esc(x.h.name) + (bk ? '<i class="rhv">' + esc(sk === "wep|Bullet damage" && x.r && x.r.val && !atBoonMoved ? x.r.val : growth ? x.n.toFixed(2) : fmtNum(Math.round(x.n * (x.n < 1 ? 100 : 10)) / (x.n < 1 ? 100 : 10))) + "</i>" : "") + "</span>";
     }).join("") + "</span></li>";
   }).join("");
   }
