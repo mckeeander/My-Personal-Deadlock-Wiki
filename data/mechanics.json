@@ -87,21 +87,21 @@
     "health": 142,
     "souls": 43,
     "from_sec": 120,
-    "souls_pct_per_min": 1.08
+    "souls_pct_per_min": 1.5
    },
    {
     "tier": 2,
     "health": 354,
-    "souls": 71,
+    "souls": 85,
     "from_sec": 300,
-    "souls_pct_per_min": 1.08
+    "souls_pct_per_min": 1.5
    },
    {
     "tier": 3,
     "health": 1246,
     "souls": 189,
     "from_sec": 480,
-    "souls_pct_per_min": 1.08
+    "souls_pct_per_min": 1.5
    }
   ],
   "economy": {

@@ -99,7 +99,7 @@
   "spawns": [
    {
     "InitialSpawnTime": 180,
-    "RespawnInterval": 180
+    "RespawnInterval": 165
    },
    {
     "InitialSpawnTime": 300,
@@ -107,11 +107,11 @@
    },
    {
     "InitialSpawnTime": 600,
-    "RespawnInterval": 180
+    "RespawnInterval": 165
    },
    {
     "InitialSpawnTime": 300,
-    "RespawnInterval": 180
+    "RespawnInterval": 165
    }
   ],
   "pickups": {
