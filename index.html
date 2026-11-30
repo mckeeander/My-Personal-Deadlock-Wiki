@@ -1133,7 +1133,7 @@ body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.sbk{transition:none}}
 .hnavrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)} /* the page's navigation, set apart from the hero */.hnavrow .back{margin:0}
 .hlks{display:flex;gap:6px}.hlks .hlk{width:46px;height:37px;padding:0;border-radius:999px}.hlks .hlk span{display:none}.hlk{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 4px;line-height:1;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--dim);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}.hlk svg{width:16px;height:16px;flex:none;color:var(--gold);display:block}.hlk span{display:block;line-height:16px}.hlk:active,.hlk.on{border-color:var(--gold)}.hlk{transition:border-color .25s ease}.hlk:active{transition:none}
-.ssg2{margin-top:16px}.ssnote{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.45}.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rself{font-weight:700;color:var(--fg);white-space:nowrap}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.ssg2{margin-top:16px}.ssgl{position:relative;height:18px;margin-top:4px;font-size:12px;color:var(--dim)}.ssgl span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.ssgl span.a0{left:0!important;transform:none}.ssgl span.a1{left:auto!important;right:0;transform:none}.ssglb{margin-top:6px;text-align:center;font-size:12px;font-style:italic;color:var(--dim)}.ssnote{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.45}.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rself{font-weight:700;color:var(--fg);white-space:nowrap}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .scsm span{display:block;margin-bottom:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .sctl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px} /* each tile as wide as its name or value */.sctb.odd{border-color:var(--c)!important;color:var(--c)} /* this hero is the one exception */
 .sctb{border:1px dashed #3d3450;border-radius:9px;padding:6px 10px;min-width:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1224,19 +1224,19 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 
 /* the weapon's banner: the gun large on a warm glow, its name and tags over the left side; DPS and its growth as two joined cards under it */
 .wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(70% 95% at 74% 48%,color-mix(in srgb,var(--weapon) 30%,transparent) 0,transparent 72%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
-.wpc .wban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.82) 0,rgba(12,9,6,.35) 48%,transparent 70%);pointer-events:none}
+.wpc .wban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.4) 0,rgba(12,9,6,.12) 45%,transparent 65%);pointer-events:none}
 .wpc .wban .wimg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:70%;display:flex;justify-content:flex-end}
 .wpc .wban .wimg img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 .wpc .wban .wttl{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:156px;max-width:62%;padding:14px 12px 13px 14px;text-align:left!important}
 .wpc .wban h3{font-size:23px;line-height:1.08;margin:0 0 9px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .wpc .wban .wtags{justify-content:flex-start!important;margin:0;gap:5px}
-.wpc .wban .wtags .chip{background:color-mix(in srgb,var(--weapon) 24%,#1a120b);border:1px solid color-mix(in srgb,var(--weapon) 60%,transparent);color:#fbe7c6;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.wpc .wban .wtags{gap:7px}.wpc .wban .wtags .chip{background:color-mix(in srgb,var(--weapon) 78%,#3a2410);border:0;color:#1c1209;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;padding:4px 8px;border-radius:2px;box-shadow:2px 3px 0 rgba(0,0,0,.55)}.wpc .wban .wtags .chip:nth-child(3n+1){transform:rotate(-2deg)}.wpc .wban .wtags .chip:nth-child(3n+2){transform:rotate(1.5deg)}.wpc .wban .wtags .chip:nth-child(3n){transform:rotate(-1deg)} /* like the hero card: stuck-on labels, each tilted a little */
 .wpc .wban .wdps1{justify-content:flex-start!important;margin-top:8px}
-.wpc .wdpair{margin:10px 0 2px;border-color:#4a3a2c;background:var(--panel);--c:var(--weapon)}.wpc .wdpair > .scd + .scd{border-left-color:#4a3a2c}.wpc .wdpair.one{grid-template-columns:1fr}
-.wpc .wdpair > .scd{padding-left:12px;padding-right:11px}.wpc .wdpair .sch{flex-wrap:nowrap;gap:5px}.wpc .wdpair .sch b{order:0;width:auto;margin:0 0 0 auto;font-size:17px}.wpc .wdpair .sct{flex:1;letter-spacing:.03em}@media (max-width:370px){.wpc .wdpair .sch b{font-size:15px}.wpc .wdpair .sct{font-size:10px;letter-spacing:.02em}.wpc .wdpair .sch > svg{display:none}}
+.wpc .wdpair{margin:10px 0 2px;border-color:#4a3a2c;background:var(--panel);--c:var(--weapon)}.wpc .wdpair > .scd + .scd{border-left-color:#4a3a2c}.wpc .wdpair.one{grid-template-columns:1fr}.wpc .wdpair .sch{flex-wrap:wrap;row-gap:2px}.wpc .wdpair .sch b{order:3;width:100%;font-size:22px;margin-top:3px} /* the value under its label, like the bullet card */
+
 /* the boon preview: each slider resets on its own with the × at the end of its line */
-#bpvbox .bpvsw{margin-right:38px}#bpvbox .bpvlb{margin-right:38px}
-.bpvx{position:absolute;right:-38px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+#bpvbox .bpvsw{margin-right:30px}#bpvbox .bpvlb{margin-right:30px}
+.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
 .bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;pointer-events:none}.bpvx:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
@@ -3251,7 +3251,9 @@ function sameGroups(t, h) { // a small stat whose detail varies (a dash's time):
   var sk = t.getAttribute("data-sg"); if (!sk) return ""; var xs = statPool()[sk] || [], g = {};
   xs.forEach(function (x) { var e = (x.r && x.r.extra) || ""; (g[e] = g[e] || []).push(x.h); });
   var ks = Object.keys(g).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }), me0 = xs.filter(function (x) { return x.h === h; })[0];
-  var ln = me0 ? '<div class="ssl ssg2">' + cardLine(h, xs.map(function (x) { return { h: x.h, n: parseFloat(x.r.extra) }; }), parseFloat(me0.r.extra), { l: "Dash time" }, function (v) { return fmtNum(v) + "s"; }) + "</div>" : "";
+  var ts = ks.map(parseFloat), lo = ts[0], hi = ts[ts.length - 1];
+  var lbl = ts.map(function (t, i) { var x = hi > lo ? 4 + 92 * (t - lo) / (hi - lo) : 50; return '<span style="left:' + x.toFixed(2) + '%"' + (!i ? ' class="a0"' : i === ts.length - 1 ? ' class="a1"' : "") + ">" + fmtNum(t) + "s</span>"; }).join("");
+  var ln = me0 ? '<div class="ssl ssg2">' + cardLine(h, xs.map(function (x) { return { h: x.h, n: parseFloat(x.r.extra) }; }), parseFloat(me0.r.extra), { l: "" }, function (v) { return fmtNum(v) + "s"; }).replace(/<span class="rkl">[\s\S]*$/, "") + '<div class="ssgl">' + lbl + '</div><div class="ssglb">Lower is better</div></div>' : "";
   return ln + '<ol class="ssx" style="--vw:6ch">' + ks.map(function (k) { var hs = g[k].sort(function (a, b) { return a.name < b.name ? -1 : 1; }), me = hs.indexOf(h) >= 0;
     return "<li" + (me ? ' class="me"' : "") + '><span class="rvv">' + esc(k) + '</span><span class="rhs">' + hs.map(function (x) { return '<span class="rh' + (x === h ? " on" : "") + '" data-rhero="' + esc(x.class_name) + '"><img alt="" src="' + esc(heroHead(x)) + '">' + esc(x.name) + "</span>"; }).join("") + "</span></li>"; }).join("") + "</ol>";
 }
