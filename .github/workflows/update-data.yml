@@ -89,9 +89,10 @@ jobs:
 
       - name: Ability order (Deadlock API match statistics)
         # the orders the same top-ranked players spend ability points in, grouped by play style;
-        # one request per hero, after Popular items (it reuses that rank cut-off). A failure leaves the last good copy.
+        # one request per hero, plus a few per play style for what its players buy (its gun/spirit/melee lean);
+        # after Popular items (it reuses that rank cut-off). A failure leaves the last good copy.
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 25
         run: python3 tools/abilityorder.py
 
       - name: Hero card colours

@@ -569,7 +569,7 @@ body.jump #toppill,.hsecnav{bottom:calc(env(safe-area-inset-bottom,0px) + 86.5px
 .gsd{display:block;color:var(--dim);font-size:11px;margin-top:1px}
 .gsft{font-size:12px;color:var(--dim);margin:-2px 0 6px 3px;line-height:1.35}
 /* What's New: official patch notes */
-.pnci{background:#2b2535!important;color:#d6d0e0}.pnci svg{width:18px;height:18px}.pnci svg.pnsoul{width:auto;height:18px}.pnci .si{width:18px;height:18px;color:#d6d0e0}.ric.pnci img.pnph{width:100%;height:100%;object-fit:cover}.ric.pnit.pnci img{width:14px;height:14px;opacity:.85}.ric.pnit.pnci img.pnph{width:100%;height:100%;opacity:1}.ric.pnit.pnci img.pnph[src$=".png"]{width:26px;height:26px;object-fit:contain}.pnintro{margin:6px 0 4px;font-size:13.5px;line-height:1.5;font-style:italic;color:var(--dim)}.pnl{margin:4px 0 2px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--fg)}.pnl li{margin:3px 0}.pnl li.sub{margin:3px 0 3px 16px;list-style:circle;color:var(--fg);font-size:inherit;line-height:inherit} /* not the page-wide .sub (a dim subtitle) */
+.pnci{background:#3b3450!important;color:#e2dcec;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.pnci svg{width:18px;height:18px}.pnci svg.pnsoul{width:auto;height:18px}.pnci .si{width:18px;height:18px;color:#d6d0e0}.ric.pnci img.pnph{width:100%;height:100%;object-fit:cover}.ric.pnit.pnci img{width:14px;height:14px;opacity:.85}.ric.pnit.pnci img.pnph{width:100%;height:100%;opacity:1}.ric.pnit.pnci img.pnph[src$=".png"]{width:26px;height:26px;object-fit:contain}.pnintro{margin:6px 0 4px;font-size:13.5px;line-height:1.5;font-style:italic;color:var(--dim)}.pnl{margin:4px 0 2px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--fg)}.pnl li{margin:3px 0}.pnl li.sub{margin:3px 0 3px 16px;list-style:circle;color:var(--fg);font-size:inherit;line-height:inherit} /* not the page-wide .sub (a dim subtitle) */
 .pnh{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.04em;margin:10px 0 2px}
 .pni{white-space:nowrap}.pni img{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:3px;border-radius:3px}.pni b{font-weight:600}.pni.pnii img{width:20px;height:20px;object-fit:cover;vertical-align:-5px;margin-right:4px;border-radius:4px}
 .pnsrc{display:inline-block;font-size:12px;color:var(--dim);margin:0 0 4px}
@@ -662,7 +662,7 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .aotl{position:relative;z-index:1;margin-bottom:-1px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);padding:5px 12px 3px} /* a narrow tab on top of the switch, just wide enough for its words */ /* the label sits inside the switch's frame, above the tabs */
 .aotabs{position:relative;display:inline-grid;gap:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
 .aotab{position:relative;z-index:1;border:0;background:transparent;border-radius:8px;padding:6px 16px;color:var(--dim);font:inherit;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:color .3s ease}
-.aotab.on{color:var(--fg)}
+.aotab.on{color:var(--fg)}.aotab{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}.aolean{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lc);margin-top:2px;opacity:.9} /* the style's build lean under its use rate */
 .aoth{position:absolute;top:3px;left:3px;border-radius:8px;background:rgba(196,160,78,.16);box-shadow:inset 0 0 0 1px var(--gold)} /* the highlight behind the picked tab; it slides when you switch */
 .aorank{font-size:12.5px;line-height:1.45;color:var(--dim);margin:8px 0 0}.aorank b{color:var(--fg);font-weight:600}
 .aotw + .aobx{margin-top:16px}
@@ -4041,13 +4041,21 @@ function aoSig(h) { return [1, 2, 3, 4].map(function (i) { return state.byClass[
 var AO_LINES = !/[?&]aochips/.test(location.search); // points as dashed lines with their number in the line; the earlier chips (1, 2, 5 tabs, back-to-back ones merged) stay in the code: set this to false, or open the site with ?aochips
 var AO_MERGE = 0.12;
 var AO_TOUCH = 12; // lines closer than this many pixels share one line and one "1+2" label // back-to-back points closer than this share of the timeline become one chip (the version without it: commit 99f232f)
+var AOLEAN = { gun: ["Gun", "var(--weapon)"], spirit: ["Spirit", "var(--spirit)"], melee: ["Melee", "#e8745c"], mixed: ["Mixed", "#a39bb3"] }; // a play style's build lean, from what its players buy
+function aoLeanLine(B) { // the caption's second sentence: where these players' item souls go
+  var x = B.mix, L = AOLEAN[B.lean]; if (!x || !L) return "";
+  var pc = function (v) { return Math.round(v * 100) + "%"; }, w = '<b style="color:' + L[1] + '">' + L[0].toLowerCase() + "</b>";
+  if (B.lean === "melee") return " Their builds lean " + w + ": " + pc(x.m) + " of their item souls go on melee items.";
+  if (B.lean === "mixed") return " Their builds are " + w + ": " + pc(x.g) + " of their item souls on gun items, " + pc(x.s) + " on spirit.";
+  return " Their builds lean " + w + ": " + pc(B.lean === "gun" ? x.g : x.s) + " of their item souls go on " + (B.lean === "gun" ? "gun" : "spirit") + " items.";
+}
 function abilityOrderHtml(h) {
   var A = state.ao && state.ao.heroes && state.ao.heroes[h.class_name]; if (!A || !A.builds || !A.builds.length) return "";
   var sig = aoSig(h); if (sig.some(function (x) { return !x; })) return "";
   var bi = Math.min(AO_TAB[h.class_name] || 0, A.builds.length - 1), B = A.builds[bi];
   var ico = function (s, c) { return '<span class="' + (c || "aoic") + '"><img src="' + esc(itemImg(sig[s])) + '" alt=""></span>'; };
   var tabs = (A.builds.length < 2 ? "" : '<div class="aotw"><span class="aotl" aria-hidden="true">Use rate</span><div class="aotabs" role="tablist" aria-label="Play styles by use rate" style="grid-template-columns:repeat(' + A.builds.length + ',auto)">' + A.builds.map(function (b, i) { // one tab per play style, labelled with the share of players; the line under names the style
-    return '<button class="aotab' + (i === bi ? " on" : "") + '" role="tab" aria-selected="' + (i === bi) + '" data-aot="' + i + '" aria-label="Max ' + b.max.map(function (m) { return esc(nameOf(sig[m])); }).join(", then ") + ", " + Math.round(b.share * 100) + '% of players">' + Math.round(b.share * 100) + "%</button>";
+    return '<button class="aotab' + (i === bi ? " on" : "") + '" role="tab" aria-selected="' + (i === bi) + '" data-aot="' + i + '" aria-label="Max ' + b.max.map(function (m) { return esc(nameOf(sig[m])); }).join(", then ") + ", " + Math.round(b.share * 100) + "% of players" + (AOLEAN[b.lean] ? ", builds lean " + AOLEAN[b.lean][0].toLowerCase() : "") + '">' + Math.round(b.share * 100) + "%" + (AOLEAN[b.lean] ? '<i class="aolean" style="--lc:' + AOLEAN[b.lean][1] + '">' + AOLEAN[b.lean][0] + "</i>" : "") + "</button>";
   }).join("") + '<span class="aoth" aria-hidden="true"></span></div></div>');
   var pts = B.pts, T = Math.max.apply(null, pts.map(function (p) { return p[2]; })), step = T > 2700 ? 10 : 5, ticks = [];
   for (var m = 0; m * 60 <= T + 30; m += step) ticks.push(m);
@@ -4080,7 +4088,7 @@ function abilityOrderHtml(h) {
   return '<details class="phd aod" open><summary class="sec nofold"><span class="sect">Ability order</span></summary>' +
     tabs +
     '<div class="aobx' + (AO_LINES ? " lines" : "") + '"><p class="aohd">Max ' + B.max.map(function (m) { return "<b>" + esc(nameOf(sig[m])) + "</b>"; }).join(", then ") + "</p>" + // the first two abilities maxed, or three when the third splits the style
-    rows + axis + '</div><p class="aorank"><b>' + Math.round(B.share * 100) + "%</b> of players in " + esc(aoRank()) + " max these " + (B.max.length === 3 ? "three" : "two") + " first.</p></details>";
+    rows + axis + '</div><p class="aorank"><b>' + Math.round(B.share * 100) + "%</b> of players in " + esc(aoRank()) + " max these " + (B.max.length === 3 ? "three" : "two") + " first." + aoLeanLine(B) + "</p></details>";
 }
 function aoClock(t) { t = Math.round(+t); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
 function aoTimeTip(e) { // tap a line (or a cluster of them) or an unlock: the actual time, in a label above it
