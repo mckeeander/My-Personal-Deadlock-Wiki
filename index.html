@@ -1223,11 +1223,11 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .bpvs .gslh .lb{display:flex;gap:5px;align-items:baseline}.bpvs .gslh .lb .pr{color:var(--fg)}.bpvs .gslh .lb .bn2{color:var(--fg)}.bpvs .gslh .lb .s2{color:var(--spirit)}.bpvs .gslh .lb .w2{color:var(--weapon)}.bpvs .gslh .lb .dv{color:var(--dim);font-weight:400}.bpvs .gslh .bn2{color:var(--fg)}
 
 /* the weapon's banner: the gun large on a warm glow, its name and tags over the left side; DPS and its growth as two joined cards under it */
-.wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(82% 110% at 74% 48%,color-mix(in srgb,var(--weapon) 31%,transparent) 0,transparent 74%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
+.wpc .wph.wban{display:block;position:relative;min-height:128px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(82% 110% at 74% 48%,color-mix(in srgb,var(--weapon) 31%,transparent) 0,transparent 74%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
 .wpc .wban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.4) 0,rgba(12,9,6,.12) 45%,transparent 65%);pointer-events:none}
-.wpc .wban .wimg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:70%;display:flex;justify-content:flex-end}
-.wpc .wban .wimg img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}.wpc .wban.cut .wimg{top:auto;bottom:-1px;transform:none;width:78%;right:-4%}.wpc .wban.cut .wimg img{max-height:none;filter:drop-shadow(-6px 0 16px rgba(0,0,0,.55))} /* cut off at the bottom: it stands on the edge instead of floating */
-.wpc .wban .wttl{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:156px;max-width:62%;padding:14px 12px 13px 14px;text-align:left!important}
+.wpc .wban .wimg{position:absolute;right:-4%;top:58%;transform:translateY(-50%);width:66%;display:flex;justify-content:flex-end}
+.wpc .wban .wimg img{width:100%;height:auto;max-height:132px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}.wpc .wban.cut .wimg{top:auto;bottom:-1px;transform:none;width:68%;right:-3%}.wpc .wban.cut .wimg img{max-height:none;filter:drop-shadow(-6px 0 16px rgba(0,0,0,.55))} /* cut off at the bottom: it stands on the edge instead of floating */
+.wpc .wban .wttl{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:128px;max-width:62%;padding:14px 12px 13px 14px;text-align:left!important}
 .wpc .wban h3{font-size:23px;line-height:1.08;margin:0 0 9px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .wpc .wban .wtags{justify-content:flex-start!important;margin:0;gap:5px}
 .wpc .wban .wtags{gap:6px}.wpc .wban .wtags .chip{background:color-mix(in srgb,var(--weapon) 78%,#3a2410);border:0;color:#1c1209;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:9px;padding:3px 6px;border-radius:2px;box-shadow:2px 2px 0 color-mix(in srgb,var(--weapon) 38%,#3b2a1a)}.wpc .wban .wtags .chip:nth-child(3n+1){transform:rotate(-2deg)}.wpc .wban .wtags .chip:nth-child(3n+2){transform:rotate(1.5deg)}.wpc .wban .wtags .chip:nth-child(3n){transform:rotate(-1deg)} /* like the hero card: stuck-on labels, each tilted a little */
@@ -1237,7 +1237,7 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 /* the boon preview: each slider resets on its own with the × at the end of its line */
 #bpvbox .bpvsw{margin-right:30px}#bpvbox .bpvlb{margin-right:30px}
 .bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1}
-.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.off svg{transform:rotate(-90deg)}.bpvx.goff{animation:bxoff .45s ease both}.bpvx.goff svg{animation:bxoffs .45s ease both}.bpvx.gon{animation:bxon .45s ease both}.bpvx.gon svg{animation:bxons .45s ease both}@keyframes bxoff{from{opacity:1;transform:none}to{opacity:.45;transform:scale(.86)}}@keyframes bxoffs{from{transform:none}to{transform:rotate(-90deg)}}@keyframes bxon{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:none}}@keyframes bxons{from{transform:rotate(-90deg)}to{transform:none}}.bpvs .gslh .rgt.gin{animation:gin .4s ease both}.bpvs .gslh .rgt.gout{animation:gout .3s ease both}@keyframes gin{from{opacity:0}to{opacity:1}}@keyframes gout{from{opacity:1}to{opacity:0}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon,.bpvx.goff svg,.bpvx.gon svg,.bpvs .gslh .rgt.gin,.bpvs .gslh .rgt.gout{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
+.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.goff{animation:bxoff .45s ease both}.bpvx.goff svg{animation:bxoffs .45s ease both}.bpvx.gon{animation:bxon .45s ease both}.bpvx.gon svg{animation:bxons .45s ease both}@keyframes bxoff{from{opacity:1;transform:none}to{opacity:.45;transform:scale(.86)}}@keyframes bxoffs{from{transform:none}to{transform:rotate(-360deg)}}@keyframes bxon{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:none}}@keyframes bxons{from{transform:rotate(-360deg)}to{transform:none}}.bpvs .gslh .rgt.gin{animation:gin .4s ease both}.bpvs .gslh .rgt.gout{animation:gout .3s ease both}@keyframes gin{from{opacity:0}to{opacity:1}}@keyframes gout{from{opacity:1}to{opacity:0}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon,.bpvx.goff svg,.bpvx.gon svg,.bpvs .gslh .rgt.gin,.bpvs .gslh .rgt.gout{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body class="boot">
@@ -3028,7 +3028,7 @@ function statRows(h) { // a hero's base stats as rows: shown as cards, ranked ag
   if (v("stamina_regen_per_second")) add("vit", "Stamina cooldown", fmtNum(1 / v("stamina_regen_per_second")) + "s");
   if (v("ground_dash_distance_in_meters")) add("vit", "Ground dash", fmtNum(v("ground_dash_distance_in_meters")) + "m", fmtNum(v("ground_dash_duration")) + "s");
   if (v("air_dash_distance_in_meters")) add("vit", "Air dash", fmtNum(v("air_dash_distance_in_meters")) + "m", fmtNum(v("air_dash_duration")) + "s");
-  var pel = wi.bullets || 1, bps = wi.bullets_per_second || wi.shots_per_second;
+  var pel = wi.bullets || 1, bps = pel > 1 && wi.shots_per_second ? wi.shots_per_second : wi.bullets_per_second || wi.shots_per_second; // a shotgun's blast counts once, not once per pellet
   if (wi.damage_per_second) add("wep", "Damage per second", fmtNum(Math.round(wi.damage_per_second * 10) / 10));
   if (wi.bullet_damage != null) add("wep", "Bullet damage", fmtNum(wi.bullet_damage) + (pel > 1 ? " × " + pel : ""), boon("MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL"), wi.bullet_damage * pel);
   if (wi.clip_size != null) add("wep", "Ammo", fmtNum(wi.clip_size));
@@ -3405,7 +3405,7 @@ function weaponViz(h, rs) { // one shot drawn as its pellets, the clip as shells
   function R(l) { return rs.filter(function (r) { return r.l === l; })[0]; }
   var bd = R("Bullet damage"), ammo = R("Ammo"), bps = R("Bullets per sec"), dps = R("Damage per second"), rl = R("Reload time");
   if (!bd || !bps) return "";
-  var m = /× ?(\d+)/.exec(bd.val), pel = m ? +m[1] : 1, each = parseFloat(bd.val), shot = Math.round(bd.n * 10) / 10, sps = Math.round(bps.n / pel * 100) / 100;
+  var m = /× ?(\d+)/.exec(bd.val), pel = m ? +m[1] : 1, each = parseFloat(bd.val), shot = Math.round(bd.n * 10) / 10, sps = Math.round(bps.n * 100) / 100; // already shots, not pellets
   var pellets = "";
   if (pel > 1) { var cols = Math.ceil(Math.sqrt(pel)); pellets = '<span class="wpel" style="grid-template-columns:repeat(' + cols + ',9px)">' + new Array(pel + 1).join("<i></i>") + "</span>"; }
   var shells = ammo && ammo.n ? '<span class="wclip">' + new Array(Math.min(Math.round(ammo.n), 60) + 1).join("<i></i>") + "</span>" : "";
@@ -6793,11 +6793,14 @@ function bpvSlider(h) {
 }
 function bpvCtx(h) { var w = bpvInv(h, "weapon"), sp = bpvInv(h, "spirit"); return { boons: BOONS_PAGE, wpp: w ? w.bonus : 0, spx: sp ? sp.bonus : 0 }; }
 var BPV_RAF = 0;
-function bpvFade(el, html) { // the gain fades in with each new number, and out when it goes
-  if (!el) return;
-  if (!html) { if (el.innerHTML && !el.classList.contains("gout")) { clearTimeout(el._ft); el.classList.remove("gin"); el.classList.add("gout"); el._ft = setTimeout(function () { el.innerHTML = ""; el.classList.remove("gout"); }, 300); } return; }
-  if (html === el.innerHTML && !el.classList.contains("gout")) return; // nothing new
-  clearTimeout(el._ft); el.innerHTML = html; el.classList.remove("gout", "gin"); void el.offsetWidth; el.classList.add("gin");
+function bpvFade(el, html) { // the gain fades in when it appears and out when it goes; a new number while it fades just swaps in, the fade carries on
+  if (!el) return; var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function now() { return el._fa && el._fa.playState === "running" ? +getComputedStyle(el).opacity : null; }
+  function run(a, b, ms, done) { if (el._fa) el._fa.cancel(); el._fa = null; if (still || !el.animate) { if (done) done(); return; }
+    var an = el._fa = el.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: "ease", fill: "forwards" }); an.onfinish = function () { if (done) done(); if (b === 1 && el._fa === an) { an.cancel(); el._fa = null; } }; }
+  if (!html) { if (el.innerHTML && !el._out) { var f = now(); el._out = true; run(f == null ? 1 : f, 0, 300, function () { el.innerHTML = ""; el._out = false; if (el._fa) { el._fa.cancel(); el._fa = null; } }); } return; }
+  var fresh = !el.innerHTML || el._out, f0 = now(); el.innerHTML = html;
+  if (fresh) { el._out = false; run(f0 == null ? 0 : f0, 1, 400); }
 }
 function bpvPage() { // the page's cards at the slider's boons and the picked investment; the box's labels follow (its controls stay, so a drag isn't cut off)
   if (BPV_RAF) return;
