@@ -932,8 +932,8 @@ body{background:radial-gradient(125% 62% at 50% -6%,rgba(145,108,236,.25),rgba(1
 .gte{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px 6px 6px;border-radius:10px;background:rgba(var(--gcr),.07);border:1px solid rgba(var(--gcr),.22);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .gtkp{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(var(--gcr),.15);color:var(--gc);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gtkp svg{width:17px;height:17px}.gtkp.gtki svg{width:20px;height:20px}.gtkp.gtki{position:relative}.gtkp.gtki .itab{transform:scale(.72);transform-origin:top right}.gtkp.ph img{width:100%;height:100%;object-fit:cover}.gtkp.fit img{object-fit:contain;padding:2px;box-sizing:border-box}.gtkp.right img{object-position:88% 50%}
-.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:74%;height:auto;margin-top:3px} /* the top of the machine: its full width, a little room either side */.gtkp.statue{position:relative}.gtkp.statue img{position:absolute;top:3px;left:50%;width:auto;height:200%;transform:translateX(-50%)} /* the statue large from the top, running past the bottom edge */.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%)} /* space above, the stand cut off below */.gtkp.rift img{padding:4px}
-.gtkp.ph{background:radial-gradient(circle at 50% 42%,rgba(235,228,245,.32),rgba(235,228,245,.08) 72%)}.gtkp.ph.fit,.gtkp.ph.urn,.gtkp.ph.sintop,.gtkp.ph.statue{background:radial-gradient(circle at 50% 45%,rgba(240,234,250,.62),rgba(240,234,250,.26) 75%)} /* a lit backdrop so dark pictures read */
+.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:74%;height:auto;margin-top:3px} /* the top of the machine: its full width, a little room either side */.gtkp.fill img{object-fit:contain}.gtkp.statue,.gti.gtip,.gsi.pw.crate{position:relative}img[src$="golden-statue-full.png"]{position:absolute;top:10%;left:50%;width:auto!important;height:200%!important;padding:0!important;transform:translateX(-50%)} /* the Golden Statue everywhere: large from the top, running past the bottom edge */.gti.gtip img[src$="trooper.png"]{object-fit:contain}.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%)} /* space above, the stand cut off below */.gtkp.rift img{padding:4px}
+.gtkp.ph{background:radial-gradient(circle at 50% 42%,rgba(235,228,245,.32),rgba(235,228,245,.08) 72%)}.gtkp.ph.fit,.gtkp.ph.urn,.gtkp.ph.sintop,.gtkp.ph.statue,.gtkp.ph.fill{background:radial-gradient(circle at 50% 45%,rgba(240,234,250,.62),rgba(240,234,250,.26) 75%)} /* a lit backdrop so dark pictures read */
 .gtkx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;white-space:normal}.gtkx i{display:flex;align-items:center;gap:2px}.gtkm{font-weight:500;color:color-mix(in srgb,var(--fg) 58%,transparent)} /* the (what happens) part of a label */.gte{padding:10px 12px}.gsoul{flex:none;width:6px;height:11px}.gtkx b{font-size:14px;font-weight:600}.gtkx i{font-style:normal;font-size:12px;color:#a9c3e6}
 .gte .gtc{color:var(--gc)}
 .gsft.gtkf{margin:12px 0 0 2px}
@@ -4913,7 +4913,7 @@ var GSI = { headshot: "gcrit", "fire-rate": "bps", melee: "fist", "spirit-power"
   "move-speed": "boot", stun: "stun", silence: "silence", sleep: "sleep", immobilize: "root", disarm: "disarm", bleed: "bleed", curse: "curse", burn: "burn",
   displace: "knock", slide: "slide", falloff: "range", dot: "duration" };
 // map terms that have a picture of their own (img/)
-var GIMG = { crates: "img/heavy-crate.jpg", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.jpg", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/troopers.jpg", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
+var GIMG = { crates: "img/heavy-crate.png", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.png", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/trooper.png", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
 // hand-drawn icons for terms the game has no icon or picture for, so each card is recognisable at a glance
 var GSVG = {
   "bonus-damage": '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
@@ -5353,8 +5353,8 @@ function timelineHtml() {
   ev.sort(function (a, b) { return a.s - b.s; });
   var stops = []; ev.forEach(function (e) { var last = stops[stops.length - 1]; if (last && last.s === e.s) last.ev.push(e); else stops.push({ s: e.s, ev: [e] }); });
   var mm = function (s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
-  var TLP = { "neutral-camps-1": ["img/haunt/gutter-ghoul-1.png"], "neutral-camps-2": ["img/haunt/festival-spirit-2.png"], "neutral-camps-3": ["img/haunt/slum-shroom-3.png"], "crates": ["img/crate.jpg"], "sinners": ["img/sinners-sacrifice.png", "sintop"], "crates-tough": ["img/heavy-crate.jpg"],
-    "healing-snacks": ["img/snack.png", "fit"], "soul-well": ["img/soul-well.jpg"], "map-buffs": ["img/map-buff.jpg"], "golden-statues": ["img/golden-statue-full.png", "statue"], "soul-urn": ["img/soul-urn.png", "urn"], "unstable-rift": ["img/rift.jpg"] };
+  var TLP = { "neutral-camps-1": ["img/haunt/gutter-ghoul-1.png"], "neutral-camps-2": ["img/haunt/festival-spirit-2.png"], "neutral-camps-3": ["img/haunt/slum-shroom-3.png"], "crates": ["img/crate.png", "fill"], "sinners": ["img/sinners-sacrifice.png", "sintop"], "crates-tough": ["img/heavy-crate.png", "fill"],
+    "healing-snacks": ["img/snack.png", "fit"], "soul-well": ["img/soul-well.jpg"], "map-buffs": ["img/map-buff.jpg"], "golden-statues": ["img/golden-statue-full.png", "statue"], "soul-urn": ["img/soul-urn.png", "urn"], "unstable-rift": ["img/rift.png", "fill"] };
   var TLK = { "neutral-camps-1": "ghoul", "neutral-camps-2": "ghoul", "neutral-camps-3": "ghoul", "healing-snacks": "snack", "golden-statues": "statue", crates: "crate", "soul-well": "soul",
     "map-buffs": "buff", sinners: "sinner", "soul-urn": "urn", "unstable-rift": "rift", guardian: "guardian", walker: "walker", patron: "patron", troopers: "trooper" };
   var pic = function (k, i) {
@@ -5633,12 +5633,12 @@ var PNCATS = [ // [key, name, icon, pattern] in the order the cards show; matchi
   ["souls", "Souls", "souls", /\bsouls?\b|bounty|net ?worth|comeback|catch-?up|\brespawn/i],
   ["shop", "Shop & investment", PNSVG('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'), /investment|\bshop\b|\bitems?\b/i],
   ["objectives", "Towers", "img/walker.jpg", /\bwalkers?\b|guardians?\b|\bshrines?\b|\bpatron\b|objective|\btowers?\b|\bbackdoor|base defen/i],
-  ["troopers", "Troopers", "img/troopers.jpg", /\btroopers?\b|lane creep/i],
+  ["troopers", "Troopers", "img/trooper.png", /\btroopers?\b|lane creep/i],
   ["haunts", "Haunts", "img/haunt-gutter-ghoul.png", /\bhaunts?\b|\bneutrals\b|neutral camp|jungle|denizen/i],
-  ["breakables", "Breakables", "img/crate.jpg", /\bcrates?\b|breakable|golden statue|\bstatues?\b|\bvases?\b|powerup|health snack|healing snack|permanent buff|sinner.?s sacrifice/i],
+  ["breakables", "Breakables", "img/crate.png", /\bcrates?\b|breakable|golden statue|\bstatues?\b|\bvases?\b|powerup|health snack|healing snack|permanent buff|sinner.?s sacrifice/i],
   ["midboss", "Mid-Boss", PNSVG('<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>'), /mid-?boss|rejuv/i],
   ["urn", "Soul Urn", "img/soul-urn.png", /\burn\b|trailing team sprint/i],
-  ["rift", "Unstable Rift", "img/rift.jpg", /\brift\b/i],
+  ["rift", "Unstable Rift", "img/rift.png", /\brift\b/i],
   ["ranked", "Ranked", PNSVG('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'), /\branked\b|\bmmr\b|matchmak|\brank(s|ing)?\b|placement|\bbadges?\b/i],
   ["ui", "Interface", PNSVG('<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>'), /\bui\b|panel|tooltip|graph|\bhud\b|preview|\bmenu|scoreboard|minimap|custom match|settings|\bdisplay/i],
   ["sandbox", "Sandbox", PNSVG('<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'), /\bsandbox\b|hero testing|bot drill|practice range/i]
