@@ -10,8 +10,9 @@ When a style's players split on which ability they max third, and at least two o
 hero's orders on their own, the style is replaced by one style per third max (max: three slots), so the chart isn't a blend
 of two orders. Up to MAX_STYLES styles are kept, most used first.
 
-Each style also keeps its most common order up to the point that settles it (the last point that maxes its abilities), as
-ability ids: the site asks the API, when someone taps a style's Items button, what players with exactly that order prefix buy.
+Each style also gets its own items: what players with its most common order (up to the point that settles it, the last point
+that maxes its abilities) buy clearly more often than the hero's players overall: at least ITEM_MIN of them, at least ITEM_X
+times the overall rate and ITEM_GAP more. One request for the hero overall, one per style (only for heroes with more than one).
 
 Run:  python3 tools/abilityorder.py      (one request per hero; run after popular.py, whose rank cut-off it reuses)
 """
@@ -25,6 +26,7 @@ MIN_SHARE = 0.08         # a style needs at least this share of the hero's order
 SAME_FIRST_SHARE = 0.10  # ...and this much if it maxes the same ability first as one already kept
 MIN_POINTS = 12          # orders shorter than this (very short matches) say little about a style
 MAX_STYLES = 4           # tabs per hero
+ITEM_MIN, ITEM_X, ITEM_GAP, ITEM_MAX = 0.25, 1.6, 0.12, 10  # a style's own items: share of its players, times and points above the hero overall, most kept
 MIN_REACH = 0.05         # points fewer than this share of a style's players reach are left out (the last points come late, when many matches are over)
 
 
@@ -87,9 +89,32 @@ def prefix(rows, keys):
     return max(pre.items(), key=lambda kv: kv[1]) if pre else (None, 0)
 
 
+def rates(rows, items):
+    """Each upgrade's share of these players (matches it was bought in, over the most-bought upgrade's) and its average buy time."""
+    ups = [r for r in rows or [] if (items.get(r.get("item_id")) or {}).get("type") == "upgrade"]
+    top = max([r["matches"] for r in ups] + [1])
+    return {r["item_id"]: (r["matches"] / top, r.get("avg_buy_time_s") or 0) for r in ups}, top
+
+
+def own_items(hero_id, pre, overall, badge, since, items):
+    """What players with exactly this order prefix buy clearly more than the hero's players overall: [[class, share, overall share, buy time (s)]]."""
+    try:
+        rows = get("/analytics/item-stats?hero_id=%d&min_average_badge=%d&min_unix_timestamp=%d&min_matches=1&ability_order_prefix=%s" % (hero_id, badge, since, ",".join(map(str, pre))))
+    except Exception as e:
+        print("  items for an order: %s" % e); return None, 0
+    mine, n = rates(rows, items)
+    xs = []
+    for iid, (p, t) in mine.items():
+        h = overall.get(iid, (0, 0))[0]
+        if p >= ITEM_MIN and p >= ITEM_X * h and p - h >= ITEM_GAP: xs.append([items[iid]["class_name"], round(p, 2), round(h, 2), round(t), p - h])
+    xs = sorted(xs, key=lambda x: -x[4])[:ITEM_MAX]
+    return [x[:4] for x in sorted(xs, key=lambda x: x[3])], n
+
+
 def main():
     heroes = [h for h in load("heroes.json") if h.get("id") and not h.get("disabled") and h.get("player_selectable", True)]
     ids = {i["class_name"]: i["id"] for i in load("items.json") if i.get("id") and i.get("class_name")}
+    byid = {i["id"]: i for i in load("items.json") if i.get("id") and i.get("class_name")}
     badge, since = badge_cutoff(), int(time.time()) - 30 * 86400
     out = {}
     for h in heroes:
@@ -130,15 +155,23 @@ def main():
             else:
                 builds.append({"max": [slots[a] for a in key], "share": round(share, 3), "n": n, "pts": points(rs, slots), "_k": tuple(key), "_rs": rs})
         builds = sorted(builds, key=lambda b: -b["share"])[:MAX_STYLES]
-        for b in builds:  # the order the site asks the API about for this style's items
-            p, pn = prefix(b.pop("_rs"), b.pop("_k"))
-            if p: b["pre"], b["pn"] = list(p), pn
+        overall = None
+        for b in builds:  # each style's own items, when there's another style to differ from
+            p, _ = prefix(b.pop("_rs"), b.pop("_k"))
+            if not p or len(builds) < 2: continue
+            if overall is None:
+                try: overall = rates(get("/analytics/item-stats?hero_id=%d&min_average_badge=%d&min_unix_timestamp=%d&min_matches=20" % (h["id"], badge, since)), byid)[0]
+                except Exception as e: print("  items overall: %s" % e); overall = {}
+            if not overall: continue
+            its, n = own_items(h["id"], p, overall, badge, since, byid)
+            if its is not None: b["items"], b["itn"] = its, n
+            time.sleep(0.25)
         if builds: out[h["class_name"]] = {"n": total, "builds": builds}
         time.sleep(0.4)
     if not out:
         print("no data; keeping the old file"); return 1
     json.dump({"source": "api.deadlock-api.com (match statistics)", "days": 30, "badge": badge, "updated": time.strftime("%Y-%m-%d"),
-               "fields": "pts: [ability slot 0-3, 0 unlock / 1-3 tier, average time (s), share of the style's players who get that far]; max: the first two (or three, when the third max splits a style) abilities maxed; pre: the style's most common order (ability ids) up to the point that settles it, pn: matches with exactly that order", "heroes": out},
+               "fields": "pts: [ability slot 0-3, 0 unlock / 1-3 tier, average time (s), share of the style's players who get that far]; max: the first two (or three, when the third max splits a style) abilities maxed; items: [item class, share of this style's players who buy it, share of all the hero's players, average buy time (s)] for what this style buys clearly more than the hero overall, in buying order (empty: nothing stands out); itn: matches the items come from", "heroes": out},
               open(os.path.join(DATA, "ability_order.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("ability order: %d heroes, %d with more than one style" % (len(out), sum(1 for v in out.values() if len(v["builds"]) > 1)))
     return 0

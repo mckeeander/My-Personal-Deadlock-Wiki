@@ -668,7 +668,7 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .aotw + .aobx{margin-top:16px}
 .aoic.tip::after{content:attr(data-tip);position:absolute;z-index:6;left:-2px;bottom:calc(100% + 7px);white-space:nowrap;background:#2b2540;border:1px solid #3e3658;color:var(--fg);font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.5);pointer-events:none;animation:aotip .18s ease-out} /* tap an ability's icon to see its name */
 @keyframes aotip{from{opacity:0;transform:translateY(3px)}}
-.aohw{display:flex;align-items:flex-start;gap:8px}.aohw .aohd{flex:1;min-width:0}.aoitb{flex:none;display:inline-flex;align-items:center;gap:5px;margin:-2px 0 0;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}.aoitb.on{border-color:var(--gold);background:rgba(196,160,78,.14)}.aoitbi{width:14px;height:14px}.aoits{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.aoith{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.aoitr + .aoitr{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.aoitm{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}.aoitm + .aoitm{margin-top:8px}.aoitk{margin:-4px 0 10px;font-size:12px}.aoitry{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;cursor:pointer}.aohd{font-size:13.5px;color:var(--dim);margin:2px 0 10px 2px}.aohd b{color:var(--fg);font-weight:600} /* the style, named at the top of the chart card */
+.aohw{display:flex;align-items:flex-start;gap:8px}.aohw .aohd{flex:1;min-width:0}.aoitb{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}.aoitb.on{border-color:var(--gold);background:rgba(196,160,78,.14)}.aoitbi{width:16px;height:16px;flex:none}.aoitb span{flex:1;text-align:left}.aoitbc{width:16px;height:16px;flex:none;color:var(--dim);transition:transform .25s ease}.aoitb.on .aoitbc{transform:rotate(180deg)}.aoitn{margin-top:10px}.aoits{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.aoith{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.aoitr + .aoitr{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.aoitm{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}.aoitm + .aoitm{margin-top:8px}.aoitk{margin:-4px 0 10px;font-size:12px}.aoitry{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;cursor:pointer}.aohd{font-size:13.5px;color:var(--dim);margin:2px 0 10px 2px}.aohd b{color:var(--fg);font-weight:600} /* the style, named at the top of the chart card */
 .aobx{--aop:11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
 .aor{display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;margin-bottom:5px}
 .aoic{position:relative;box-shadow:0 1.5px 0 #141020;cursor:pointer;-webkit-tap-highlight-color:transparent;width:30px;height:30px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.aoic img{width:22px;height:22px;object-fit:contain}
@@ -4041,47 +4041,25 @@ function aoSig(h) { return [1, 2, 3, 4].map(function (i) { return state.byClass[
 var AO_LINES = !/[?&]aochips/.test(location.search); // points as dashed lines with their number in the line; the earlier chips (1, 2, 5 tabs, back-to-back ones merged) stay in the code: set this to false, or open the site with ?aochips
 var AO_MERGE = 0.12;
 var AO_TOUCH = 12; // lines closer than this many pixels share one line and one "1+2" label // back-to-back points closer than this share of the timeline become one chip (the version without it: commit 99f232f)
-// a play style's own items: asked of the Deadlock API when its Items button is tapped (one request for the style's order, one for
-// the hero overall, each kept for the visit). Only what these players buy clearly more often than the hero's players overall is shown.
-var AOIT = {}, AOIT_MIN = 0.25, AOIT_X = 1.6, AOIT_GAP = 0.12, AOIT_MAX = 10;
-function aoItemStats(h, pre) {
-  var day = Math.floor(Date.now() / 86400000) * 86400, q = "https://api.deadlock-api.com/v1/analytics/item-stats?hero_id=" + h.id + "&min_average_badge=" + ((state.ao && state.ao.badge) || 0) + "&min_unix_timestamp=" + (day - 30 * 86400) + "&min_matches=" + (pre ? "1&ability_order_prefix=" + pre.join(",") : "20");
-  if (!AOIT[q]) AOIT[q] = fetch(q).then(function (r) { if (!r.ok) throw new Error("" + r.status); return r.json(); }).catch(function (e) { delete AOIT[q]; throw e; });
-  return AOIT[q];
+// a play style's own items (from the daily update): what its players buy clearly more than the hero's players overall
+function aoItemsHtml(h, B) {
+  if (!B.items) return "";
+  if (!B.items.length) return '<p class="aoitm aoitn">Nothing stands out: players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
+  var xs = B.items.filter(function (x) { return state.byClass[x[0]]; });
+  var icon = function (x) { var sl = slotOf(x); return '<span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(x), itemImg(x)) + "</span>"; };
+  return '<button class="aoitb" aria-expanded="false" aria-controls="aoits">' + rowSvg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', "aoitbi") + "<span>Items bought more with this order</span>" + rowSvg('<path d="M6 9l6 6 6-6"/>', "aoitbc") + "</button>" +
+    '<div class="aoits" id="aoits" hidden>' + xs.map(function (x) { var it = state.byClass[x[0]];
+      return '<div class="ppir aoitr" role="button" tabindex="0" data-pitem="' + esc(x[0]) + '">' + icon(it) + '<div class="ppit"><b>' + esc(nameOf(it)) + "</b><span>" + Math.round(x[1] * 100) + "% vs " + Math.round(x[2] * 100) + "% usually · around " + Math.max(1, Math.round(x[3] / 60)) + "m</span></div>" + rowSvg('<path d="M9 6l6 6-6 6"/>', "ppchev") + "</div>";
+    }).join("") + (B.itn < 40 ? '<p class="aoitm">Only ' + B.itn + " matches used exactly this order, so take these loosely.</p>" : "") + "</div>";
 }
-function aoRates(rows) { // each item's share of these players: matches it was bought in, over the most-bought item's (about everyone)
-  var byId = state.itemById || (state.itemById = (function () { var m = {}; state.items.forEach(function (x) { if (x.id) m[x.id] = x; }); return m; })());
-  var ups = (rows || []).filter(function (r) { var it = byId[r.item_id]; return it && it.type === "upgrade"; }), top = Math.max.apply(null, ups.map(function (r) { return r.matches; }).concat([1]));
-  var out = {}; ups.forEach(function (r) { out[r.item_id] = { it: byId[r.item_id], p: r.matches / top, t: r.avg_buy_time_s || 0 }; }); out._n = top; return out;
-}
-function aoItemsLoad(h, B, box) {
-  box.innerHTML = '<p class="aoitm">Loading what these players buy…</p>';
-  Promise.all([aoItemStats(h, B.pre), aoItemStats(h, null)]).then(function (res) {
-    var P = aoRates(res[0]), H = aoRates(res[1]);
-    var xs = Object.keys(P).filter(function (k) { return k !== "_n"; }).map(function (k) { var a = P[k], b = H[k], ph = b ? b.p : 0; return { it: a.it, p: a.p, h: ph, t: a.t }; })
-      .filter(function (x) { return x.p >= AOIT_MIN && x.p >= AOIT_X * x.h && x.p - x.h >= AOIT_GAP; })
-      .sort(function (a, b) { return (b.p - b.h) - (a.p - a.h); }).slice(0, AOIT_MAX).sort(function (a, b) { return a.t - b.t; });
-    var few = P._n < 40 ? '<p class="aoitm">Only ' + P._n + " matches used exactly this order, so take these loosely.</p>" : "";
-    if (!xs.length) { box.innerHTML = '<p class="aoitm">Nothing stands out: players who use this order buy about what other ' + esc(h.name) + " players buy.</p>"; return; }
-    var icon = function (x) { var sl = slotOf(x); return '<span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(x), itemImg(x)) + "</span>"; };
-    box.innerHTML = '<p class="aoith">Bought more with this order</p><p class="aoitm aoitk">Share of these players who buy it, against all ' + esc(h.name) + ' players.</p>' + xs.map(function (x) {
-      return '<div class="ppir aoitr" role="button" tabindex="0" data-pitem="' + esc(x.it.class_name) + '">' + icon(x.it) + '<div class="ppit"><b>' + esc(nameOf(x.it)) + "</b><span>" + Math.round(x.p * 100) + "% vs " + Math.round(x.h * 100) + "% usually · around " + Math.max(1, Math.round(x.t / 60)) + "m</span></div>" + rowSvg('<path d="M9 6l6 6-6 6"/>', "ppchev") + "</div>";
-    }).join("") + few;
-  }).catch(function () {
-    box.innerHTML = '<p class="aoitm">Couldn’t reach the match statistics right now. <button class="aoitry">Try again</button></p>';
-  });
-}
-document.addEventListener("click", function (e) {
-  var b = e.target.closest ? e.target.closest(".aoitb, .aoitry") : null; if (!b) return;
-  var h = curHero(), A = h && state.ao && state.ao.heroes[h.class_name], box = $("aoits"); if (!A || !box) return;
-  var B = A.builds[Math.min(AO_TAB[h.class_name] || 0, A.builds.length - 1)], tb = document.querySelector(".aoitb");
-  if (b.classList.contains("aoitb") && !box.hidden) { box.hidden = true; tb.setAttribute("aria-expanded", "false"); tb.classList.remove("on"); return; }
-  box.hidden = false; if (tb) { tb.setAttribute("aria-expanded", "true"); tb.classList.add("on"); } aoItemsLoad(h, B, box);
+document.addEventListener("click", function (e) { // the Items button opens and closes its list
+  var b = e.target.closest ? e.target.closest(".aoitb") : null, box = b && $("aoits"); if (!box) return;
+  box.hidden = !box.hidden; b.setAttribute("aria-expanded", String(!box.hidden)); b.classList.toggle("on", !box.hidden);
 });
 function abilityOrderHtml(h) {
   var A = state.ao && state.ao.heroes && state.ao.heroes[h.class_name]; if (!A || !A.builds || !A.builds.length) return "";
   var sig = aoSig(h); if (sig.some(function (x) { return !x; })) return "";
-  var bi = Math.min(AO_TAB[h.class_name] || 0, A.builds.length - 1), B = A.builds[bi], its = A.builds.length > 1 && B.pre && h.id; // more than one style: what this one buys that the others don't
+  var bi = Math.min(AO_TAB[h.class_name] || 0, A.builds.length - 1), B = A.builds[bi];
   var ico = function (s, c) { return '<span class="' + (c || "aoic") + '"><img src="' + esc(itemImg(sig[s])) + '" alt=""></span>'; };
   var tabs = (A.builds.length < 2 ? "" : '<div class="aotw"><span class="aotl" aria-hidden="true">Use rate</span><div class="aotabs" role="tablist" aria-label="Play styles by use rate" style="grid-template-columns:repeat(' + A.builds.length + ',auto)">' + A.builds.map(function (b, i) { // one tab per play style, labelled with the share of players; the line under names the style
     return '<button class="aotab' + (i === bi ? " on" : "") + '" role="tab" aria-selected="' + (i === bi) + '" data-aot="' + i + '" aria-label="Max ' + b.max.map(function (m) { return esc(nameOf(sig[m])); }).join(", then ") + ", " + Math.round(b.share * 100) + '% of players">' + Math.round(b.share * 100) + "%</button>";
@@ -4116,8 +4094,8 @@ function abilityOrderHtml(h) {
   var axis = '<div class="aoax">' + ticks.map(function (m) { return '<span data-k="a' + m + '" style="left:' + X(m * 60) + '">' + m + "m</span>"; }).join("") + "</div>";
   return '<details class="phd aod" open><summary class="sec nofold"><span class="sect">Ability order</span></summary>' +
     tabs +
-    '<div class="aobx' + (AO_LINES ? " lines" : "") + '"><div class="aohw"><p class="aohd">Max ' + B.max.map(function (m) { return "<b>" + esc(nameOf(sig[m])) + "</b>"; }).join(", then ") + "</p>" + (its ? '<button class="aoitb" data-aoit="' + bi + '" aria-expanded="false">' + rowSvg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', "aoitbi") + "Items</button>" : "") + "</div>" + // the first two abilities maxed, or three when the third splits the style
-    rows + axis + '</div><p class="aorank"><b>' + Math.round(B.share * 100) + "%</b> of players in " + esc(aoRank()) + " max these " + (B.max.length === 3 ? "three" : "two") + " first.</p>" + (its ? '<div class="aoits" id="aoits" hidden></div>' : "") + "</details>";
+    '<div class="aobx' + (AO_LINES ? " lines" : "") + '"><div class="aohw"><p class="aohd">Max ' + B.max.map(function (m) { return "<b>" + esc(nameOf(sig[m])) + "</b>"; }).join(", then ") + "</p></div>" + // the first two abilities maxed, or three when the third splits the style
+    rows + axis + '</div><p class="aorank"><b>' + Math.round(B.share * 100) + "%</b> of players in " + esc(aoRank()) + " max these " + (B.max.length === 3 ? "three" : "two") + " first.</p>" + aoItemsHtml(h, B) + "</details>";
 }
 function aoClock(t) { t = Math.round(+t); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
 function aoTimeTip(e) { // tap a line (or a cluster of them) or an unlock: the actual time, in a label above it
