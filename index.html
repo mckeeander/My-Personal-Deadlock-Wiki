@@ -569,7 +569,7 @@ body.jump #toppill,.hsecnav{bottom:calc(env(safe-area-inset-bottom,0px) + 86.5px
 .gsd{display:block;color:var(--dim);font-size:11px;margin-top:1px}
 .gsft{font-size:12px;color:var(--dim);margin:-2px 0 6px 3px;line-height:1.35}
 /* What's New: official patch notes */
-.pnl{margin:4px 0 2px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--fg)}.pnl li{margin:3px 0}.pnl li.sub{margin-left:16px;list-style:circle;color:#d6cee4}
+.pnci{background:#2b2535!important;color:#e4cf9f}.pnci svg{width:18px;height:18px}.pnci .si{width:18px;height:18px;color:#e4cf9f}.ric.pnci img.pnph{width:100%;height:100%;object-fit:cover}.ric.pnci img{width:17px;height:17px;opacity:.9}.pnintro{margin:6px 0 4px;font-size:13.5px;line-height:1.5;font-style:italic;color:var(--dim)}.pnl{margin:4px 0 2px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--fg)}.pnl li{margin:3px 0}.pnl li.sub{margin-left:16px;list-style:circle;color:#d6cee4}
 .pnh{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.04em;margin:10px 0 2px}
 .pni{white-space:nowrap}.pni img{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:3px;border-radius:3px}.pni b{font-weight:600}.pni.pnii img{width:20px;height:20px;object-fit:cover;vertical-align:-5px;margin-right:4px;border-radius:4px}
 .pnsrc{display:inline-block;font-size:12px;color:var(--dim);margin:0 0 4px}
@@ -5617,16 +5617,69 @@ function pnList(lines) {
   lines.forEach(function (l) {
     if (/^## /.test(l)) { if (open) { out += "</ul>"; open = false; } out += '<div class="pnh">' + pnText(l.slice(3)) + "</div>"; return; }
     if (!open) { out += '<ul class="pnl">'; open = true; }
-    var sub = /^ {2}/.test(l);
-    out += "<li" + (sub ? ' class="sub"' : "") + ">" + pnText(l.trim()) + "</li>";
+    var sub = /^ {2}/.test(l) || /^\s*[-–]\s+/.test(l); // "  " or "- ": a point under the one before it
+    out += "<li" + (sub ? ' class="sub"' : "") + ">" + pnText(l.trim().replace(/^[-–]\s+/, "")) + "</li>";
   });
   return out + (open ? "</ul>" : "");
+}
+// the General notes sorted by what they're about, each group a card like an item's
+var PNSVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+var PNCATS = [ // [key, name, icon, pattern] in the order the cards show; matching tries PNMATCH's order instead
+  ["heroes", "All heroes", PNSVG('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/>'), /\ball heroes\b|\bheroes\b|\bbase (gun|health|bullet|spirit|weapon|melee)|\bboons?\b|\bhero\b/i],
+  ["ranked", "Ranked", PNSVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v4M8 21h8M9.5 18h5"/>'), /\branked\b|\bmmr\b|matchmak|\brank(s|ing)?\b|placement|\bbadges?\b/i],
+  ["objectives", "Objectives", "img/walker.jpg", /\bwalkers?\b|guardians?\b|\bshrines?\b|\bpatron\b|objective|\btowers?\b|\bbackdoor|base defen/i],
+  ["troopers", "Troopers", "img/troopers.jpg", /\btroopers?\b|lane creep/i],
+  ["haunts", "Haunts", "img/haunt-gutter-ghoul.png", /\bhaunt|\bneutrals\b|neutral camp|jungle|denizen|sinner/i],
+  ["souls", "Souls", "souls", /\bsouls?\b|bounty|net ?worth|comeback|catch-?up|\brespawn/i],
+  ["breakables", "Breakables", "img/tough-crate.jpg", /\bcrates?\b|breakable|golden statue|\bstatues?\b|\bvases?\b|powerup|health snack|healing snack|permanent buff/i],
+  ["midboss", "Mid-Boss", PNSVG('<path d="M12 2.5l5 6.5-5 12.5-5-12.5z"/><path d="M7 9h10M12 2.5v19"/>'), /mid-?boss|rejuv/i],
+  ["rift", "Unstable Rift", "img/unstable-rift.png", /\brift\b/i],
+  ["urn", "Soul Urn", "img/soul-urn.png", /\burn\b/i],
+  ["movement", "Stamina & movement", "stamina", /\bstamina\b|\bdash(es|ing)?\b|\bsprint|\bmovement\b|move ?speed|movespeed|\bslide|mantl|wall ?jump|zip ?line|\bjump|\bparry|air drag/i],
+  ["combat", "Combat", PNSVG('<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/>'), /\bmelee\b|damage amp|damage penalt|damage reduction|diminish|knock(back|up|ed)|\bslows?\b|\bstun|debuff|\bresist|cooldown|teleport|\bcast|reload|ledge|summon|barrier|\bvelocity\b/i],
+  ["shop", "Shop & investment", PNSVG('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'), /investment|\bshop\b|\bitems?\b/i],
+  ["ui", "Interface", PNSVG('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'), /\bui\b|panel|tooltip|graph|\bhud\b|preview|\bmenu|scoreboard|minimap|custom match|settings|\bdisplay/i],
+  ["sandbox", "Sandbox", PNSVG('<path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/>'), /\bsandbox\b|hero testing|bot drill|practice range/i]
+];
+var PNMATCH = ["sandbox", "ranked", "midboss", "rift", "urn", "haunts", "breakables", "troopers", "objectives", "souls", "ui", "movement", "combat", "shop", "heroes"]; // the most specific first ("Haunts bounty" is about haunts, not souls)
+function pnCatOf(t) { t = String(t).replace(/\[\[[hai]:([^\]]+)\]\]/g, "$1"); for (var i = 0; i < PNMATCH.length; i++) { var c = PNCATS.filter(function (x) { return x[0] === PNMATCH[i]; })[0]; if (c[3].test(t)) return c[0]; } return null; }
+function pnIcon(ic) {
+  if (ic === "souls") return '<img alt="" src="' + GICON.souls + '">';
+  if (ic === "stamina") return siIcon("stamina");
+  if (/^img\//.test(ic)) return '<img class="pnph" alt="" src="' + ic + '">';
+  return ic || PNSVG('<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>');
+}
+function pnGeneral(lines) { // groups the General notes; a point under another ("- ") stays with it, a heading ("## Soul Urn") leads the lines under it
+  var rows = [], intro = [], head = null;
+  lines.forEach(function (l, i) {
+    if (/^## /.test(l)) { var ht = l.slice(3).replace(/\[\[[hai]:([^\]]+)\]\]/g, "$1").trim(); head = /^patch \d+$/i.test(ht) ? null : { k: pnCatOf(ht), t: ht }; return; }
+    if (!rows.length && !intro.length && i === 0 && l.length > 150 && !/\d/.test(l)) { intro.push(l); return; } // a story at the top, not a change
+    var sub = /^ {2}/.test(l) || /^\s*[-–]\s+/.test(l);
+    rows.push({ l: l, sub: sub, k: sub ? null : pnCatOf(l), head: head });
+  });
+  for (var i = 0; i < rows.length; i++) { var r = rows[i]; // what a line without a keyword is about: its heading, the point it sits under, or the lines around it
+    if (r.sub) { r.k = i ? rows[i - 1].k : null; r.cust = i ? rows[i - 1].cust : null; continue; }
+    if (r.head && (!r.k || r.head.k)) { if (r.head.k) r.k = r.head.k; else if (!r.k) { r.k = "h:" + r.head.t; r.cust = r.head.t; } continue; }
+    if (r.k) continue;
+    var pv = i ? rows[i - 1].k : null, nx = null; for (var j = i + 1; j < rows.length; j++) if (!rows[j].sub && rows[j].k) { nx = rows[j].k; break; }
+    if (pv && (pv === nx || nx == null) && rows[i - 1].k === pv && !rows[i - 1].orph) r.k = pv; else if (!pv && i === 0 && nx) r.k = nx;
+    if (r.k && r.k.indexOf("h:") === 0) r.cust = rows[i - 1].cust;
+    if (!r.k) r.orph = true;
+  }
+  var groups = {}, order = [];
+  rows.forEach(function (r) { var k = r.k || "other"; if (!groups[k]) { groups[k] = { k: k, cust: r.cust, lines: [] }; order.push(k); } groups[k].lines.push(r.l); });
+  var keys = PNCATS.map(function (c) { return c[0]; }).filter(function (k) { return groups[k]; }).concat(order.filter(function (k) { return k.indexOf("h:") === 0; })).concat(groups.other ? ["other"] : []);
+  return '<section class="nhs"><div class="nsub">General</div>' + (intro.length ? '<p class="pnintro">' + pnText(intro[0]) + "</p>" : "") + '<div class="nhg">' + keys.map(function (k) {
+    var c = PNCATS.filter(function (x) { return x[0] === k; })[0], g = groups[k], name = c ? c[1] : k === "other" ? "Other" : g.cust, ic = c ? c[2] : "";
+    var nm = name.toLowerCase().replace(/[^a-z]/g, ""), ls = g.lines.map(function (l) { var m = /^(\s*)([A-Za-z][A-Za-z -]{1,20}):\s+/.exec(l); return m && m[2].toLowerCase().replace(/[^a-z]/g, "") === nm ? m[1] + l.slice(m[0].length).replace(/^./, function (ch) { return ch.toUpperCase(); }) : l; }); // "Sandbox: …" inside the Sandbox card says it twice
+    return '<div class="rgrp pncat"><div class="rhd"><span class="ric pnit pnci">' + pnIcon(ic) + "</span>" + esc(name) + '</div><div class="rch">' + pnList(ls) + "</div></div>";
+  }).join("") + "</div></section>";
 }
 function patchNotesHtml() {
   var P = state.pn.patches;
   return '<div id="revs" class="news">' + P.map(function (p, pi) {
     var body = "";
-    if (p.general.length) body += '<section class="nhs"><div class="nsub">General</div>' + pnList(p.general) + "</section>";
+    if (p.general.length) body += pnGeneral(p.general);
     if (p.items.length) body += '<section class="nhs"><div class="nsub">Items</div><div class="nhg">' + p.items.map(function (x) {
       var it = x.ic && state.byClass[x.ic];
       var head = x.item ? '<div class="rhd"><span class="ric pnit' + (it && slotOf(it) ? " " + slotOf(it) : "") + '">' + (it ? imgTag(itemArt(it), itemImg(it)) : "") + "</span>" + (it ? '<button class="pitem rhdb" data-pitem="' + esc(x.ic) + '">' + esc(nameOf(it)) + "</button>" : esc(x.item)) + "</div>" : "";
