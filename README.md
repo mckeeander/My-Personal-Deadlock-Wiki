@@ -5,6 +5,7 @@ This site is a personal study reference for Deadlock heroes, abilities and items
 
 - Deadlock is a trademark of Valve Corporation. Game data and art belong to Valve.
 - Hero, ability and item data come from the game files via the [Deadlock API](https://deadlock-api.com).
+- Some interface icons (the patch-note topic icons) are from [Lucide](https://lucide.dev), used under the ISC License (Copyright (c) Lucide Contributors 2022; portions Copyright (c) Cole Bemis 2013-2022 as part of Feather, MIT).
 - Ability notes, interactions and some glossary definitions are adapted from the [Deadlock Wiki](https://deadlock.wiki) and its contributors, used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This content (including `data/wiki.json`) is shared under the same license.
 
 ## How the data updates
