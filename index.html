@@ -1223,7 +1223,7 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .bpvs .gslh .lb{display:flex;gap:5px;align-items:baseline}.bpvs .gslh .lb .pr{color:var(--fg)}.bpvs .gslh .lb .bn2{color:var(--fg)}.bpvs .gslh .lb .s2{color:var(--spirit)}.bpvs .gslh .lb .w2{color:var(--weapon)}.bpvs .gslh .lb .dv{color:var(--dim);font-weight:400}.bpvs .gslh .bn2{color:var(--fg)}
 
 /* the weapon's banner: the gun large on a warm glow, its name and tags over the left side; DPS and its growth as two joined cards under it */
-.wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(85% 115% at 74% 48%,color-mix(in srgb,var(--weapon) 36%,transparent) 0,transparent 74%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
+.wpc .wph.wban{display:block;position:relative;min-height:156px;margin:0 -2px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--weapon) 30%,#3a2f25);background:radial-gradient(82% 110% at 74% 48%,color-mix(in srgb,var(--weapon) 31%,transparent) 0,transparent 74%),linear-gradient(160deg,#2a1f15 0,#140f0b 100%)}
 .wpc .wban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.4) 0,rgba(12,9,6,.12) 45%,transparent 65%);pointer-events:none}
 .wpc .wban .wimg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:70%;display:flex;justify-content:flex-end}
 .wpc .wban .wimg img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}.wpc .wban.cut .wimg{top:auto;bottom:-1px;transform:none;width:78%;right:-4%}.wpc .wban.cut .wimg img{max-height:none;filter:drop-shadow(-6px 0 16px rgba(0,0,0,.55))} /* cut off at the bottom: it stands on the edge instead of floating */
@@ -1236,8 +1236,8 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 
 /* the boon preview: each slider resets on its own with the × at the end of its line */
 #bpvbox .bpvsw{margin-right:30px}#bpvbox .bpvlb{margin-right:30px}
-.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s ease,transform .3s ease}.bpvx svg{transition:transform .3s ease}
-.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.off svg{transform:rotate(-90deg)}.bpvs .gslh .rgt{transition:opacity .25s ease}.bpvs .gslh .rgt.gz{opacity:0}@media (prefers-reduced-motion:reduce){.bpvx,.bpvx svg,.bpvs .gslh .rgt{transition:none}}.bpvx:active{background:rgba(255,255,255,.12)}
+.bpvx{position:absolute;right:-30px;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1}
+.bpvs.bn .bpvx{top:2px}.bpvx svg{width:13px;height:13px}.bpvx.off{opacity:.45;transform:scale(.86);pointer-events:none}.bpvx.off svg{transform:rotate(-90deg)}.bpvx.goff{animation:bxoff .45s ease both}.bpvx.goff svg{animation:bxoffs .45s ease both}.bpvx.gon{animation:bxon .45s ease both}.bpvx.gon svg{animation:bxons .45s ease both}@keyframes bxoff{from{opacity:1;transform:none}to{opacity:.45;transform:scale(.86)}}@keyframes bxoffs{from{transform:none}to{transform:rotate(-90deg)}}@keyframes bxon{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:none}}@keyframes bxons{from{transform:rotate(-90deg)}to{transform:none}}.bpvs .gslh .rgt.gin{animation:gin .4s ease both}.bpvs .gslh .rgt.gout{animation:gout .3s ease both}@keyframes gin{from{opacity:0}to{opacity:1}}@keyframes gout{from{opacity:1}to{opacity:0}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon,.bpvx.goff svg,.bpvx.gon svg,.bpvs .gslh .rgt.gin,.bpvs .gslh .rgt.gout{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body class="boot">
@@ -2832,14 +2832,15 @@ function setForm(on, keepEl) { // keep the tapped switch where it is on screen w
 var NOGUN = { citadel_weapon_werewolf_claws: 1 };
 var WNAME = { citadel_weapon_werewolf_claws: "Loose Muzzle" }; // the game file still calls it Lycan Claws; in game it's Loose Muzzle
 function ordinal(n) { var t = n % 100, u = n % 10; return n + (t >= 11 && t <= 13 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); }
-var GUNCUT = {}; // per picture: true when it runs off its bottom edge (a hard cut, not a fade)
+var GUNCUT = {}, GUNCUT0 = "archer_gun bebop_gun bull_gun chrono_gun digger_gun doorman_gun drifter_claw dynamo_gun haze_gun hornet_gun kelvin_gun nano_gun necro_hand priest_gun punkgoat_gun ratking_gun synth_gun unicorn_baton viscous_gun warden_gun werewolf_gun wraith_gun yamato_gun".split(" "); // per picture: true when it runs off its bottom edge (a hard cut, not a fade); GUNCUT0: the pictures known to, by file name, so nothing waits on a check
+function gunCutOf(src) { var f = String(src).split("/").pop().replace(/\.\w+(\?.*)?$/, ""); if (GUNCUT0.indexOf(f) >= 0) return true; return GUNCUT[src]; }
 function gunCut(src) { // looks once at the picture's bottom row; the banner moves the picture down to meet it
   GUNCUT[src] = false; var im = new Image(); im.crossOrigin = "anonymous";
   im.onload = function () { try { var c = document.createElement("canvas"), W = c.width = im.naturalWidth, H = c.height = im.naturalHeight, x = c.getContext("2d"); x.drawImage(im, 0, 0);
     var d = x.getImageData(0, H - 1, W, 1).data, n = 0; for (var i = 3; i < d.length; i += 4) if (d[i] > 200) n++;
     GUNCUT[src] = n > 15; if (GUNCUT[src]) Array.prototype.forEach.call(document.querySelectorAll(".wban"), function (b) { if (b.getAttribute("data-gsrc") === src) b.classList.add("cut"); });
   } catch (e) {} };
-  im.src = src;
+  im.src = src + (src.indexOf("?") < 0 ? "?" : "&") + "cors=1"; // its own copy: Safari won't let a page read a picture it already holds without permission
 }
 function dpsPair(h, dps) { // the weapon's DPS and DPS per boon, side by side like a stat and its growth
   var dp = statPool()["wep|Damage per second"] || [], me = dp.filter(function (x) { return x.h === h; })[0], gp = dpsGrowthPool(), mg = gp.filter(function (x) { return x.h === h; })[0];
@@ -2925,7 +2926,7 @@ function weaponCard(h, alt) { // alt: a second weapon the hero swaps to (Silver'
         '<div class="wfax">' + (showStart ? '<span style="left:' + (s0 / mx * 100).toFixed(1) + '%">full to ' + meters(i.damage_falloff_start_range) + "</span>" : "") + '<span class="fe">' + (!showStart && !flat && !nofall && !(cm && s0 >= cm) ? "full to " + meters(i.damage_falloff_start_range) + ", " : "") + endTxt + "</span></div></div>";
     }
     var cl2 = cn ? '<div class="wrow"><span class="wrl2">Clip <b class="wcn">' + cn + '</b></span><span class="wclip wfill" style="grid-template-columns:repeat(' + Math.min(cn, 60) + ',1fr);gap:' + (cn > 40 ? 1 : cn > 20 ? 2 : 3) + 'px">' + new Array(Math.min(cn, 60) + 1).join("<i></i>") + "</span>" + (crl ? "<em><b>" + esc(crl) + "</b> reload</em>" : "") + "</div>" : ""; // the clip size with its label, the reload on its own
-    var pair = dps && !alt ? dpsPair(h, dps) : "", gsrc = alt ? itemImg(w) : (gunImg(h) || itemImg(w)), cut = GUNCUT[gsrc]; if (cut == null && gsrc) gunCut(gsrc); // DPS and its growth per boon: two cards joined, each opening its own pop-up
+    var pair = dps && !alt ? dpsPair(h, dps) : "", gsrc = alt ? itemImg(w) : (gunImg(h) || itemImg(w)), cut = gunCutOf(gsrc); if (cut == null && gsrc) gunCut(gsrc); // DPS and its growth per boon: two cards joined, each opening its own pop-up
     return '<section class="wpn wpc"><div class="wph wban' + (cut ? " cut" : "") + '" data-gsrc="' + esc(gsrc) + '">' + '<div class="wimg">' + imgTag(alt ? itemImg(w) : (gunImg(h) || itemImg(w))) + '</div><div class="wttl"><h3>' + esc(title) + "</h3>" + (attrs ? '<div class="wtags">' + attrs + "</div>" : "") +
       (dps && !pair ? '<div class="wdps1">' + siIcon("dmg") + "<b>" + fmtNum(Math.round(dps)) + "</b> DPS</div>" : "") + "</div></div>" + pair + fo2 + cl2 + notesBlock(wa) + "</section>" + cmp;
   }
@@ -6792,11 +6793,11 @@ function bpvSlider(h) {
 }
 function bpvCtx(h) { var w = bpvInv(h, "weapon"), sp = bpvInv(h, "spirit"); return { boons: BOONS_PAGE, wpp: w ? w.bonus : 0, spx: sp ? sp.bonus : 0 }; }
 var BPV_RAF = 0;
-function bpvFade(el, html) { // fades only when the text appears or disappears; a change of number swaps in place
-  if (!el) return; clearTimeout(el._ft);
-  if (!html) { if (el.innerHTML && !el.classList.contains("gz")) { el.classList.add("gz"); el._ft = setTimeout(function () { el.innerHTML = ""; }, 260); } return; }
-  var fresh = !el.innerHTML || el.classList.contains("gz"); el.innerHTML = html;
-  if (fresh) { el.classList.add("gz"); void el.offsetWidth; el.classList.remove("gz"); }
+function bpvFade(el, html) { // the gain fades in with each new number, and out when it goes
+  if (!el) return;
+  if (!html) { if (el.innerHTML && !el.classList.contains("gout")) { clearTimeout(el._ft); el.classList.remove("gin"); el.classList.add("gout"); el._ft = setTimeout(function () { el.innerHTML = ""; el.classList.remove("gout"); }, 300); } return; }
+  if (html === el.innerHTML && !el.classList.contains("gout")) return; // nothing new
+  clearTimeout(el._ft); el.innerHTML = html; el.classList.remove("gout", "gin"); void el.offsetWidth; el.classList.add("gin");
 }
 function bpvPage() { // the page's cards at the slider's boons and the picked investment; the box's labels follow (its controls stay, so a drag isn't cut off)
   if (BPV_RAF) return;
@@ -6808,7 +6809,8 @@ function bpvPage() { // the page's cards at the slider's boons and the picked in
     var box = $("bpvbox"); if (!box) return;
     var tr = $("bpvtr"), bw = tr.parentNode; tr.value = BOONS_PAGE; bw.style.setProperty("--p", (BOONS_PAGE / MAX_BOONS * 100) + "%");
     Array.prototype.forEach.call(bw.querySelectorAll(".dt"), function (d) { d.classList.toggle("got", +d.getAttribute("data-dk") < BOONS_PAGE); });
-    Array.prototype.forEach.call(box.querySelectorAll(".bpvx"), function (x) { var k = x.getAttribute("data-bpvx"); x.classList.toggle("off", k === "boons" ? !BOONS_PAGE : BPV_INV[k] < 0); });
+    Array.prototype.forEach.call(box.querySelectorAll(".bpvx"), function (x) { var k = x.getAttribute("data-bpvx"), off = k === "boons" ? !BOONS_PAGE : BPV_INV[k] < 0; if (off === x.classList.contains("off")) return; // only on a change, so a drag never restarts it
+      x.classList.toggle("off", off); x.classList.remove("goff", "gon"); void x.offsetWidth; x.classList.add(off ? "goff" : "gon"); });
     box.querySelector("[data-bpvbl]").textContent = bpvBoonLbl(h); bpvFade(box.querySelector("[data-bpvbr]"), bpvBoonGain(h));
     Array.prototype.forEach.call(box.querySelectorAll(".bpvs.sp,.bpvs.wp"), function (e) { var sl = e.classList.contains("wp") ? "weapon" : "spirit"; e.querySelector("[data-bpvl]").textContent = bpvCur(h, sl); bpvFade(e.querySelector("[data-bpvr]"), bpvGain(h, sl)); });
     Array.prototype.forEach.call(box.querySelectorAll("[data-bpvsl]"), function (e) { var slot = e.getAttribute("data-bpvsl"), v = BPV_INV[slot] + 1, st = bpvStops(h, slot), w = e.parentNode;
