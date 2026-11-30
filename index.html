@@ -1133,7 +1133,7 @@ body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.sbk{transition:none}}
 .hnavrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)} /* the page's navigation, set apart from the hero */.hnavrow .back{margin:0}
 .hlks{display:flex;gap:6px}.hlks .hlk{width:46px;height:37px;padding:0;border-radius:999px}.hlks .hlk span{display:none}.hlk{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 4px;line-height:1;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--dim);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}.hlk svg{width:16px;height:16px;flex:none;color:var(--gold);display:block}.hlk span{display:block;line-height:16px}.hlk:active,.hlk.on{border-color:var(--gold)}.hlk{transition:border-color .25s ease}.hlk:active{transition:none}
-.ssnote{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.45}.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.ssnote{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.45}.ssame{margin:0;color:var(--dim);font-size:14px;line-height:1.5}.rself{font-weight:700;color:var(--fg);white-space:nowrap}.rlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .scsm span{display:block;margin-bottom:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .sctl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px} /* each tile as wide as its name or value */.sctb.odd{border-color:var(--c)!important;color:var(--c)} /* this hero is the one exception */
 .sctb{border:1px dashed #3d3450;border-radius:9px;padding:6px 10px;min-width:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3138,12 +3138,12 @@ function catCards(h, c0, opt) { // one category's cards; opt.noviz leaves out th
       } else if (r.l === "Crit reduction") { // only a few heroes have it: a tile among the small stats, outlined, rather than a row of its own
         r.inSmall = true;
         var crs = xs.slice().sort(function (a, b) { return b.n - a.n || (a.h.name < b.h.name ? -1 : 1); });
-        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: "", r: r, self: true, note: "Only " + (crs.length === 4 ? "four" : crs.length) + " heroes have it: " + crs.map(function (x) { return x.h.name + " " + sfmt(x.n, r); }).join(", ") + "." });
+        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: "", r: r, self: true, who: crs.map(function (x) { return x.h; }), note: "Only " + (crs.length === 4 ? "four" : crs.length) + " heroes have it: " + crs.map(function (x) { return x.h.name + " " + sfmt(x.n, r); }).join(", ") + "." });
       } else if (!spsc && (r.n == null || xs.length < 2 || shared(xs, r.n) || nearly(xs))) {
         r.inSmall = true;
         var nr = r.n != null && xs.length >= 2 && !shared(xs, r.n) && nearly(xs), note = "";
         if (nr) { var f = function (v) { return sfmt(v, r); }; var oddh = nr.odd.h.class_name; note = nr.odd.h === h ? h.name + " is the only hero with " + f(nr.odd.n) + ". Every other hero has " + f(nr.common) + "." : "Every hero has " + f(nr.common) + " except " + nr.odd.h.name + ", who has " + f(nr.odd.n) + "."; }
-        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: r.extra && r.val !== "" && boonOf(r) == null ? r.extra : "", r: r, note: note, odd: nr && nr.odd.h !== h ? nr.odd.h : null, self: !!(nr && nr.odd.h === h) });
+        small.push({ l: TILEL[r.l] || r.l, k: r.l, v: shown, x: r.extra && r.val !== "" && boonOf(r) == null ? r.extra : "", r: r, note: note, who: nr ? [nr.odd.h] : [], self: !!(nr && nr.odd.h === h) });
       } else {
         var sl2 = xs.length <= 3 && boonOf(r) == null; // a stat only two heroes have: the same short line
         units.push(tag([card(icon, title, r.val !== "" ? esc(r.val) : shown, sl2 ? "" : cardLine(h, xs, r.n, r, function (x) { return sfmt(x, r); }), sl2 ? "cmp slim" : "cmp", skey(r))], r));
@@ -3198,7 +3198,7 @@ function catCards(h, c0, opt) { // one category's cards; opt.noviz leaves out th
     var foot = "";
     if (small.length === 1 && small[0].r && small[0].r.l === "Spirit power") foot = ""; // Spirit: the shared start is said inside its card
     else if (small.length) foot = '<div class="sctl">' + small.map(function (t) { // tiles for the stats every hero shares; tapped, a card says so
-      return '<button class="sctb' + (t.self ? " odd" : "") + '" data-sl="' + esc(t.l) + '" data-sv="' + esc(String(t.v).replace(/<[^>]+>/g, "")) + '" data-sx="' + esc(t.x || "") + '" data-sn="' + esc(t.note || "") + '"' + (t.k && STATDESC[t.k] ? ' data-sd="' + esc(STATDESC[t.k]) + '"' : "") + (t.odd ? ' data-so="' + esc(t.odd.class_name) + '" data-son="' + esc(t.odd.name) + '"' : "") + ' data-sc="' + c[0] + '"><span>' + esc(t.l) + "</span><b>" + t.v + "</b>" + (t.x ? "<em>" + esc(t.x) + "</em>" : "") + "</button>";
+      return '<button class="sctb' + (t.self ? " odd" : "") + '" data-sl="' + esc(t.l) + '" data-sv="' + esc(String(t.v).replace(/<[^>]+>/g, "")) + '" data-sx="' + esc(t.x || "") + '" data-sn="' + esc(t.note || "") + '"' + (t.k && STATDESC[t.k] ? ' data-sd="' + esc(STATDESC[t.k]) + '"' : "") + (t.who && t.who.length ? ' data-sh="' + esc(t.who.map(function (x) { return x.class_name; }).join(",")) + '"' : "") + ' data-sc="' + c[0] + '"><span>' + esc(t.l) + "</span><b>" + t.v + "</b>" + (t.x ? "<em>" + esc(t.x) + "</em>" : "") + "</button>";
     }).join("") + "</div>";
     return '<section class="scs ' + c[0] + '"><div class="scbox">' + (c[1] ? "<h4>" + c[1] + "</h4>" : "") + body + foot + "</div></section>"; // the title inside the section's box
   }).join("");
@@ -3206,10 +3206,15 @@ function catCards(h, c0, opt) { // one category's cards; opt.noviz leaves out th
 document.addEventListener("click", function (e) { var w = e.target.closest ? e.target.closest(".wrank[data-sk], .wdps1[data-sk]") : null; if (w) statSheet(w.getAttribute("data-sk"), w.getAttribute("data-sk") === "wep|DPS per boon" ? "DPS per boon" : "Damage per second", null); }); // the DPS line and the per-boon line under the weapon's name
 document.addEventListener("click", function (e) { var c = e.target.closest ? e.target.closest(".scd.cmp[data-sk]") : null; if (c && !e.target.closest("a,button")) statSheet(c.getAttribute("data-sk"), c.getAttribute("data-st"), c.closest(".scs")); }); // a stat card opens every hero's value for it
 document.addEventListener("click", function (e) { var t = e.target.closest ? e.target.closest(".sctb") : null; if (t) sameSheet(t); });
-function linkOdd(txt, t) { // the odd hero's name in the note opens their page with this same card up
-  var so = t.getAttribute("data-so"), nm = t.getAttribute("data-son"); if (!so || !nm) return txt;
-  var oh = state.heroes.filter(function (x) { return x.class_name === so; })[0];
-  return txt.replace(esc(nm), '<button class="rlink" data-rhero="' + esc(so) + '">' + (oh ? '<img class="rli" alt="" src="' + esc(heroHead(oh)) + '">' : "") + esc(nm) + "</button>");
+function linkOdd(txt, t) { // each hero named in the note: bold with their picture; another hero's name opens their page with this same card up, this hero's own doesn't
+  var cs = (t.getAttribute("data-sh") || "").split(",").filter(Boolean), hs = state.heroes.filter(function (x) { return cs.indexOf(x.class_name) >= 0; }); if (!hs.length) return txt;
+  var by = {}; hs.forEach(function (x) { by[esc(x.name)] = x; });
+  var re = new RegExp("(^|[^\\w])(" + Object.keys(by).sort(function (a, b) { return b.length - a.length; }).map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![\\w])", "g"), done = {};
+  return txt.replace(re, function (m0, pre, nm) {
+    var x = by[nm]; if (done[nm]) return m0; done[nm] = 1;
+    var img = '<img class="rli" alt="" src="' + esc(heroHead(x)) + '">';
+    return pre + (x.class_name === state.hero ? '<b class="rself">' + img + nm + "</b>" : '<button class="rlink" data-rhero="' + esc(x.class_name) + '">' + img + nm + "</button>");
+  });
 }
 function openSameOn(label) { var t = [].filter.call(document.querySelectorAll(".sctb"), function (x) { return x.getAttribute("data-sl") === label; })[0]; if (t) sameSheet(t); }
 function sameSheet(t) { // a stat every hero shares: the value and a line saying so, no comparison
@@ -3219,11 +3224,11 @@ function sameSheet(t) { // a stat every hero shares: the value and a line saying
   ISTACK = []; FSTACK = [];
   clearTimeout(SWAPT); resetSwap(); $("sheetin").innerHTML = '<div class="swc">' + html + "</div>"; lockBody(); $("sheet").hidden = false; $("sheetin").scrollTop = 0;
   $("close").onclick = sinkSheet;
-  var lk = $("sheetin").querySelector(".rlink"), label = t.getAttribute("data-sl");
-  if (lk) lk.onclick = function () {
+  var label = t.getAttribute("data-sl");
+  Array.prototype.forEach.call($("sheetin").querySelectorAll(".rlink"), function (lk) { lk.onclick = function () {
     var to = lk.getAttribute("data-rhero"), fromHero = state.hero, fromY = window.pageYOffset || 0; closeSheet();
     slideForward(function () { state.from = null; renderHero(to); showBack(fromHero, fromY, { same: label }); setTimeout(function () { openSameOn(label); }, 200); });
-  };
+  }; });
 }
 var BUCKET = { "wep|Damage per second": 10, "wep|DPS per boon": 0.5, "boon|vit|Health": 5, "wep|Bullet velocity": 100, "wep|Bullets per sec": 1, "wep|Reload time": 0.25,
   "wep|Ammo": 5, "wep|Bullet damage": 2.5, "boon|wep|Bullet damage": 0.1 }; // stats whose ranked list groups heroes by range (this wide) rather than by exact value
