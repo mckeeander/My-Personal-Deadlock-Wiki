@@ -70,7 +70,7 @@
   "rejuvenator": {
    "duration": 180,
    "crystals": 3,
-   "drop_sec": 7.5,
+   "drop_sec": 6.5,
    "revive_health_pct": 100.0,
    "revive_delay_sec": 3.0
   },
