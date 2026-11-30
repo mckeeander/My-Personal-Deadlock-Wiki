@@ -558,7 +558,7 @@ body.jump #toppill,.hsecnav{bottom:calc(env(safe-area-inset-bottom,0px) + 86.5px
 .gsn{flex:none;max-width:46%;font-style:normal;font-size:12px;color:var(--gold);text-align:right;line-height:1.25}
 .gtier{color:#a77ff0;margin-right:3px;font-size:11px} /* the ◆ of the tier boxes */
 .gric{width:17px;height:17px;vertical-align:-4px;margin:0 1px}
-.gsi.pw .si{width:20px;height:20px;color:inherit}.gsi.pw.crate{color:var(--gold);box-shadow:none;background:var(--panel2)}.gsi.pw.crate img{width:100%;height:100%;object-fit:cover}
+.gsi.pw .si{width:20px;height:20px;color:inherit}.gsi.pw.crate{color:var(--gold);box-shadow:none;background:var(--panel2)}.gsi.pw.crate img{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box}
 .gsi.pw.fire_rate{color:var(--weapon);box-shadow:0 0 0 1.5px var(--weapon)}.gsi.pw.spirit{color:var(--spirit);box-shadow:0 0 0 1.5px var(--spirit)}
 .gsi.pw.health{color:var(--vital);box-shadow:0 0 0 1.5px var(--vital)}.gsi.pw.move_speed{color:var(--nav);box-shadow:0 0 0 1.5px var(--nav)}
 .gheff{display:inline-flex;align-items:center;gap:4px;flex:none}.gheff .gsp + .gsa{margin-left:0}
@@ -932,8 +932,8 @@ body{background:radial-gradient(125% 62% at 50% -6%,rgba(145,108,236,.25),rgba(1
 .gte{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px 6px 6px;border-radius:10px;background:rgba(var(--gcr),.07);border:1px solid rgba(var(--gcr),.22);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .gtkp{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(var(--gcr),.15);color:var(--gc);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gtkp svg{width:17px;height:17px}.gtkp.gtki svg{width:20px;height:20px}.gtkp.gtki{position:relative}.gtkp.gtki .itab{transform:scale(.72);transform-origin:top right}.gtkp.ph img{width:100%;height:100%;object-fit:cover}.gtkp.fit img{object-fit:contain;padding:2px;box-sizing:border-box}.gtkp.right img{object-position:88% 50%}
-.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:84%;height:auto;margin-top:2px} /* the top of the machine: its full width, a little room either side */.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%);clip-path:inset(0 0 24% 0)} /* the stand cut off, a couple of pixels clear of the bottom */ /* space above, the stand cut off below */.gtkp.rift img{padding:4px}
-.gtkp.ph{background:radial-gradient(circle at 50% 42%,rgba(235,228,245,.32),rgba(235,228,245,.08) 72%)} /* a lit backdrop so dark pictures read */
+.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:74%;height:auto;margin-top:3px} /* the top of the machine: its full width, a little room either side */.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%)} /* space above, the stand cut off below */.gtkp.rift img{padding:4px}
+.gtkp.ph{background:radial-gradient(circle at 50% 42%,rgba(235,228,245,.32),rgba(235,228,245,.08) 72%)}.gtkp.ph.fit,.gtkp.ph.urn,.gtkp.ph.sintop{background:radial-gradient(circle at 50% 45%,rgba(240,234,250,.62),rgba(240,234,250,.26) 75%)} /* a lit backdrop so dark pictures read */
 .gtkx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;white-space:normal}.gtkx i{display:flex;align-items:center;gap:2px}.gtkm{font-weight:500;color:color-mix(in srgb,var(--fg) 58%,transparent)} /* the (what happens) part of a label */.gte{padding:10px 12px}.gsoul{flex:none;width:6px;height:11px}.gtkx b{font-size:14px;font-weight:600}.gtkx i{font-style:normal;font-size:12px;color:#a9c3e6}
 .gte .gtc{color:var(--gc)}
 .gsft.gtkf{margin:12px 0 0 2px}
@@ -4913,7 +4913,7 @@ var GSI = { headshot: "gcrit", "fire-rate": "bps", melee: "fist", "spirit-power"
   "move-speed": "boot", stun: "stun", silence: "silence", sleep: "sleep", immobilize: "root", disarm: "disarm", bleed: "bleed", curse: "curse", burn: "burn",
   displace: "knock", slide: "slide", falloff: "range", dot: "duration" };
 // map terms that have a picture of their own (img/)
-var GIMG = { crates: "img/heavy-crate.jpg", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.jpg", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/troopers.jpg", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue.png" };
+var GIMG = { crates: "img/heavy-crate.jpg", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.jpg", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/troopers.jpg", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
 // hand-drawn icons for terms the game has no icon or picture for, so each card is recognisable at a glance
 var GSVG = {
   "bonus-damage": '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
@@ -5354,7 +5354,7 @@ function timelineHtml() {
   var stops = []; ev.forEach(function (e) { var last = stops[stops.length - 1]; if (last && last.s === e.s) last.ev.push(e); else stops.push({ s: e.s, ev: [e] }); });
   var mm = function (s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
   var TLP = { "neutral-camps-1": ["img/haunt/gutter-ghoul-1.png"], "neutral-camps-2": ["img/haunt/festival-spirit-2.png"], "neutral-camps-3": ["img/haunt/slum-shroom-3.png"], "crates": ["img/crate.jpg"], "sinners": ["img/sinners-sacrifice.png", "sintop"], "crates-tough": ["img/heavy-crate.jpg"],
-    "healing-snacks": ["img/snack.png", "fit"], "soul-well": ["img/soul-well.jpg"], "map-buffs": ["img/map-buff.jpg"], "golden-statues": ["img/golden-statue.png", "fit zo"], "soul-urn": ["img/soul-urn.png", "urn"], "unstable-rift": ["img/rift.jpg"] };
+    "healing-snacks": ["img/snack.png", "fit"], "soul-well": ["img/soul-well.jpg"], "map-buffs": ["img/map-buff.jpg"], "golden-statues": ["img/golden-statue-full.png", "fit"], "soul-urn": ["img/soul-urn.png", "urn"], "unstable-rift": ["img/rift.jpg"] };
   var TLK = { "neutral-camps-1": "ghoul", "neutral-camps-2": "ghoul", "neutral-camps-3": "ghoul", "healing-snacks": "snack", "golden-statues": "statue", crates: "crate", "soul-well": "soul",
     "map-buffs": "buff", sinners: "sinner", "soul-urn": "urn", "unstable-rift": "rift", guardian: "guardian", walker: "walker", patron: "patron", troopers: "trooper" };
   var pic = function (k, i) {
@@ -5545,7 +5545,7 @@ function sourcesHtml(g) {
     if (x.hero || x.item) return srcBtn(x, note, tier);
     if (x.crate) { // permanent pickups: one value per level, each level dropping from a later minute
       var cv = state.pw.crates.pickups[x.crate], vs = cv.values.filter(function (v) { return v != null; });
-      return '<div class="gsrc gsx gspw"><span class="gsi pw crate"><img alt="" src="img/golden-statue.png"></span><span class="gst"><b>Golden Statues</b></span><em class="gsn">' + vs.map(function (v) { return esc(v) + esc(cv.unit); }).join(" / ") + "</em></div>";
+      return '<div class="gsrc gsx gspw"><span class="gsi pw crate"><img alt="" src="img/golden-statue-full.png"></span><span class="gst"><b>Golden Statues</b></span><em class="gsn">' + vs.map(function (v) { return esc(v) + esc(cv.unit); }).join(" / ") + "</em></div>";
     }
     var pw = { Casting: "spirit", Gun: "fire_rate", Movement: "move_speed", Survival: "health" }[String(x.text || "").split(" ")[0]];
     var pwi = { spirit: "star", fire_rate: "bps", move_speed: "boot", health: "health" }[pw];
