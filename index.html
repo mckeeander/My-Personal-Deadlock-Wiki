@@ -1236,13 +1236,13 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .bpvx{position:absolute;right:-28px;top:14px;width:24px;height:24px;border-radius:50%;border:1px solid #3d344c;background:rgba(255,255,255,.05);color:var(--fg);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1}
 .bpvs.bn .bpvx{top:4px}.bpvx svg{width:11px;height:11px}.bpvx.off{opacity:.45;pointer-events:none}.bpvx.goff{animation:bxoff .68s ease both}.bpvx.gon{animation:bxon .68s ease both}@keyframes bxoff{from{opacity:1}to{opacity:.45}}@keyframes bxon{from{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){.bpvx.goff,.bpvx.gon{animation:none}}.bpvx:active{background:rgba(255,255,255,.12)}
 
-/* the folder-tab Ability order (on trial on one hero) */
+/* the Ability order: folder tabs on the chart card */
 .aofold .aoft{display:flex;gap:4px;align-items:flex-end;margin-top:16px;padding-left:24px;position:relative;z-index:1} /* in by the card's corner radius: every tab sits on its straight top edge */
 .aofold .aof{flex:none;padding:6px 12px;border:1px solid #2a2434;border-bottom:0;border-radius:10px 10px 0 0;background:#121017;color:var(--dim);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .aofold .aof.on{background:var(--panel);border-color:var(--line);color:var(--fg);padding:10px 12px 9px;margin-bottom:-1px;position:relative;box-shadow:inset 0 2px 0 var(--nav,#5a9cf0);cursor:default}
 .aofold .aof.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--panel)} /* covers the card's top edge under the picked tab */
-.aofold .aobx{position:relative;z-index:0}.aofold .aobx.notab{margin-top:16px}
-.aofold .aobx{padding-top:16px}.aorkb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel);z-index:2;pointer-events:none}.aorkb.r1{background:#e8c45a;color:#2a1f05}.aorkb.r2{background:#cf9d3a;color:#261803}.aorkb.r3{background:#c07a4a;color:#25130a}.aorkb.r4{background:#7d6a5c;color:#efe7df} /* metal ranks, kept in one warm family: gold, dark yellow, bronze, muted brown */.aofhd{margin:8px 2px 16px;font-size:13.5px;line-height:1.9;color:var(--dim)}.aofhd b{color:var(--fg);font-weight:600}
+.aofold .aobx{position:relative} /* no z-index of its own: the tap labels inside must rise above the tabs */.aofold .aobx.notab{margin-top:16px}
+.aofold .aobx{padding-top:16px}.aorkb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel);z-index:2;pointer-events:none}.aorkb.r1{background:#e8c45a;color:#2a1f05}.aorkb.r2{background:#cf9d3a;color:#261803}.aorkb.r3{background:#c07a4a;color:#25130a}.aorkb.r4{background:#9c5536;color:#f6e6dc} /* metal ranks in one warm family: gold, dark yellow, bronze, copper */.aofhd{margin:8px 2px 16px;font-size:13.5px;line-height:1.9;color:var(--dim)}.aofhd b{color:var(--fg);font-weight:600}
 .aofi{display:inline-flex;width:20px;height:20px;border-radius:6px;background:#2b2535;overflow:hidden;vertical-align:-5px;margin:0 4px 0 2px}.aofi img{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box}
 .aofits{margin:12px -10px -6px;padding:10px 12px 12px;border-top:1px solid var(--line)}.aofits p{margin:0 0 8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .aofrow{display:flex;flex-wrap:wrap;gap:10px 16px}
@@ -4057,20 +4057,8 @@ function aoSig(h) { return [1, 2, 3, 4].map(function (i) { return state.byClass[
 var AO_LINES = !/[?&]aochips/.test(location.search); // points as dashed lines with their number in the line; the earlier chips (1, 2, 5 tabs, back-to-back ones merged) stay in the code: set this to false, or open the site with ?aochips
 var AO_MERGE = 0.12;
 var AO_TOUCH = 12; // lines closer than this many pixels share one line and one "1+2" label // back-to-back points closer than this share of the timeline become one chip (the version without it: commit 99f232f)
-// a play style's own items (from the daily update): what its players buy clearly more than the hero's players overall
-function aoItemsHtml(h, B) {
-  if (!B.items) return "";
-  if (!B.items.length) return '<p class="aoitm aoitn">Nothing stands out: players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
-  var xs = B.items.filter(function (x) { return state.byClass[x[0]]; });
-  var icon = function (x) { var sl = slotOf(x); return '<span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(x), itemImg(x)) + "</span>"; };
-  return '<details class="notes aoitd"><summary>' + rowSvg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', "aoitbi") + "<span>Items bought more with this order</span>" + rowSvg('<path d="M6 9l6 6 6-6"/>', "aoitbc") + "</summary>" + // folds open from its own card, with the same fade as Notes
-    '<div class="aoits">' + xs.map(function (x) { var it = state.byClass[x[0]];
-      return '<div class="ppir aoitr" role="button" tabindex="0" data-pitem="' + esc(x[0]) + '">' + icon(it) + '<div class="ppit"><b>' + esc(nameOf(it)) + "</b><span>" + Math.round(x[1] * 100) + "% vs " + Math.round(x[2] * 100) + "% usually · around " + Math.max(1, Math.round(x[3] / 60)) + "m</span></div>" + rowSvg('<path d="M9 6l6 6-6 6"/>', "ppchev") + "</div>";
-    }).join("") + (B.itn < 40 ? '<p class="aoitm">Only ' + B.itn + " matches used exactly this order, so take these loosely.</p>" : "") + "</div></details>";
-}
-// the folder-tab layout (on trial): tabs as wide as their share, the picked one joined to the chart card; the card names the order
+// the Ability order layout: tabs as wide as their share, the picked one joined to the chart card; the card names the order
 // with icons and, under the chart, lists what players with this order buy clearly more than the hero overall
-var AO_FOLDER = { hero_deadpack: 1 };
 function aoFolderHtml(h, A, B, bi, sig, rows, axis) {
   var ic = function (s) { return '<span class="aofi"><img src="' + esc(itemImg(sig[s])) + '" alt=""></span>'; };
   var tabs = A.builds.length < 2 ? "" : '<div class="aoft" role="tablist" aria-label="Play styles by use rate">' + A.builds.map(function (b, i) {
@@ -4096,9 +4084,6 @@ function abilityOrderHtml(h) {
   var sig = aoSig(h); if (sig.some(function (x) { return !x; })) return "";
   var bi = Math.min(AO_TAB[h.class_name] || 0, A.builds.length - 1), B = A.builds[bi];
   var ico = function (s, c) { return '<span class="' + (c || "aoic") + '"><img src="' + esc(itemImg(sig[s])) + '" alt=""></span>'; };
-  var tabs = (A.builds.length < 2 ? "" : '<div class="aotw"><span class="aotl" aria-hidden="true">Use rate</span><div class="aotabs" role="tablist" aria-label="Play styles by use rate" style="grid-template-columns:repeat(' + A.builds.length + ',auto)">' + A.builds.map(function (b, i) { // one tab per play style, labelled with the share of players; the line under names the style
-    return '<button class="aotab' + (i === bi ? " on" : "") + '" role="tab" aria-selected="' + (i === bi) + '" data-aot="' + i + '" aria-label="Max ' + b.max.map(function (m) { return esc(nameOf(sig[m])); }).join(", then ") + ", " + Math.round(b.share * 100) + '% of players">' + Math.round(b.share * 100) + "%</button>";
-  }).join("") + '<span class="aoth" aria-hidden="true"></span></div></div>');
   var pts = B.pts, T = Math.max.apply(null, pts.map(function (p) { return p[2]; })), step = T > 2700 ? 10 : 5, ticks = [];
   for (var m = 0; m * 60 <= T + 30; m += step) ticks.push(m);
   var X = function (t) { return "calc((100% - var(--aop)) * " + (Math.min(t, T) / T).toFixed(4) + ")"; }; // 0m at the row's left edge; room on the right for the last chip
@@ -4127,11 +4112,7 @@ function abilityOrderHtml(h) {
     return '<div class="aor">' + ico(s).replace('class="aoic"', 'class="aoic" role="button" tabindex="0" aria-label="' + esc(nameOf(sig[s])) + '" data-tip="' + esc(nameOf(sig[s])) + '"') + '<div class="aotr">' + ticks.map(function (m) { return '<span class="aogl" data-k="g' + s + "-" + m + '" style="left:' + X(m * 60) + '"></span>'; }).join("") + mk + "</div></div>";
   }).join("");
   var axis = '<div class="aoax">' + ticks.map(function (m) { return '<span data-k="a' + m + '" style="left:' + X(m * 60) + '">' + m + "m</span>"; }).join("") + "</div>";
-  if (AO_FOLDER[h.class_name]) return aoFolderHtml(h, A, B, bi, sig, rows, axis); // trying the folder-tab layout on one hero first
-  return '<details class="phd aod" open><summary class="sec nofold"><span class="sect">Ability order</span></summary>' +
-    tabs +
-    '<div class="aobx' + (AO_LINES ? " lines" : "") + '"><div class="aohw"><p class="aohd">Max ' + B.max.map(function (m) { return "<b>" + esc(nameOf(sig[m])) + "</b>"; }).join(", then ") + "</p></div>" + '<p class="aorank aorank0"><b>' + Math.round(B.share * 100) + "%</b> of players in " + esc(aoRank()) + " max these " + (B.max.length === 3 ? "three" : "two") + " first.</p>" + // the first two abilities maxed, or three when the third splits the style
-    rows + axis + '</div>' + aoItemsHtml(h, B) + "</details>";
+  return aoFolderHtml(h, A, B, bi, sig, rows, axis);
 }
 function aoClock(t) { t = Math.round(+t); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
 function aoTimeTip(e) { // tap a line (or a cluster of them) or an unlock: the actual time, in a label above it
@@ -6652,11 +6633,7 @@ function foldDetails(d) {
   parts.forEach(function (q) {
     q.el._fold = id; if (q.mb0 !== q.mb1) q.el.style.marginBottom = q.mb0 + "px"; if (q.el.classList.contains("phd")) q.el.style.clipPath = "inset(-4px -4px 0 -4px)"; else q.el.style.overflow = "hidden"; q.el.style.height = q.h0 + "px"; // a chapter card clips only its bottom, so its edge (drawn just outside it) is never shaved off mid-animation
     q.el.classList.toggle("closing", !q.on); // the chevron turns at once
-    if (q.el.classList.contains("aoitd")) { q.kids.forEach(function (k) { // no opacity on the items (Safari drew a fading layer a pixel off): a cover in the card's colour fades instead
-      var cv = document.createElement("i"); cv.className = "aocov"; k.appendChild(cv); var bg = getComputedStyle(q.el).backgroundColor, clear = bg.replace(/rgba?\(([^,]+),([^,]+),([^,)]+)(,[^)]*)?\)/, "rgba($1,$2,$3,0)");
-      var an = cv.animate(q.on ? [{ backgroundColor: bg }, { backgroundColor: clear }] : [{ backgroundColor: clear }, { backgroundColor: bg }], { duration: q.on ? dur * 0.9 : Math.min(200, dur * 0.6), delay: q.on ? dur * 0.1 : 0, easing: q.on ? "ease-out" : "ease-in", fill: "both" });
-      an.onfinish = an.oncancel = function () { if (q.on) cv.remove(); }; (q.covers = q.covers || []).push(cv);
-    }); } else q.kids.forEach(function (k) {
+    q.kids.forEach(function (k) {
       k.animate(q.on ? [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }] : [{ opacity: 1 }, { opacity: 0 }],
         { duration: q.on ? dur * 0.9 : Math.min(200, dur * 0.6), delay: q.on ? dur * 0.1 : 0, easing: q.on ? "ease-out" : "ease-in", fill: "both" });
     });
@@ -6670,7 +6647,7 @@ function foldDetails(d) {
       if (q.el._fold !== id) return;
       q.el._fold = null; q.el._stop = null; q.el._busy = false;
       q.el.open = q.on; q.el.style.height = ""; q.el.style.marginBottom = ""; q.el.style.overflow = ""; q.el.style.clipPath = ""; q.el.classList.remove("closing");
-      q.kids.forEach(function (k) { k.getAnimations().forEach(function (x) { x.cancel(); }); }); (q.covers || []).forEach(function (c) { c.remove(); }); q.covers = null;
+      q.kids.forEach(function (k) { k.getAnimations().forEach(function (x) { x.cancel(); }); });
       if (q.on) settleHeight(q.el, q.h1); // a picture that loaded during or after the opening changes the height: glide to it instead of jumping
     });
   }
