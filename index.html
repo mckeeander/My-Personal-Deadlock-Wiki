@@ -1239,7 +1239,7 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .aofits{margin:12px -10px -6px;padding:10px 12px 12px;border-top:1px solid var(--line)}.aofits p{margin:0 0 8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .aofrow{display:flex;flex-wrap:wrap;gap:10px 16px}
 .aofit{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.aofit .ric.pnit{width:36px;height:36px;margin:0;flex:none}.aoft2{display:flex;flex-direction:column;justify-content:center;line-height:1.2}.aoft2 b{font-size:12.5px;font-weight:600;color:var(--fg);white-space:nowrap}.aoft2 i{font-style:normal;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}.aoft2 i em{font-style:normal;font-weight:700}
+.aofit .ric.pnit{width:36px;height:36px;margin:0;flex:none}.aoft2{display:flex;flex-direction:column;justify-content:center;line-height:1.2}.aoft2 b{font-size:12.5px;font-weight:600;color:var(--fg);white-space:nowrap}.aoft2 i{font-style:normal;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 .aofnone{margin:12px -10px -6px;padding:10px 12px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 </style>
 </head>
@@ -4058,7 +4058,7 @@ function aoFolderHtml(h, A, B, bi, sig, rows, axis) {
   var its = "";
   if (B.items && B.items.length) its = '<div class="aofits"><p>Bought more with this order</p><div class="aofrow">' + B.items.filter(function (x) { return state.byClass[x[0]]; }).map(function (x) {
     var it = state.byClass[x[0]], sl = slotOf(it);
-    return '<button class="aofit pitem" data-pitem="' + esc(x[0]) + '"><span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(it), itemImg(it)) + '</span><span class="aoft2"><b>' + esc(nameOf(it)) + "</b><i><em>" + Math.round(x[1] * 100) + "%</em> vs " + Math.round(x[2] * 100) + "%</i></span></button>";
+    return '<button class="aofit pitem" data-pitem="' + esc(x[0]) + '"><span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(it), itemImg(it)) + '</span><span class="aoft2"><b>' + esc(nameOf(it)) + "</b><i>" + Math.round(x[1] * 100) + "% vs " + Math.round(x[2] * 100) + "%</i></span></button>";
   }).join("") + "</div></div>";
   else if (B.items) its = '<p class="aofnone">Players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
   // each ability's rank, by when it gets its last point (one never finished comes last): a numbered badge on its icon in the chart
