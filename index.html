@@ -1231,8 +1231,8 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 
 /* the Ability order: folder tabs on the chart card */
 .aofold .aoft{display:flex;gap:4px;align-items:flex-end;margin-top:16px;padding-left:24px;position:relative;z-index:1} /* in by the card's corner radius: every tab sits on its straight top edge */
-.aofold .aof{flex:none;padding:6px 12px;border:1px solid #2a2434;border-bottom:0;border-radius:10px 10px 0 0;background:#121017;color:var(--dim);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.aofold .aof.on{background:var(--panel);border-color:var(--line);color:var(--fg);padding:10px 12px 9px;margin-bottom:-1px;position:relative;box-shadow:inset 0 2px 0 var(--nav,#5a9cf0);cursor:default}
+.aofold .aof{flex:none;padding:6px 12px 6px 15px;border:1px solid #2a2434;border-bottom:0;border-radius:10px 10px 0 0;background:#121017;color:var(--dim);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.aofold .aof.on{background:var(--panel);border-color:var(--line);color:var(--fg);padding:10px 12px 9px 15px;margin-bottom:-1px;position:relative;box-shadow:inset 0 2px 0 var(--nav,#5a9cf0);cursor:default}
 .aofold .aof.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--panel)} /* covers the card's top edge under the picked tab */
 .aofold .aobx{position:relative} /* no z-index of its own: the tap labels inside must rise above the tabs */.aofold .aobx.notab{margin-top:16px}
 .aofold .aobx{padding-top:16px}.aorkb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel);z-index:2;pointer-events:none}.aorkb.r1{background:#e8c45a;color:#2a1f05}.aorkb.r2{background:#cf9d3a;color:#261803}.aorkb.r3{background:#c07a4a;color:#25130a}.aorkb.r4{background:#9c5536;color:#f6e6dc} /* metal ranks in one warm family: gold, dark yellow, bronze, copper */
