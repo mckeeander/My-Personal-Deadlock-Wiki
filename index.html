@@ -4069,7 +4069,7 @@ function aoFolderHtml(h, A, B, bi, sig, rows, axis) {
     var it = state.byClass[x[0]], sl = slotOf(it);
     return '<button class="aofit pitem" data-pitem="' + esc(x[0]) + '"><span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(it), itemImg(it)) + '</span><span class="aoft2"><b>' + esc(nameOf(it)) + "</b><i>" + Math.round(x[1] * 100) + "% vs " + Math.round(x[2] * 100) + "%</i></span></button>";
   }).join("") + "</div></div>";
-  else if (B.items) its = '<p class="aofnone">Nothing stands out: players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
+  else if (B.items) its = '<p class="aofnone">Players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
   // each ability's rank, by when it gets its last point (one never finished comes last): a numbered badge on its icon in the chart
   var t3 = [0, 1, 2, 3].map(function (sl) { var q = B.pts.filter(function (x) { return x[0] === sl && x[1] === 3; })[0]; return q ? q[2] : 1e9 + sl; });
   var rank = [0, 1, 2, 3].sort(function (a, b) { return t3[a] - t3[b]; }), rk = {}; rank.forEach(function (sl, i) { rk[sl] = i + 1; });
