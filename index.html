@@ -657,18 +657,11 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .phb img{width:24px;height:24px;object-fit:contain;opacity:.6;transition:opacity .25s ease}.phb.on{border-color:var(--gold);color:var(--gold);background:rgba(230,180,90,.08)}body.chband #revwrap .phb.on{border-color:#5fc87a;color:#7fd896;background:rgba(95,200,122,.1)}.phb.on img{opacity:1}
 .phsum{font-style:normal;font-weight:400;font-size:12.5px;color:var(--dim);margin-left:8px}
 .phist .pho{display:none}.phist.all .pho{display:block}.phist .phx,.phist .rgrp.phx{display:none!important}
-.ipage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px;margin-bottom:18px} /* the item page: its card, set apart from the patch history below */.ipl .pnl{margin-top:4px}
-.aotw{display:flex;flex-direction:column;align-items:center;margin:14px 0 0}
-.aotl{position:relative;z-index:1;margin-bottom:-1px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);padding:5px 12px 3px} /* a narrow tab on top of the switch, just wide enough for its words */ /* the label sits inside the switch's frame, above the tabs */
-.aotabs{position:relative;display:inline-grid;gap:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.ipage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px;margin-bottom:18px} /* the item page: its card, set apart from the patch history below */.ipl .pnl{margin-top:4px} /* a narrow tab on top of the switch, just wide enough for its words */ /* the label sits inside the switch's frame, above the tabs */
 .aotab{position:relative;z-index:1;border:0;background:transparent;border-radius:8px;padding:6px 16px;color:var(--dim);font:inherit;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:color .3s ease}
-.aotab.on{color:var(--fg)}
-.aoth{position:absolute;top:3px;left:3px;border-radius:8px;background:rgba(196,160,78,.16);box-shadow:inset 0 0 0 1px var(--gold)} /* the highlight behind the picked tab; it slides when you switch */
-.aorank{font-size:12.5px;line-height:1.45;color:var(--dim);margin:8px 0 0}.aorank b{color:var(--fg);font-weight:600}
-.aotw + .aobx{margin-top:16px}
+.aotab.on{color:var(--fg)} /* the highlight behind the picked tab; it slides when you switch */
 .aoic.tip::after{content:attr(data-tip);position:absolute;z-index:6;left:-2px;bottom:calc(100% + 7px);white-space:nowrap;background:#2b2540;border:1px solid #3e3658;color:var(--fg);font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.5);pointer-events:none;animation:aotip .18s ease-out} /* tap an ability's icon to see its name */
-@keyframes aotip{from{opacity:0;transform:translateY(3px)}}
-.aohw{display:flex;align-items:flex-start;gap:8px}.aohw .aohd{flex:1;min-width:0}.aohd{margin-bottom:0!important}.aorank0{margin:2px 0 10px 2px!important}details.notes.aoitd{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px}details.notes.aoitd[open]{padding-bottom:10px}details.notes.aoitd > summary{color:var(--fg);font-size:13.5px;font-weight:600;padding:11px 0;gap:8px}.aoitbi{width:16px;height:16px;flex:none}.aoitd summary span{flex:1}.aoitbc{width:16px;height:16px;flex:none;color:var(--dim);transition:transform .25s ease}.aoitd[open] .aoitbc{transform:rotate(180deg)}.aoitd.closing .aoitbc{transform:none}.aoitn{margin-top:10px}.aoits{position:relative;border-top:1px solid var(--line);padding-top:10px}.aocov{position:absolute;inset:-1px -2px -12px;pointer-events:none;z-index:2}.aoith{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.aoitr + .aoitr{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.aoitm{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}.aoitm + .aoitm{margin-top:8px}.aoitk{margin:-4px 0 10px;font-size:12px}.aoitry{background:none;border:0;padding:0;font:inherit;color:var(--fg);text-decoration:underline;cursor:pointer}.aohd{font-size:13.5px;color:var(--dim);margin:2px 0 10px 2px}.aohd b{color:var(--fg);font-weight:600} /* the style, named at the top of the chart card */
+@keyframes aotip{from{opacity:0;transform:translateY(3px)}} /* the style, named at the top of the chart card */
 .aobx{--aop:11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
 .aor{display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;margin-bottom:5px}
 .aoic{position:relative;box-shadow:0 1.5px 0 #141020;cursor:pointer;-webkit-tap-highlight-color:transparent;width:30px;height:30px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.aoic img{width:22px;height:22px;object-fit:contain}
@@ -1242,12 +1235,11 @@ body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{tr
 .aofold .aof.on{background:var(--panel);border-color:var(--line);color:var(--fg);padding:10px 12px 9px;margin-bottom:-1px;position:relative;box-shadow:inset 0 2px 0 var(--nav,#5a9cf0);cursor:default}
 .aofold .aof.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--panel)} /* covers the card's top edge under the picked tab */
 .aofold .aobx{position:relative} /* no z-index of its own: the tap labels inside must rise above the tabs */.aofold .aobx.notab{margin-top:16px}
-.aofold .aobx{padding-top:16px}.aorkb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel);z-index:2;pointer-events:none}.aorkb.r1{background:#e8c45a;color:#2a1f05}.aorkb.r2{background:#cf9d3a;color:#261803}.aorkb.r3{background:#c07a4a;color:#25130a}.aorkb.r4{background:#9c5536;color:#f6e6dc} /* metal ranks in one warm family: gold, dark yellow, bronze, copper */.aofhd{margin:8px 2px 16px;font-size:13.5px;line-height:1.9;color:var(--dim)}.aofhd b{color:var(--fg);font-weight:600}
-.aofi{display:inline-flex;width:20px;height:20px;border-radius:6px;background:#2b2535;overflow:hidden;vertical-align:-5px;margin:0 4px 0 2px}.aofi img{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box}
+.aofold .aobx{padding-top:16px}.aorkb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel);z-index:2;pointer-events:none}.aorkb.r1{background:#e8c45a;color:#2a1f05}.aorkb.r2{background:#cf9d3a;color:#261803}.aorkb.r3{background:#c07a4a;color:#25130a}.aorkb.r4{background:#9c5536;color:#f6e6dc} /* metal ranks in one warm family: gold, dark yellow, bronze, copper */
 .aofits{margin:12px -10px -6px;padding:10px 12px 12px;border-top:1px solid var(--line)}.aofits p{margin:0 0 8px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .aofrow{display:flex;flex-wrap:wrap;gap:10px 16px}
 .aofit{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.aofit .ric.pnit{width:36px;height:36px;margin:0;flex:none}.aoft2{display:flex;flex-direction:column;justify-content:center;line-height:1.2}.aoft2 b{font-size:12.5px;font-weight:600;color:var(--fg);white-space:nowrap}.aoft2 i{font-style:normal;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.aofit .ric.pnit{width:36px;height:36px;margin:0;flex:none}.aoft2{display:flex;flex-direction:column;justify-content:center;line-height:1.2}.aoft2 b{font-size:12.5px;font-weight:600;color:var(--fg);white-space:nowrap}.aoft2 i{font-style:normal;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}.aoft2 i em{font-style:normal;font-weight:700;color:var(--fg)}
 .aofnone{margin:12px -10px -6px;padding:10px 12px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 </style>
 </head>
@@ -4060,14 +4052,13 @@ var AO_TOUCH = 12; // lines closer than this many pixels share one line and one 
 // the Ability order layout: tabs as wide as their share, the picked one joined to the chart card; the card names the order
 // with icons and, under the chart, lists what players with this order buy clearly more than the hero overall
 function aoFolderHtml(h, A, B, bi, sig, rows, axis) {
-  var ic = function (s) { return '<span class="aofi"><img src="' + esc(itemImg(sig[s])) + '" alt=""></span>'; };
   var tabs = A.builds.length < 2 ? "" : '<div class="aoft" role="tablist" aria-label="Play styles by use rate">' + A.builds.map(function (b, i) {
     return '<button class="aotab aof' + (i === bi ? " on" : "") + '" role="tab" aria-selected="' + (i === bi) + '" data-aot="' + i + '" aria-label="Max ' + b.max.map(function (m) { return esc(nameOf(sig[m])); }).join(", then ") + ", " + Math.round(b.share * 100) + '% of players">' + Math.round(b.share * 100) + "%</button>";
   }).join("") + "</div>";
   var its = "";
   if (B.items && B.items.length) its = '<div class="aofits"><p>Bought more with this order</p><div class="aofrow">' + B.items.filter(function (x) { return state.byClass[x[0]]; }).map(function (x) {
     var it = state.byClass[x[0]], sl = slotOf(it);
-    return '<button class="aofit pitem" data-pitem="' + esc(x[0]) + '"><span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(it), itemImg(it)) + '</span><span class="aoft2"><b>' + esc(nameOf(it)) + "</b><i>" + Math.round(x[1] * 100) + "% vs " + Math.round(x[2] * 100) + "%</i></span></button>";
+    return '<button class="aofit pitem" data-pitem="' + esc(x[0]) + '"><span class="ric pnit' + (sl ? " " + sl : "") + '">' + imgTag(itemArt(it), itemImg(it)) + '</span><span class="aoft2"><b>' + esc(nameOf(it)) + "</b><i><em>" + Math.round(x[1] * 100) + "%</em> vs " + Math.round(x[2] * 100) + "%</i></span></button>";
   }).join("") + "</div></div>";
   else if (B.items) its = '<p class="aofnone">Players who use this order buy about what other ' + esc(h.name) + " players buy.</p>";
   // each ability's rank, by when it gets its last point (one never finished comes last): a numbered badge on its icon in the chart
@@ -4132,7 +4123,6 @@ function aoTimeTip(e) { // tap a line (or a cluster of them) or an unlock: the a
   return true;
 }
 function aoLayout(root) { // chips spent close together would overlap: each one is nudged just right of the one before it in its row
-  Array.prototype.forEach.call((root || document).querySelectorAll(".aotabs"), function (t) { var on = t.querySelector(".aotab.on"), th = t.querySelector(".aoth"); if (on && th) { th.style.left = on.offsetLeft + "px"; th.style.width = on.offsetWidth + "px"; th.style.top = on.offsetTop + "px"; th.style.height = on.offsetHeight + "px"; } }); // the gold highlight sits behind the picked tab
   Array.prototype.forEach.call((root || document).querySelectorAll(".aotr"), function (tr) {
     var u = tr.querySelector(".aou"); if (u) { u.style.marginLeft = ""; if (u.offsetLeft < 4) u.style.marginLeft = (4 - u.offsetLeft - 1) + "px"; } // an unlock in the first seconds sits just inside the row's rounded corner, which would otherwise clip all but its top pixel
     // every number sits centred in its line; lines so close that their numbers would touch become one line reading "1+2" (gold if it includes the 5)
@@ -4212,7 +4202,7 @@ function aoRender(h) { var w = $("aowrap"); if (w && h) { w.innerHTML = abilityO
 function aoSwitch(h, i) {
   var w = $("aowrap"); if (!w || !h) return;
   var calm = !w.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var oth = w.querySelector(".aoth"), t0 = oth ? { l: oth.offsetLeft, w: oth.offsetWidth } : null, old = {}, pars = w.querySelectorAll(".aotr,.aoax");
+  var old = {}, pars = w.querySelectorAll(".aotr,.aoax");
   if (!calm) Array.prototype.forEach.call(w.querySelectorAll("[data-k]"), function (el) {
     if (!el.offsetParent) return; // merged into its neighbour's line
     var pi = Array.prototype.indexOf.call(pars, el.parentNode); old[el.getAttribute("data-k")] = { x: el.getBoundingClientRect().left, pi: pi, node: el.cloneNode(true) };
@@ -4220,7 +4210,6 @@ function aoSwitch(h, i) {
   AO_TAB[h.class_name] = i; aoRender(h);
   if (calm) return;
   var D = 420, E = "cubic-bezier(.4,0,.2,1)", np = w.querySelectorAll(".aotr,.aoax"), seen = {};
-  var th = w.querySelector(".aoth"); if (th && t0) th.animate([{ left: t0.l + "px", width: t0.w + "px" }, { left: th.style.left, width: th.style.width }], { duration: 320, easing: E });
   Array.prototype.forEach.call(w.querySelectorAll("[data-k]"), function (el) {
     var k = el.getAttribute("data-k"), o = old[k]; seen[k] = 1; if (!el.offsetParent) return;
     if (!o) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 180, easing: "ease-out", fill: "backwards" }); return; }
@@ -4233,8 +4222,6 @@ function aoSwitch(h, i) {
     var g = o.node; g.removeAttribute("data-k"); g.style.left = (o.x - par.getBoundingClientRect().left) + "px"; g.style.marginLeft = "0"; g.style.transform = "none"; g.style.pointerEvents = "none";
     par.appendChild(g); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-in", fill: "forwards" }).onfinish = function () { if (g.parentNode) g.parentNode.removeChild(g); };
   });
-  // the two lines of text fade in by their colour: an opacity fade put them on a layer of their own, and iOS redrew them a couple of pixels off
-  Array.prototype.forEach.call(w.querySelectorAll(".aohd, .aohd b, .aorank, .aorank b"), function (p) { var c = getComputedStyle(p).color; p.animate([{ color: "transparent" }, { color: c }], { duration: 300, easing: "ease-out" }); });
 }
 // Long chapters get long glints down their sides, alternating left and right at varied heights, so the card's edge shows up
 // as you scroll through it. The heights are seeded by hero and chapter, so a page looks the same every time it opens.
