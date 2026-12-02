@@ -17,7 +17,8 @@
 :root{
   --bg:#14111a; --panel:#1d1926; --panel2:#262031; --line:#3a3248;
   --col:540px; /* the content column at its widest (tablets and up); phones are narrower than this anyway */
-  --hcw:462px; /* tablets: the hero card, just room for the longest row of tags (The Doorman's) on one line */
+  --wbw:440px; /* tablets: the gun banner and the DPS cards under it, centred in the weapon card */
+  --hcw:462px; /* tablets: the hero card's width; fitHeroCard measures the real one with this device's font */
   --fg:#f1e9d8; --dim:#a69cb5; --gold:#e6b45a; --spirit:#b583f0; --weapon:#e8a24a; --vital:#6fc56d; --red:#e0584f;
   --disp:"Cinzel","Trajan Pro",Georgia,serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -685,7 +686,7 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .aou{position:absolute;top:0;height:28px;width:2px;margin-left:-1px;background:repeating-linear-gradient(to bottom,rgba(216,207,245,.7) 0 3px,transparent 3px 5px)} /* the unlock: a vertical dotted line behind the chips; 6 dots of 3px with 2px gaps fill the 28px row exactly, so both ends match */
 .aoax{position:relative;height:16px;margin-left:37px;font-size:9.5px;color:var(--dim)}.aoax span{position:absolute;top:2px;transform:translateX(-50%)}.aoax span:first-child{transform:none}
 .ppnote b{color:var(--fg);font-weight:600}
-@media (min-width:600px){#main .hero-h{max-width:var(--hcw);margin-left:auto;margin-right:auto}#main .hero-h .tags{flex-wrap:nowrap}.chj{margin-right:calc((100% - var(--hcw))/2 + 16px)!important}} /* tablets: the hero card only as wide as the longest row of tags needs (The Doorman's), centred; the jump tab follows its right edge */
+@media (min-width:600px){#main .hero-h{width:max-content;min-width:var(--hcw);max-width:100%;margin-left:auto;margin-right:auto}#main .hero-h .tags{flex-wrap:nowrap}#main .hero-h .tag{flex:none;white-space:nowrap}.chj{margin-right:calc((100% - var(--hcw))/2 + 16px)!important}.wpc .wph.wban,.wpc .wdpair{width:auto;max-width:var(--wbw);margin-left:auto!important;margin-right:auto!important}} /* tablets: every hero card the same width, just room for the longest row of tags (measured on the device, see fitHeroCard), centred; a tag never breaks and the card grows rather than wrap them; the jump tab follows its right edge; the gun banner and its DPS cards a set width (--wbw), centred, so the gun isn't blown up to fill the column */
 #main .hero-h:has(+ .chj){margin-bottom:0}.chj{display:flex;width:max-content;margin:-1px 16px 22px auto;position:relative;z-index:1;gap:2px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:2px 4px 4px} /* jump to the later chapters: a small tab hanging from the hero card's bottom-right */
 .chjb{display:flex;align-items:center;justify-content:center;width:40px;height:34px;border:0;background:none;border-radius:9px;color:var(--dim);-webkit-tap-highlight-color:transparent}
 .chjb svg{width:17px;height:17px;color:#efe6d4;opacity:.9}.chjb:active{background:rgba(255,255,255,.05);color:var(--fg)}
@@ -4287,6 +4288,18 @@ function revisionsHtml0(h) {
   return cards ? '<div class="sec">Revisions</div><div id="revs">' + cards + "</div>" : "";
 }
 var CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var HCW = 0;
+function fitHeroCard() { // the hero card's width on tablets: the widest row of tags of any hero, on one line, measured once with this device's own font (system fonts differ in width), plus the portrait and padding
+  if (HCW || !state.heroes || !state.heroes.length) return;
+  var main = $("main"); if (!main) return;
+  var pr = document.createElement("div"); pr.className = "hero-h"; pr.setAttribute("aria-hidden", "true"); pr.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;width:auto;min-width:0;max-width:none";
+  pr.innerHTML = state.heroes.map(function (h) { return (h.tags || []).length ? '<div class="tags" style="flex-wrap:nowrap;width:max-content">' + h.tags.map(function (t) { return '<span class="tag" style="flex:none;white-space:nowrap">' + esc(t) + "</span>"; }).join("") + "</div>" : ""; }).join("");
+  main.appendChild(pr);
+  var w = 0; Array.prototype.forEach.call(pr.querySelectorAll(".tags"), function (t) { w = Math.max(w, t.getBoundingClientRect().width); });
+  pr.remove(); if (!w) return;
+  HCW = Math.ceil(w) + 96 + 12 + 4 + 12 + 2 + 8; // portrait, gap, the text's left pad, the card's right pad, border, a little for the tilted labels and their shadows
+  document.documentElement.style.setProperty("--hcw", HCW + "px");
+}
 function renderHero(cn) {
   var h = state.heroes.filter(function (x) { return x.class_name === cn; })[0];
   if (!h) { state.hero = null; return renderHeroes(); }
@@ -4322,6 +4335,7 @@ function renderHero(cn) {
   document.body.classList.add("chband"); // every hero page: Base stats flat, Abilities and Popular items on raised panels, the shorter chapters in cards
   document.body.classList.toggle("chadj", !$("aowrap").innerHTML); // no Ability order card between the two raised panels: the second matches the first's tilt
   sbkShow(sbkWanted()); heroCard(); chjFill(); aoLayout($("aowrap")); popLayout($("popwrap")); requestAnimationFrame(function () { chapterGlints(); });
+  fitHeroCard();
   var tg = document.querySelector("#main .hero-h .tags"); if (tg) requestAnimationFrame(function () { tg.classList.toggle("one", tg.offsetHeight < 34); }); // tags on one line get a little more room under the name
   var bk0 = $("back"); if (bk0 && !trialBack) { bk0.insertAdjacentHTML("afterend", heroLinks()); var row = document.createElement("div"); row.className = "hnavrow"; bk0.parentNode.insertBefore(row, bk0); row.appendChild(bk0); row.appendChild(document.querySelector("#main .hlks")); } // All heroes on the left, the section links on the right of the same line
   $("jbar").innerHTML = abs.length ? jumpItems(abs, fp) : "";
