@@ -16,6 +16,8 @@
 <style>
 :root{
   --bg:#14111a; --panel:#1d1926; --panel2:#262031; --line:#3a3248;
+  --col:540px; /* the content column at its widest (tablets and up); phones are narrower than this anyway */
+  --hcw:462px; /* tablets: the hero card, just room for the longest row of tags (The Doorman's) on one line */
   --fg:#f1e9d8; --dim:#a69cb5; --gold:#e6b45a; --spirit:#b583f0; --weapon:#e8a24a; --vital:#6fc56d; --red:#e0584f;
   --disp:"Cinzel","Trajan Pro",Georgia,serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -28,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 img{max-width:100%}
 /* the title, buttons and tabs sit at the bottom, within thumb reach */
 header{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);display:flex;flex-direction:column-reverse;
-  padding:0 max(0px,calc((100% - 600px)/2)) 0;transition:transform .15s ease-out}
+  padding:0 max(0px,calc((100% - var(--col))/2)) 0;transition:transform .15s ease-out}
 /* bottom navigation: a plain bar with an icon over each label, like an iPhone tab bar; the active tab lights up in its colour */
 header{--bar:#1d1926;border-top:3px solid var(--line);background:var(--bar)}
 body.kb header{padding-bottom:0}
@@ -76,9 +78,9 @@ body.srch #sarea{padding-bottom:calc(env(safe-area-inset-bottom,0) + 96px)}
 .sbar.open .sx{max-width:var(--sxw,60px);margin-left:12px;opacity:1;pointer-events:auto;transition:max-width .42s cubic-bezier(.4,0,.2,1),margin-left .42s cubic-bezier(.4,0,.2,1),opacity .26s ease .08s}
 @media (prefers-reduced-motion:reduce){.sx,.sbar.open .sx{transition:none}}
 .gsearch input[type=search],.gsearch input[type=search]:focus{flex:1;min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;height:100%;outline:none}
-#sarea{max-width:600px;margin:0 auto;padding:12px 12px 8px}
+#sarea{max-width:var(--col);margin:0 auto;padding:12px 12px 8px}
 #sarea[hidden],main[hidden]{display:none}
-.topbar{max-width:600px;margin:0 auto;padding:2px 12px 0;position:relative;z-index:2} /* above the glossary's raised band, which reaches up behind it */
+.topbar{max-width:var(--col);margin:0 auto;padding:2px 12px 0;position:relative;z-index:2} /* above the glossary's raised band, which reaches up behind it */
 .toprow{display:flex;align-items:center;gap:8px}
 .toprow .brand{flex:1}
 #nbtn{position:relative}#nbtn i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--panel)}#nbtn i[hidden]{display:none}
@@ -116,8 +118,8 @@ body{padding-top:calc(env(safe-area-inset-top,0) + 32px)}
 .tab{flex:1;padding:9px 4px;background:var(--panel);border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:8px 8px 0 0;font-size:14px}
 .tab.on{background:var(--panel2);border-bottom-color:var(--gold);font-weight:600}
 .tab[data-c=weapon].on{border-bottom-color:var(--weapon)} .tab[data-c=vitality].on{border-bottom-color:var(--vital)} .tab[data-c=spirit].on{border-bottom-color:var(--spirit)}
-main{padding:12px 12px 8px;max-width:600px;margin:0 auto}
-.credits{max-width:600px;margin:0 auto;padding:20px 12px calc(env(safe-area-inset-bottom,0) + 90px);font-size:11px;line-height:1.5;color:var(--dim);opacity:.8}
+main{padding:12px 12px 8px;max-width:var(--col);margin:0 auto}
+.credits{max-width:var(--col);margin:0 auto;padding:20px 12px calc(env(safe-area-inset-bottom,0) + 90px);font-size:11px;line-height:1.5;color:var(--dim);opacity:.8}
 .credits p{margin:0 0 12px}.credits a{color:inherit}
 .credits::before{content:"";display:block;height:1px;background:var(--line);margin:0 0 20px} /* a rule between the page and its footer */
 html{-webkit-text-size-adjust:100%}
@@ -262,7 +264,7 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 dialog,.sheet{position:fixed;inset:0;background:rgba(10,8,14,.78);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 /* pop-ups float as a card: inset from the sides and bottom, fully rounded like the phone's corners, a step lighter than the page */
-.sheet .in{background:var(--panel);width:calc(100% - 16px);max-width:584px;max-height:86vh;overflow:auto;border-radius:24px;
+.sheet .in{background:var(--panel);width:calc(100% - 16px);max-width:calc(var(--col) - 16px);max-height:86vh;overflow:auto;border-radius:24px;
   margin:0 8px calc(env(safe-area-inset-bottom,0) + 8px);padding:14px 16px 16px;border:1px solid #3d344c;box-shadow:0 12px 36px rgba(0,0,0,.55)}
 .err{background:#3a1d1f;border:1px solid var(--red);padding:12px;border-radius:8px;font-size:14px;line-height:1.4}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--panel);padding:8px;border-radius:6px;max-height:50vh;overflow:auto}
@@ -487,10 +489,10 @@ html.lock,html.lock body{overflow:hidden}
 .desc + .stats,.desc + .minor{margin-top:16px}
 .backpill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0) + 82px);transform:translateX(-50%);z-index:8;background:var(--panel2);color:var(--fg);border:1px solid var(--gold);border-radius:999px;padding:10px 8px 10px 16px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.5);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .backpill[hidden]{display:none}
-#toppill{left:auto;right:max(22px,calc((100% - 600px)/2 + 22px));transform:none;width:41px;height:41px;padding:0;justify-content:center;border-radius:50%}
+#toppill{left:auto;right:max(22px,calc((100% - var(--col))/2 + 22px));transform:none;width:41px;height:41px;padding:0;justify-content:center;border-radius:50%}
 #toppill.in{animation:topin .22s ease-out}
 /* the glossary's Sections button, bottom left, and the menu that grows out of it: each section has its own icon and colour */
-.secnav{position:fixed;z-index:8;left:max(22px,calc((100% - 600px)/2 + 22px));bottom:calc(env(safe-area-inset-bottom,0) + 82px)}.secnav[hidden]{display:none}
+.secnav{position:fixed;z-index:8;left:max(22px,calc((100% - var(--col))/2 + 22px));bottom:calc(env(safe-area-inset-bottom,0) + 82px)}.secnav[hidden]{display:none}
 .secpill{position:static;transform:none;display:flex;align-items:center;justify-content:center;width:41px;height:41px;padding:0;border-radius:50%}
 .secnav .secpill.in{animation:topin .22s ease-out} /* stronger than .backpill.in, whose entrance slides it in from half its width to the left */
 .secpill{--sc:var(--gold);border-color:var(--sc);color:var(--sc);transition:border-color .25s ease,color .25s ease}
@@ -683,6 +685,7 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .aou{position:absolute;top:0;height:28px;width:2px;margin-left:-1px;background:repeating-linear-gradient(to bottom,rgba(216,207,245,.7) 0 3px,transparent 3px 5px)} /* the unlock: a vertical dotted line behind the chips; 6 dots of 3px with 2px gaps fill the 28px row exactly, so both ends match */
 .aoax{position:relative;height:16px;margin-left:37px;font-size:9.5px;color:var(--dim)}.aoax span{position:absolute;top:2px;transform:translateX(-50%)}.aoax span:first-child{transform:none}
 .ppnote b{color:var(--fg);font-weight:600}
+@media (min-width:600px){#main .hero-h{max-width:var(--hcw);margin-left:auto;margin-right:auto}#main .hero-h .tags{flex-wrap:nowrap}.chj{margin-right:calc((100% - var(--hcw))/2 + 16px)!important}} /* tablets: the hero card only as wide as the longest row of tags needs (The Doorman's), centred; the jump tab follows its right edge */
 #main .hero-h:has(+ .chj){margin-bottom:0}.chj{display:flex;width:max-content;margin:-1px 16px 22px auto;position:relative;z-index:1;gap:2px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:2px 4px 4px} /* jump to the later chapters: a small tab hanging from the hero card's bottom-right */
 .chjb{display:flex;align-items:center;justify-content:center;width:40px;height:34px;border:0;background:none;border-radius:9px;color:var(--dim);-webkit-tap-highlight-color:transparent}
 .chjb svg{width:17px;height:17px;color:#efe6d4;opacity:.9}.chjb:active{background:rgba(255,255,255,.05);color:var(--fg)}
@@ -3565,7 +3568,7 @@ function slideForward(fn, back) { // opening a page (back=true: returning from i
   document.addEventListener("touchstart", function (e) {
     on = false; if (!ok() || e.touches.length !== 1) return;
     var t = e.touches[0]; if (t.clientX > 36) return;
-    if (e.target.closest && e.target.closest(".bpvbox")) return; // the boon preview's sliders, not a back swipe
+    if (inSliderCard(e.target)) return; // a slider card (the boon preview, say): its sliders, not a back swipe
     on = true; horiz = null; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0;
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
@@ -3604,7 +3607,7 @@ function slideForward(fn, back) { // opening a page (back=true: returning from i
   function sideScroller(el) { // a row that scrolls sideways owns horizontal drags
     for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
       if (el.classList.contains("mb")) return true; // a Mid Boss chart owns sideways drags
-      if (el.classList.contains("bpvbox")) return true; // so does the boon preview box: its sliders are dragged sideways
+      if (el.classList.contains("gslide") && el.querySelector('input[type="range"]')) return true; // so does any card with a slider in it (the boon preview, the pop-ups' boon and bounty sliders): its sliders are dragged sideways
       var o = getComputedStyle(el).overflowX;
       if ((o === "auto" || o === "scroll") && el.scrollWidth > el.clientWidth + 1) return true;
     }
@@ -4522,6 +4525,11 @@ function backBtn() { // icon-only back button, first in the bottom button row; o
   return '<button class="ibtn" id="ibk" aria-label="Back to ' + esc(nm || "previous") + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>';
 }
 var LOCKY = 0;
+function inSliderCard(el) { // a touch on a slider, or anywhere inside a card that holds one: sideways drags belong to the slider, never a swipe
+  if (!el || !el.closest) return false;
+  if (el.closest('input[type="range"]')) return true;
+  var c = el.closest(".gslide"); return !!(c && c.querySelector('input[type="range"]'));
+}
 function lockMove(e) {
   if (e.target.closest && e.target.closest('input[type="range"]')) return; // a slider in a pop-up must be draggable
   var inn = e.target.closest ? e.target.closest(".sheet .in") : null;
@@ -6700,7 +6708,7 @@ window.addEventListener("resize", sheetMore);
     later(reset, 200);
   }
   sh.addEventListener("touchstart", function (e) {
-    clearTimeout(RT); act = e.touches.length === 1 && !(e.target.closest && e.target.closest('input[type="range"], .gviz.mb')); mode = null; dd = 0; // dragging a slider never moves the card
+    clearTimeout(RT); act = e.touches.length === 1 && !inSliderCard(e.target) && !(e.target.closest && e.target.closest(".gviz.mb")); mode = null; dd = 0; // dragging a slider never moves the card
     if (act) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
   }, { passive: true });
   sh.addEventListener("touchmove", function (e) {
