@@ -382,6 +382,16 @@ def mechanics(repo):
                           "stomp_cd": ap("ESlot_Signature_3", "AbilityCooldown"), "wave_damage": ap("ESlot_Signature_4", "Damage"),
                           "wave_at_health": num(n, "npc_boss_tier2", "AoeWaveHealthThreshold")})
     md = (n.get("trooper_medic") or {}).get("AOEHealthPickup") or {}
+    # what troopers are worth, and how the souls split when several heroes are near
+    out["trooper"].update({"souls": c("citadel_trooper_gold_reward"), "souls_per_min": c("citadel_trooper_gold_reward_bonus_per_minute"),
+                           "share": [x for x in (g.get("TrooperKillGoldShareFrac") or []) if isinstance(x, (int, float))]})
+    # crates: how likely a drop is and what it's worth; healing snacks: how long the heal takes
+    bk = lambda k: (misc or {}).get(k) or {}
+    def crate(k):
+        b = bk(k); pk = next(iter(b.get("PickupChances") or {}), None); gp = bk(pk) if pk else {}
+        return {"chance": b.get("PowerupDropChance"), "souls": gp.get("GoldAmount"), "souls_per_min": gp.get("GoldPerMinuteAmount"), "respawn_sec": b.get("RespawnTime")}
+    out["breakables"] = {"crate": crate("citadel_breakable_prop_wooden_crate"), "tough": crate("citadel_breakable_prop_tough_crate")}
+    out["snack"] = {"heal_sec": num(misc, "citadel_pickup_health_float_in_world", "RegenDuration"), "respawn_sec": num(misc, "citadel_pickup_floating_health", "RespawnTime")}
     out["trooper"].update({"medic_health": num(n, "trooper_medic", "MaxHealth"), "medic_heal": md.get("RegenFixed"), "medic_heal_pct": md.get("MissingPctRegen"), "medic_heal_sec": md.get("RegenDuration")})
     # the shop
     out["shop"] = {"tier_prices": [p for p in (g.get("ItemPricePerTier") or []) if p and p < 9000], "sell_ratio": c("citadel_item_sell_price_ratio")}

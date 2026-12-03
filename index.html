@@ -176,6 +176,7 @@ body.jump #backpill{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .wc b .si{height:1.15em;width:1.15em;vertical-align:-.2em;margin-right:5px;color:var(--weapon)}
 .pi{height:1.15em;width:1.15em;object-fit:contain;vertical-align:-.22em;margin-right:4px}
 .stat b .pi{height:1em;width:1em;vertical-align:-.12em}
+.psoul{display:inline-block;width:.5em;height:.95em;vertical-align:-.1em;margin-right:.14em;background:currentColor;-webkit-mask:url(img/soul.svg) center/contain no-repeat;mask:url(img/soul.svg) center/contain no-repeat} /* the souls icon painted in the text colour, snug against its number */
 .ic{height:1.1em;width:1.1em;vertical-align:-.2em;margin-right:4px}.ic.key{margin:0 2px 0 4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .chip{background:var(--panel2);border-radius:5px;padding:4px 8px;font-size:13px}
@@ -357,6 +358,7 @@ details.lore summary{cursor:pointer;color:var(--gold);font-size:13px;margin-bott
 .sr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
 .sr img{width:40px;height:40px;object-fit:contain;flex:none;border-radius:4px;background:var(--panel2)}
 .sr.hero img{object-fit:cover;object-position:top}
+.srg{flex:none;width:40px;height:40px}.srg .gti{width:40px;height:40px;border-radius:6px}.sr .srg .gti img{width:100%;height:100%;object-fit:cover;background:none;border-radius:0}.sr .srg .gti img.gi{width:22px;height:22px;object-fit:contain}.srg .gti svg{width:18px;height:18px} /* a glossary result: its picture or icon, as on its card */
 .sr div{min-width:0;flex:1}
 .sr b{display:block;font-size:15px}
 .sr small{display:block;color:var(--dim);font-size:12px;margin-top:1px}
@@ -435,6 +437,7 @@ details.notes > summary + *{margin-top:2px} /* content starts the same distance 
 .chip.tip::before{content:"";position:absolute;bottom:calc(100% + 4px);left:14px;width:8px;height:8px;background:#2f2840;border-right:1px solid #5a4d73;border-bottom:1px solid #5a4d73;transform:rotate(45deg);z-index:6;pointer-events:none;animation:tipfade .15s ease-out both}
 .chips .g:last-child .chip.tip::after{left:auto;right:0}
 .chips .g:last-child .chip.tip::before{left:auto;right:14px}
+.chips.gch .g:last-child .chip.tip::after{left:0;right:auto}.chips.gch .g:last-child .chip.tip::before{left:14px;right:auto} /* glossary chip rows sit on the left, so their tips open rightwards */
 .chip[data-tip]{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @keyframes tipin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes tipfade{from{opacity:0}to{opacity:1}}
@@ -744,7 +747,8 @@ details.phd > summary.nofold{cursor:default} /* the core chapters are always ope
 .phs{margin-top:10px}.phs .nsub{margin-bottom:4px}
 .blkn{color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0;margin-left:4px}
 .mrows{margin-top:12px;border:1px solid #3d344c;border-radius:8px;overflow:hidden}
-.mrow{display:grid;grid-template-columns:1fr 64px 64px 64px;align-items:center;padding:9px 10px;background:var(--panel2);font-size:14px}.mrows.two .mrow{grid-template-columns:1fr auto;gap:12px} /* a plain two-column list: what, and its number */.mrow + .mrow{border-top:1px solid #3d344c}
+.mrow{display:grid;grid-template-columns:1fr 64px 64px 64px;align-items:center;padding:9px 10px;background:var(--panel2);font-size:14px}.rcap{position:relative;height:74px;margin:8px 36px 2px}.rcbar{position:absolute;left:0;right:0;top:9px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5fd18a,#e6b45a 50%,#e0705a)}.rcpt{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}.rcdot{display:block;width:14px;height:14px;margin:2px auto 0;border-radius:50%;background:var(--panel);border:3px solid var(--fg);box-sizing:border-box}.rcpt b{display:block;font-size:20px;margin-top:6px}.rcpt i{display:block;font-style:normal;font-size:12px;color:var(--dim)} /* the rift's capture time: faster for the team behind, slower for the team ahead */
+.mrows.two .mrow{grid-template-columns:1fr auto;gap:12px} /* a plain two-column list: what, and its number */.mrow + .mrow{border-top:1px solid #3d344c}
 .mrow span{color:var(--fg)}.mrow b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.mrh{background:var(--panel);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}.mrh b{font-weight:600;color:var(--dim)}
 .gslide{margin-top:14px;padding:10px 12px 4px;background:var(--panel2);border:1px solid #3d344c;border-radius:8px}
 .gslh{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}.gslh b{color:var(--gold);font-weight:600}
@@ -1121,7 +1125,7 @@ button.vh{background:none;border:0;padding:0;color:var(--gold);font:inherit;font
 .mcol > .scd{border:0;border-radius:0;background:none}.mcol > .scd + .scd{border-top:1px dashed #3a3150}.mcol > .scd + .scd .sch b{font-size:15px}
 .sch > svg.grow{width:15px;height:15px;opacity:.85}.scd.spg{--c:var(--spirit)}
 .scg[data-acc="glow"] .mcol{background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--c) 22%,var(--panel)) 0,var(--panel) 55%)}.scg[data-acc="glow"] .mcol > .scd{background:none} /* the only Spirit card: full width */
-.scsub{display:block;margin-top:6px;font-size:11.5px;color:var(--dim)}.nhr{white-space:nowrap}.rli{width:17px;height:17px;border-radius:4px;object-fit:cover;vertical-align:-3px;margin-right:4px}.nhr img{width:17px;height:17px;border-radius:4px;object-fit:cover;vertical-align:-3px;margin-right:4px}
+.scsub{display:block;margin-top:6px;font-size:11.5px;color:var(--dim)}.nhr{white-space:nowrap}.rli{width:17px;height:17px;border-radius:4px;object-fit:cover;vertical-align:-3px;margin-right:4px}.nhr img{width:17px;height:17px;border-radius:4px;object-fit:cover;vertical-align:-3px;margin-right:4px}.nhl{cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px} /* a hero named in a glossary pop-up: tap to open their page */
 body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 .sbk{flex:none;width:0;height:44px;margin-right:0;opacity:0;overflow:hidden;border-width:0;pointer-events:none;display:flex;align-items:center;justify-content:center;background:var(--panel);border:0 solid var(--line);border-radius:10px;color:var(--fg);padding:0;transition:width .42s cubic-bezier(.4,0,.2,1),margin-right .42s cubic-bezier(.4,0,.2,1),opacity .26s ease,border-width .42s cubic-bezier(.4,0,.2,1)}
 .sbk.on{width:44px;margin-right:8px;opacity:1;border-width:1px;pointer-events:auto}.sbk svg{flex:none}
@@ -4698,7 +4702,7 @@ function searchResults() {
   var html = '<p class="status">' + note + res.length + " result" + (res.length === 1 ? "" : "s") + "</p>";
   res.slice(0, 60).forEach(function (r) {
     var e = r.e;
-    html += '<button class="sr ' + e.k + (e.k === "item" && e.slot ? " cat-" + esc(e.slot) : "") + '" data-kind="' + e.k + '" data-cn="' + esc(e.cn) + '" data-h="' + esc(e.hero || "") + '">' + (e.k === "term" ? '<span class="gico">Aa</span>' : imgTag(e.img, e.fb)) +
+    html += '<button class="sr ' + e.k + (e.k === "item" && e.slot ? " cat-" + esc(e.slot) : "") + '" data-kind="' + e.k + '" data-cn="' + esc(e.cn) + '" data-h="' + esc(e.hero || "") + '">' + (e.k === "term" ? srTile(GBY[e.cn]) : imgTag(e.img, e.fb)) +
       "<div><b>" + esc(e.name) + "</b><small>" + esc(e.sub) + "</small>" + (r.sc >= 3 ? "<em>" + snippet(e, words) + "</em>" : "") + "</div></button>";
   });
   if (res.length > 60) html += '<p class="status">Showing the first 60. Add a word to narrow it down.</p>';
@@ -4825,7 +4829,7 @@ var GLOSS = [
   { k: "haunt-crabbage-pot", c: "haunt", t: "Crabbage Pot", a: ["crabbage pot", "crabbage pots"], d: "In Chinatown, and one large camp in Central Park. Potted plants that fight in melee and at range." },
   { k: "haunt-festival-spirit", c: "haunt", t: "Festival Spirit", a: ["festival spirit", "festival spirits"], d: "Only in Chinatown. Paper lanterns with no melee; they always shoot." },
   { k: "haunt-slum-shroom", c: "haunt", t: "Slum Shroom", a: ["slum shroom", "slum shrooms"], d: "The rarest family: two camps in the Haunted Lot. They shoot from range and swing in melee." },
-  { k: "crates", c: "map", t: "Crates", a: ["crate", "crates", "box", "boxes", "breakable", "breakables", "tough crate", "tough crates"], d: "Breakable boxes all over the map (518 of them) that can drop Haunted Souls. Break one by punching it, shooting it, using abilities, or dashing, sliding or even walking through it with enough momentum. Most appear at 3:00 and come back 3 minutes after breaking; the ones in the tunnels take 5, and those in the Sunken Plaza and Bell Tower appear at 5:00. Leaving the souls on the ground delays the respawn. Their soul value starts growing from the first minute, even before they spawn. Tough Crates, teal with thick metal edges and fist-shaped locks, need a [[melee|heavy melee]] to break; heavy-melee upgrades on Puddle Punch, Rend and Bashdown can’t do it, but Rallying Charge knights can." },
+  { k: "crates", c: "map", t: "Crates", a: ["crate", "crates", "box", "boxes", "breakable", "breakables", "tough crate", "tough crates"], d: "Breakable boxes all over the map (518 of them) that can drop Haunted Souls. Break one by punching it, shooting it, using abilities, or dashing, sliding or even walking through it with enough momentum." }, // spawn times and Tough Crates are lists in the pop-up (GLIST),
   { k: "tunnel-vents", c: "map", t: "Tunnel vents", a: ["tunnel vent", "tunnel vents", "vent", "vents", "tunnels"], d: "Grates leading into the tunnels under the map, home to rats and cockroaches worth a soul each. Only a few heroes can travel them: Rat King, Rem, Calico while in Ava, and Mo & Krill while using Burrow. None of them can enter while carrying the [[soul-urn|Soul Urn]]." },
   { k: "healing-snacks", c: "map", t: "Healing Snacks", a: ["healing snack", "healing snacks", "snack", "snacks"], d: "Winged green apples tucked into high or awkward spots around the map. Grab one to heal. They first appear at 2:30 and come back 2 minutes after being picked up." }, // 14%: Oct 30, 2026 patch (was 10%); 2 minutes: Nov 26, 2026 patch (was 3)
   { k: "steam-vents", c: "map", t: "Steam vents", a: ["steam vent", "steam vents"], d: "Stand in one to be [[invisible|invisible]] and [[untargetable|untargetable]], with faster health and [[stamina|stamina]] regen." },
@@ -4906,6 +4910,10 @@ function glossFill(d) { // numbers in a definition that come from the game data 
   return String(d).replace("{start}", st != null ? Number(st).toLocaleString() : "600").replace("{abilities}", list ? " New abilities unlock at " + list + " souls." : "");
 }
 var GLIST = { // rule lists under a term (deadlock.wiki, "Minimap")
+  crates: [
+    ["When they appear", ["Most appear at 3:00 and come back 3 minutes after breaking", "In the tunnels they take 5 minutes to come back", "In the Sunken Plaza and Bell Tower they first appear at 5:00", "Leaving the souls on the ground delays the respawn"]],
+    ["Tough Crates", ["Teal, with thick metal edges and fist-shaped locks", "Only a [[melee|heavy melee]] breaks them", "Heavy-melee upgrades on Puddle Punch, Rend and Bashdown can’t break them, but Rallying Charge knights can"]]
+  ],
   "minimap-reveal": [
     ["Reveals you", ["Shooting enemy [[troopers|troopers]]", "Shooting enemy defensive structures ([[guardian|Guardians]], [[walker|Walkers]], [[shrine|Shrines]], the [[patron|Patron]]), even from an angle where they can’t see or shoot back", "Being targeted or shot by enemy troopers or structures", "Being in an enemy hero’s line of sight within about 50–60m (a straight line between the two heroes, free of anything that blocks vision)", "Being very close to an enemy hero, just under light melee range, even if they face away", "Mirage’s Djinn’s Mark"]],
     ["Doesn’t reveal you", ["Standing near enemy troopers that aren’t shooting at you", "Using abilities or items on enemy troopers or heroes", "Being shot by an enemy hero from beyond about 50–60m, even with line of sight", "Enemy troopers riding a zipline near or above you", "Shooting summons or deployables, like Graves’ Ghouls and Deadheads or McGinnis’ Mini Turrets", "Being hit by summons or deployables (your portrait still shows in the summoner’s HUD)", "Leaning around a corner: only your torso shows, which doesn’t count as line of sight"]],
@@ -4920,14 +4928,14 @@ var GLIST = { // rule lists under a term (deadlock.wiki, "Minimap")
 function listHtml(g) {
   var L = GLIST[g.k]; if (!L) return "";
   var link = function (t) { return esc(t).replace(/\[\[([a-z-]+)\|([^\]]+)\]\]/g, function (m, k, x) { return GBY[k] ? '<span class="gl" data-g="' + k + '">' + x + "</span>" : x; }); };
-  return L.map(function (sec) { return '<div class="grh">' + esc(sec[0]) + '</div><ul class="gsnotes">' + sec[1].map(function (t) { return "<li>" + heroTags(link(t)) + "</li>"; }).join("") + "</ul>"; }).join("");
+  return L.map(function (sec) { return '<div class="grh">' + esc(sec[0]) + '</div><ul class="gsnotes">' + sec[1].map(function (t) { return "<li>" + heroTags(link(t), true) + "</li>"; }).join("") + "</ul>"; }).join("");
 }
-function heroTags(html) { // a hero named in a note gets their small portrait before the name (text already escaped)
+function heroTags(html, go) { // a hero named in a note gets their small portrait before the name (text already escaped); go: the name also links to the hero
   var hs = state.heroes.filter(function (h) { return h.name && !h.disabled; }).sort(function (a, b) { return b.name.length - a.name.length; });
   if (!hs.length) return html;
   var re = new RegExp("(^|[^\\w>])(" + hs.map(function (h) { return esc(h.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![\\w<])", "g");
   var by = {}; hs.forEach(function (h) { by[esc(h.name)] = h; });
-  return html.split(/(<[^>]+>)/).map(function (part) { return part.charAt(0) === "<" ? part : part.replace(re, function (m, pre, nm) { var h = by[nm]; return pre + '<span class="nhr"><img alt="" src="' + esc(heroHead(h)) + '">' + nm + "</span>"; }); }).join("");
+  return html.split(/(<[^>]+>)/).map(function (part) { return part.charAt(0) === "<" ? part : part.replace(re, function (m, pre, nm) { var h = by[nm]; return pre + '<span class="nhr' + (go ? ' nhl" data-shc="' + esc(h.class_name) : "") + '"><img alt="" src="' + esc(heroHead(h)) + '">' + nm + "</span>"; }); }).join("");
 }
 function glossSplit(d) { // a card shows its first sentence or two; the rest opens with Show more
   var ss = String(d).replace(/([.!?])\s+(?=[A-Z“(\[])/g, "$1\u0001").split("\u0001"), n = 1;
@@ -4938,8 +4946,8 @@ function glossSplit(d) { // a card shows its first sentence or two; the rest ope
 function glossText(d) {
   return esc(glossFill(d)).replace(/\[\[([a-z-]+)\|([^\]]+)\]\]/g, function (m, k, txt) { return GBY[k] ? '<span class="gl" data-g="' + k + '">' + txt + "</span>" : txt; });
 }
-function glossBody(g) {
-  return esc(glossFill(g.d)).replace(/\[\[([a-z-]+)\|([^\]]+)\]\]/g, function (m, k, txt) { return GBY[k] ? '<span class="gl" data-g="' + k + '">' + txt + "</span>" : txt; });
+function glossBody(g) { // the pop-up's text: term links, and hero names with their portrait linking to the hero
+  return heroTags(esc(glossFill(g.d)).replace(/\[\[([a-z-]+)\|([^\]]+)\]\]/g, function (m, k, txt) { return GBY[k] ? '<span class="gl" data-g="' + k + '">' + txt + "</span>" : txt; }), true);
 }
 function glossCard(g, az) { // az: the A–Z view, where a small label says which category it's from
   return '<section class="gt" id="g-' + g.k + '"' + gcStyle(g.c) + '><div class="gth">' + gTile(g) + '<div class="gtn"><h3>' + esc(g.t) + gChev(g.k) + "</h3>" + (az ? '<span class="gtcat">' + esc(gcName(g.c)) + "</span>" : "") + "</div></div>" + (function () { var sp = glossSplit(g.d); return "<p>" + glossText(sp[0]) + (sp[1] ? '<span class="grest"> ' + glossText(sp[1]) + "</span>" : "") + "</p>" + (sp[1] ? '<button class="gmb" aria-expanded="false">Show more</button>' : ""); })() + (!az && GVIS[g.k] ? GVIS[g.k]() : "") + (g.c === "haunt" ? hauntTiers(g.k) : "") + usedChip(g) + "</section>";
@@ -5001,6 +5009,11 @@ function gTile(g) { // the square at the start of a term: its picture, the game'
   if (GSI[g.k] && SIG[GSI[g.k]]) return '<span class="gti gtig">' + siIcon(GSI[g.k]) + "</span>";
   if (GICON[g.k]) return '<span class="gti"><img class="gi" alt="" loading="lazy" src="' + GICON[g.k] + '" onerror="this.remove()"></span>';
   return '<span class="gti">' + (GSVG[g.k] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GSVG[g.k] + "</svg>" : gcSvg(g.c)) + "</span>";
+}
+function srTile(g) { // a glossary term in search: the same picture or icon as its card (Haunts and others without one: the category icon)
+  if (!g) return '<span class="gico">Aa</span>';
+  var t = gTile(g); if (!t || t.indexOf("gtih") >= 0) t = '<span class="gti">' + gcSvg(g.c) + "</span>";
+  return '<span class="srg"' + gcStyle(g.c) + ">" + t + "</span>";
 }
 function gChev(k) { // hero effects: a gold chevron after the name opens the ability that applies it
   var hx = GBY[k] && GBY[k].c === "hero" && heroEffect(k); if (!hx) return "";
@@ -5235,6 +5248,7 @@ var USED_DROP = { // from the review of every mention (Nov 2026)
   "slide": ["Granny Long Legs", "Ice Path"],
   "troopers": ["Mini Turret", "Lil Helpers", "Slam Fire", "Heroic Aura"],
   "unstable-rift": ["Grasping Hands"], // Graves' hands come out of a rift of her own, not the objective
+  "tunnel-vents": ["Chimera Mk1", "Jettison Fuel"], // Deadman Danny's jetpack vents, not the tunnels
   "minimap-reveal": ["Lurking Terrors"],
   "neutral-camps": ["Slam Fire"],
   "soul-orbs": ["Shining Wonder"],
@@ -5329,7 +5343,7 @@ function heroEffectIcons(x) {
   var h = state.heroes.filter(function (y) { return y.class_name === x.hc; })[0], ab = state.byClass[x.ac];
   return '<span class="gheff">' + (h ? '<span class="gsp">' + imgTag(pick(h.images, ["icon_image_small", "icon_hero_card"]) || heroImg(h)) + "</span>" : "") + (ab ? '<span class="gsa">' + imgTag(itemImg(ab)) + "</span>" : "") + "</span>";
 }
-function econCard(rows) { var t = rows.filter(function (r) { return r[0] != null; }).map(function (r) { return '<div class="stat"><b>' + esc(r[0]) + "</b><i>" + esc(r[1]) + "</i></div>"; }).join(""); return t ? '<div class="stats">' + t + "</div>" : ""; }
+function econCard(rows) { var t = rows.filter(function (r) { return r[0] != null; }).map(function (r) { return '<div class="stat"><b>' + (r[2] ? (r[2] === "+s" ? "+" : "") + SOUL_I() : "") + esc(r[0]) + "</b><i>" + esc(r[1]) + "</i></div>"; }).join(""); return t ? '<div class="stats">' + t + "</div>" : ""; } // a third entry "s" (or "+s") puts the souls icon before the number
 function unlocksHtml() { // soul totals (starting souls included) for each boon
   var U = state.mc && state.mc.soul_unlocks; if (!U || !U.length) return "";
   var st = (state.mc.economy && state.mc.economy.starting_souls) || 0, f = function (n) { return Number(n + st).toLocaleString(); };
@@ -5423,15 +5437,15 @@ function gameText(g) { // the game's own name for the effect and the message it 
   if (!t.msg && !nm) return "";
   return '<div class="gig"><span>In game</span>' + (nm ? "<b>" + esc(nm) + "</b>" : "") + (nm && t.msg ? " · " : "") + (t.msg ? "“" + esc(t.msg) + "”" : "") + "</div>";
 }
-var SOUL_I = function () { return '<img class="pi" alt="souls" src="' + GA + 'hud/icons/icon_soul.svg">'; }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }; // the souls icon in place of the word, and the game's heal icon on heal cards
+var SOUL_I = function () { return '<span class="psoul" role="img" aria-label="souls"></span>'; }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }, WPN_I = function () { return pIcon(ICON_WEAPON); }; // and the weapon-damage icon on cards for things that shoot bullets // the souls icon in place of the word, and the game's heal icon on heal cards
 var BUFF_TILE = { "Spirit Power": "big", "Fire Rate": "big wtile", "Max Stamina": "big btile", "Max Health": "big htile" }; // map buff cards in the colour of what they boost: spirit purple, gun orange, stamina blue, health green
 function mechHtml(g) { // the numbers behind a map term, from the game data
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
   var E = M.economy || {};
   if (g.k === "souls") return unlocksHtml();
-  if (g.k === "healing-snacks") return '<div class="stats"><div class="stat big htile"><b>' + HEAL_I() + '14%</b><i>Max health healed</i></div></div>'; // 14%: Oct 30, 2026 patch (was 10%)
+  if (g.k === "healing-snacks") return ((M.snack || {}).heal_sec ? '<div class="chips gch"><div class="g"><span class="chip" data-tip="Heal duration">' + pIcon(GP + "duration.svg") + esc(M.snack.heal_sec) + "s</span></div></div>" : "") + '<div class="stats"><div class="stat big htile"><b>' + HEAL_I() + '14%</b><i>Max health healed</i></div></div>'; // 14%: Oct 30, 2026 patch (was 10%)
   if (g.k === "shop") { var SH = M.shop || {}; return econCard((SH.tier_prices || []).map(function (v, i) { return [Number(v).toLocaleString(), "Tier " + (i + 1)]; }).concat([[SH.sell_ratio != null ? Math.round(SH.sell_ratio * 100) + "%" : null, "Sell-back value"]])); }
-  if (g.k === "kill-bounty") return econCard([[E.first_kill_bonus != null ? "+" + E.first_kill_bonus : null, "First kill of the match"], [E.killer_assist_ratio != null ? "×" + E.killer_assist_ratio : null, "Killer’s share vs an assist"], [E.assist_window_sec != null ? E.assist_window_sec + "s" : null, "Assist window"]]) +
+  if (g.k === "kill-bounty") return econCard([[E.first_kill_bonus != null ? String(E.first_kill_bonus) : null, "First kill of the match", "+s"], [E.killer_assist_ratio != null ? "×" + E.killer_assist_ratio : null, "Killer’s share vs an assist"], [E.assist_window_sec != null ? E.assist_window_sec + "s" : null, "Assist window"]]) +
     (E.kill_min != null ? '<div class="gsft">The base bounty grows from ' + E.kill_min.toLocaleString() + " to " + E.kill_max.toLocaleString() + " souls over the first " + Math.round(E.kill_ramp_sec / 60) + " minutes. The actual amount also depends on the hero who died, so treat this as a rough guide.</div>" : "");
   if (g.k === "soul-orbs") return econCard([[E.trooper_instant_ratio != null ? Math.round(E.trooper_instant_ratio * 100) + "%" : null, "Paid out instantly"], [E.trooper_instant_ratio != null ? Math.round((1 - E.trooper_instant_ratio) * 100) + "%" : null, "Dropped as an orb"]]);
   if (g.k === "comeback-souls") return econCard([[E.comeback_redirect != null ? Math.round(E.comeback_redirect * 100) + "%" : null, "Passed to the two poorest"], [E.tick_start_sec != null ? Math.round(E.tick_start_sec / 60) + " min" : null, "Payouts start"]]);
@@ -5441,11 +5455,15 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   var x = { troopers: M.trooper, guardian: M.guardian, walker: M.walker, "base-guardian": M.base_guardian, shrine: M.shrine, patron: M.patron, "mid-boss": M.mid_boss }[g.k] || {};
   if (g.k === "troopers") { // DPS and the medic heal as cards, health and waves as lists
     var rows = function (r) { r = r.filter(function (x) { return x[1] != null; }); return r.length ? '<div class="mrows two">' + r.map(function (x) { return '<div class="mrow"><span>' + esc(x[0]) + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" : ""; };
-    var cards = x.dps_vs_heroes != null ? '<div class="stat big wtile"><b>' + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>" : ""; // troopers shoot bullets: weapon damage, so orange
-    var medic = x.medic_heal ? '<div class="blk">On medic death</div><div class="stats"><div class="stat big htile"><b>' + HEAL_I() + esc(f(x.medic_heal)) + "</b><i>Heal over " + esc(x.medic_heal_sec) + 's</i></div><div class="stat big htile"><b>' + HEAL_I() + esc(x.medic_heal_pct) + "%</b><i>Of missing health</i></div></div>" : "";
+    var cards = x.dps_vs_heroes != null ? '<div class="stat big wtile"><b>' + WPN_I() + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>" : ""; // troopers shoot bullets: weapon damage, so orange
+    var medic = x.medic_heal ? '<div class="blk">On medic death:</div><div class="stats"><div class="stat big htile"><b>' + HEAL_I() + esc(f(x.medic_heal)) + "</b><i>Heal over " + esc(x.medic_heal_sec) + 's</i></div><div class="stat big htile"><b>' + HEAL_I() + esc(x.medic_heal_pct) + "%</b><i>Of missing health</i></div></div>" : "";
     var hp = rows([["Trooper", f(x.health)], ["Melee trooper", f(x.melee_health)], ["Medic trooper", f(x.medic_health)]]);
     var wv = x.wave_sec ? rows([[x.squad ? "Troopers per squad" : null, x.squad ? String(x.squad) : null], ["Start of the match", "every " + x.wave_sec + "s"], [x.wave_late_sec ? "From " + x.wave_late_min + " min" : "", x.wave_late_sec ? "every " + x.wave_late_sec + "s" : null], [x.wave_very_late_sec ? "From " + x.wave_very_late_min + " min" : "", x.wave_very_late_sec ? "every " + x.wave_very_late_sec + "s" : null]]) : "";
-    if (cards || medic || hp || wv) return (cards ? '<div class="stats">' + cards + "</div>" : "") + medic + (hp ? '<div class="blk">Health</div>' + hp : "") + (wv ? '<div class="blk">Waves</div>' + wv : "");
+    var sh = (x.share || []).slice(1, 4).map(function (v, i) { return (i + 2) + " heroes " + Math.round(v * 100) + "%"; });
+    var souls = x.souls != null ? '<div class="blk">Souls</div><div class="stats"><div class="stat"><b>' + SOUL_I() + esc(f(x.souls)) + '</b><i>Per trooper</i></div>' + (x.souls_per_min ? '<div class="stat"><b>+' + SOUL_I() + esc(f(x.souls_per_min)) + "</b><i>Per minute</i></div>" : "") + "</div>" +
+      (sh.length ? '<div class="gsft">Half is paid out at once and half drops as a [[soul-orbs]]. Shared with allies nearby, each hero gets a cut: ' + sh.join(", ") + ".</div>" : "") : "";
+    souls = souls.replace("[[soul-orbs]]", GBY["soul-orbs"] ? '<span class="gl" data-g="soul-orbs">soul orb</span>' : "soul orb");
+    if (cards || medic || hp || wv) return (cards ? '<div class="stats">' + cards + "</div>" : "") + souls + medic + (hp ? '<div class="blk">Health</div>' + hp : "") + (wv ? '<div class="blk">Waves</div>' + wv : "");
   }
   else if (g.k === "mid-boss") { // three groups: how tough it is, how it hits, what it's worth
     var pct = function (v) { return v == null ? null : f(v) + "%"; }, blocks = [], grp = function (name) { if (T.length) blocks.push('<div class="blk">' + name + '</div><div class="stats">' + T.join("") + "</div>"); T = []; };
@@ -5478,8 +5496,11 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   }
   else if (g.k === "unstable-rift" && M.rift) {
     var R = M.rift; addS(R.souls_base != null ? f(R.souls_base + (R.souls_per_min || 0)) : null, "At start"); addS(R.souls_per_min != null ? f(R.souls_per_min) : null, "Per minute, from 13 min", 1);
-    add(R.capture_sec ? R.capture_sec + "s" : null, "To capture"); add(R.capture_sec_behind ? R.capture_sec_behind + "s / " + R.capture_sec_ahead + "s" : null, "Team behind / ahead, at most"); add(R.radius_m ? R.radius_m + "m" : null, "Circle radius");
-    return '<div class="stats">' + T.join("") + "</div>" + (R.draw_sec ? '<div class="gsft">Contested for ' + R.draw_sec + "s, it ends in a draw: no Rift Troopers, and the souls drop as orbs for either team.</div>" : "");
+    add(R.radius_m ? R.radius_m + "m" : null, "Circle radius");
+    var cap = R.capture_sec && R.capture_sec_behind && R.capture_sec_ahead ? '<div class="blk">Time to capture</div><div class="rcap"><div class="rcbar"></div>' +
+      [[R.capture_sec_behind, "Far behind", 0], [R.capture_sec, "Even", 50], [R.capture_sec_ahead, "Far ahead", 100]].map(function (p) { return '<div class="rcpt" style="left:' + p[2] + '%"><span class="rcdot"></span><b>' + p[0] + "s</b><i>" + p[1] + "</i></div>"; }).join("") +
+      '</div><div class="gsft">The team behind in souls captures faster, the team ahead slower. The game files give only these limits, not how big a gap it takes to reach them.</div>' : "";
+    return '<div class="stats">' + T.join("") + "</div>" + cap + (R.draw_sec ? '<div class="gsft">Contested for ' + R.draw_sec + "s, it ends in a draw: no Rift Troopers, and the souls drop as orbs for either team.</div>" : "");
   }
   else if (g.k === "neutral-camps") {
     var out = (M.camps || []).map(function (c) {
@@ -5506,7 +5527,7 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   else if (g.k === "lane-layout") return laneHtml();
   else if (g.k === "map-buffs" && state.pw && state.pw.powerups) {
     var P = state.pw.powerups, pk0 = Object.keys(P)[0];
-    var chips = '<div class="chips gch"><div class="g"><span class="chip cd" data-tip="A new stone every 5 minutes">' + pIcon(GP + "cooldown.svg") + '300s</span><span class="cdsep"></span><span class="chip" data-tip="How long the buff lasts">' + pIcon(GP + "duration.svg") + esc(Math.round(P[pk0].duration || 160)) + "s</span></div></div>";
+    var chips = '<div class="chips gch"><div class="g"><span class="chip cd" data-tip="A new stone every 5 minutes">' + pIcon(GP + "cooldown.svg") + '300s</span><span class="cdsep"></span><span class="chip" data-tip="Buff duration">' + pIcon(GP + "duration.svg") + esc(Math.round(P[pk0].duration || 160)) + "s</span></div></div>";
     return chips + Object.keys(P).map(function (nm) {
       T = []; P[nm].values.forEach(function (v) { var tc = BUFF_TILE[v.stat]; if (tc) T.push('<div class="stat ' + tc + '"><b>' + esc(v.min + v.unit + " → " + v.max + v.unit) + "</b><i>" + esc(v.stat) + "</i></div>"); else add(v.min + v.unit + " → " + v.max + v.unit, v.stat); });
       return '<div class="blk">' + esc(nm.replace(/ Powerup$/, " Buff")) + '</div><div class="stats">' + T.join("") + "</div>";
@@ -5514,7 +5535,11 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   }
   else if (g.k === "golden-statues" && state.pw && state.pw.crates) return statueTable();
   else if (g.k === "permanent-buffs" && state.pw && state.pw.crates) return '<div class="blk">The list</div>' + statueTable() + '<div class="gsft">Sizes as Golden Statues drop them. They get bigger at ' + state.pw.crates.levels_from_min[1] + " and " + state.pw.crates.levels_from_min[2] + " minutes." + statueOdds() + "</div>";
-  else { add(f(x.health), "Health"); addS(f(x.souls), "Bounty"); add(f(x.dps_vs_heroes), "DPS to heroes"); }
+  else if (g.k === "crates" && M.breakables) {
+    var B = M.breakables, bc = function (c, name) { if (!c || c.souls == null) return ""; T = []; addS(f(c.souls), "Souls"); addS(c.souls_per_min != null ? f(c.souls_per_min) : null, "Per minute", 1); add(c.chance != null ? Math.round(c.chance) + "%" : null, "Chance to drop"); return '<div class="blk">' + name + '</div><div class="stats">' + T.join("") + "</div>"; };
+    return bc(B.crate, "Crate") + bc(B.tough, "Tough Crate") + '<div class="gsft">Souls grow from the first minute of the match, even before the crates appear.</div>';
+  }
+  else { add(f(x.health), "Health"); addS(f(x.souls), "Bounty"); if (x.dps_vs_heroes != null) T.push('<div class="stat big wtile"><b>' + WPN_I() + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>"); } // Guardians and Base Guardians shoot bullets: weapon damage
   return T.length ? '<div class="stats">' + T.join("") + "</div>" : "";
 }
 function statueOdds() { // which pickups the game rolls more (or less) often than the rest, from their weights

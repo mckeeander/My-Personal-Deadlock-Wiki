@@ -12,6 +12,16 @@
    "wave_very_late_sec": 20,
    "wave_very_late_min": 35,
    "squad": 4,
+   "souls": 100,
+   "souls_per_min": 2,
+   "share": [
+    1.0,
+    0.54,
+    0.36,
+    0.25,
+    0.2,
+    0.16
+   ],
    "medic_health": 350,
    "medic_heal": 150.0,
    "medic_heal_pct": 13.0,
@@ -131,6 +141,24 @@
    "capture_sec_ahead": 18,
    "draw_sec": 60.0,
    "radius_m": 20
+  },
+  "breakables": {
+   "crate": {
+    "chance": 60.0,
+    "souls": 18,
+    "souls_per_min": 2.0,
+    "respawn_sec": 180.0
+   },
+   "tough": {
+    "chance": 100.0,
+    "souls": 36.0,
+    "souls_per_min": 4.0,
+    "respawn_sec": 180.0
+   }
+  },
+  "snack": {
+   "heal_sec": 4.0,
+   "respawn_sec": 120.0
   },
   "shop": {
    "tier_prices": [
