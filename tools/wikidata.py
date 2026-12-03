@@ -390,6 +390,10 @@ def mechanics(repo):
     def crate(k):
         b = bk(k); pk = next(iter(b.get("PickupChances") or {}), None); gp = bk(pk) if pk else {}
         return {"chance": b.get("PowerupDropChance"), "souls": gp.get("GoldAmount"), "souls_per_min": gp.get("GoldPerMinuteAmount"), "respawn_sec": b.get("RespawnTime")}
+    ss = n.get("neutral_sinners_sacrifice") or {}
+    out["sinners"] = {"souls": num(ss, "GoldReward"), "souls_pct_per_min": num(ss, "GoldRewardBonusPercentPerMinute"), "first_sec": num(ss, "InitialSpawnDelay"),
+                      "respawn_sec": num(ss, "SpawnInterval"), "hits_back": num(ss, "RetaliateDamage"), "hits_back_pct": num(ss, "RetaliateDamageMaxHealthPercent"),
+                      "melee_only": ss.get("DamagedByBullets") is False and ss.get("DamagedByAbilities") is False}
     out["breakables"] = {"crate": crate("citadel_breakable_prop_wooden_crate"), "tough": crate("citadel_breakable_prop_tough_crate")}
     out["snack"] = {"heal_sec": num(misc, "citadel_pickup_health_float_in_world", "RegenDuration"), "respawn_sec": num(misc, "citadel_pickup_floating_health", "RespawnTime")}
     out["trooper"].update({"medic_health": num(n, "trooper_medic", "MaxHealth"), "medic_heal": md.get("RegenFixed"), "medic_heal_pct": md.get("MissingPctRegen"), "medic_heal_sec": md.get("RegenDuration")})

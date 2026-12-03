@@ -142,6 +142,15 @@
    "draw_sec": 60.0,
    "radius_m": 20
   },
+  "sinners": {
+   "souls": 155,
+   "souls_pct_per_min": 1.5,
+   "first_sec": 480,
+   "respawn_sec": 300,
+   "hits_back": 80.0,
+   "hits_back_pct": 1.0,
+   "melee_only": true
+  },
   "breakables": {
    "crate": {
     "chance": 60.0,
