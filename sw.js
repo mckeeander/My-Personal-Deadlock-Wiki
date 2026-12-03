@@ -60,8 +60,7 @@ self.addEventListener("fetch", function (e) {
     // game art: saved copy first, fetched once
     e.respondWith(caches.open(ART).then(function (c) {
       return c.match(r).then(function (hit) {
-        // a CORS request (the hero tiles' coloured masks) can't use a copy saved from a plain image load (opaque): fetch a shareable one, which plain images can use too
-        if (hit && !(hit.type === "opaque" && r.mode === "cors")) return hit;
+        if (hit) return hit;
         return fetch(r).then(function (res) {
           if (res && (res.ok || res.type === "opaque")) { c.put(r, res.clone()).then(function () { trim(c); }); }
           return res;
