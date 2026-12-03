@@ -181,7 +181,7 @@ body.jump #backpill{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .chip{background:var(--panel2);border-radius:5px;padding:4px 8px;font-size:13px}
 .chip .cl{color:var(--dim);margin-left:4px}
 .chip.cd{border-left:3px solid var(--gold);color:#fff;padding:4px 10px 4px 8px;flex:none} /* the cooldown leads the chip row: a gold edge on the left of a normal rounded pill, set apart from the other pills by a divider */
-.cdsep{width:1px;height:20px;background:#4a4058;margin:0 4px;flex:none;align-self:center}
+.cdsep{width:1px;height:20px;background:#4a4058;margin:0 4px;flex:none;align-self:center}.chips.gch{justify-content:flex-start;margin:14px 0 4px}.chips.gch .g:last-child{margin-left:0} /* glossary chips (map buffs): under the text, from the left */
 .cdsep:last-child{display:none}
 .ab .chips{justify-content:flex-start}
 .ab .chips .g:last-child{margin-left:0} /* the cooldown moved up beside the name, so the remaining chips line up on the left */
@@ -930,7 +930,7 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .gte{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px 6px 6px;border-radius:10px;background:rgba(var(--gcr),.07);border:1px solid rgba(var(--gcr),.22);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .gtkp{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(var(--gcr),.15);color:var(--gc);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gtkp svg{width:17px;height:17px}.gtkp.gtki svg{width:20px;height:20px}.gtkp.gtki{position:relative}.gtkp.gtki .itab{transform:scale(.72);transform-origin:top right}.gtkp.ph img{width:100%;height:100%;object-fit:cover}.gtkp.fit img{object-fit:contain;padding:2px;box-sizing:border-box}.gtkp.right img{object-position:88% 50%}
-.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:74%;height:auto;margin-top:3px} /* the top of the machine: its full width, a little room either side */.gtkp.fill img{object-fit:contain;padding:3px;box-sizing:border-box}.gti.gtip img[src$="crate.png"],.gti.gtip img[src$="rift.png"]{object-fit:contain;padding:11%;box-sizing:border-box} /* a little room around the crates and the rift */.gtkp.statue,.gti.gtip,.gsi.pw.crate{position:relative}img[src$="golden-statue-full.png"]{position:absolute;top:10%;left:50%;width:auto!important;height:200%!important;padding:0!important;transform:translateX(-50%)} /* the Golden Statue everywhere: large from the top, running past the bottom edge */.gti.gtip img[src$="trooper.png"]{object-fit:contain}.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%)} /* space above, the stand cut off below */.gtkp.rift img{padding:4px}.gtkp.camp1{align-items:flex-end}.gtkp.camp1 img{flex:none;width:94%;height:94%;object-fit:contain;object-position:50% 100%} /* small camp: standing on the bottom edge with about the same room above it as before, filling out the bottom and sides a little more */.gtkp.camp2 img{transform:scale(1.25);transform-origin:47% 34%} /* medium camp: zoomed in on the body of the lantern */.gtkp.camp3 img{object-fit:cover;padding:0} /* large camp: the whole picture, edge to edge */.gtkp.fill.crate1 img{padding:4px} /* the crate: a touch more room around it */.gtkp.tbust{align-items:flex-end}.gtkp.tbust img{width:84%;height:84%;object-fit:contain;object-position:50% 100%} /* the trooper: a little smaller, standing on the bottom edge */
+.gtkp.zo img{padding:4px}.gtkp.sintop{align-items:flex-start}.gtkp.sintop img{width:74%;height:auto;margin-top:3px} /* the top of the machine: its full width, a little room either side */.gtkp.fill img{object-fit:contain;padding:3px;box-sizing:border-box}.gti.gtip img[src$="crate.png"],.gti.gtip img[src$="rift.png"]{object-fit:contain;padding:11%;box-sizing:border-box} /* a little room around the crates and the rift */.gtkp.statue,.gti.gtip,.gsi.pw.crate{position:relative}img[src$="golden-statue-full.png"]{position:absolute;top:10%;left:50%;width:auto!important;height:200%!important;padding:0!important;transform:translateX(-50%)} /* the Golden Statue everywhere: large from the top, running past the bottom edge */.gti.gtip img[src$="trooper-bust.png"]{object-fit:contain;object-position:50% 100%;padding:20% 9% 0;box-sizing:border-box} /* the trooper: smaller, standing on the bottom edge */.gti.gtip img[src$="snack.png"]{object-fit:contain;padding:7%;box-sizing:border-box} /* the snack: shown whole, as in the timeline */.gtkp.urn{position:relative}.gtkp.urn img{position:absolute;top:14%;left:50%;width:auto;height:104%;transform:translateX(-50%)} /* space above, the stand cut off below */.gtkp.rift img{padding:4px}.gtkp.camp1{align-items:flex-end}.gtkp.camp1 img{flex:none;width:94%;height:94%;object-fit:contain;object-position:50% 100%} /* small camp: standing on the bottom edge with about the same room above it as before, filling out the bottom and sides a little more */.gtkp.camp2 img{transform:scale(1.25);transform-origin:47% 34%} /* medium camp: zoomed in on the body of the lantern */.gtkp.camp3 img{object-fit:cover;padding:0} /* large camp: the whole picture, edge to edge */.gtkp.fill.crate1 img{padding:4px} /* the crate: a touch more room around it */.gtkp.tbust{align-items:flex-end}.gtkp.tbust img{width:84%;height:84%;object-fit:contain;object-position:50% 100%} /* the trooper: a little smaller, standing on the bottom edge */
 .gtkp.ph{background:radial-gradient(circle at 50% 42%,rgba(235,228,245,.32),rgba(235,228,245,.08) 72%)}.gtkp.ph.fit,.gtkp.ph.urn,.gtkp.ph.sintop,.gtkp.ph.statue,.gtkp.ph.fill,.ric.pnci.pnlt{background:radial-gradient(circle at 50% 45%,rgba(240,234,250,.8),rgba(240,234,250,.42) 75%)!important} /* cut-outs on a lit backdrop so dark ones read */ /* a lit backdrop so dark pictures read */
 .gtkx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;white-space:normal}.gtkx i{display:flex;align-items:center;gap:2px}.gtkm{font-weight:500;color:color-mix(in srgb,var(--fg) 58%,transparent)} /* the (what happens) part of a label */.gte{padding:10px 12px}.gsoul{flex:none;width:6px;height:11px}.gtkx b{font-size:14px;font-weight:600}.gtkx i{font-style:normal;font-size:12px;color:#a9c3e6}
 .gte .gtc{color:var(--gc)}
@@ -4955,7 +4955,7 @@ var GSI = { headshot: "gcrit", "fire-rate": "bps", melee: "fist", "spirit-power"
   "move-speed": "boot", stun: "stun", silence: "silence", sleep: "sleep", immobilize: "root", disarm: "disarm", bleed: "bleed", curse: "curse", burn: "burn",
   displace: "knock", slide: "slide", falloff: "range", dot: "duration" };
 // map terms that have a picture of their own (img/)
-var GIMG = { crates: "img/heavy-crate.png", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.png", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/trooper-bust.png", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
+var GIMG = { crates: "img/heavy-crate.png", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.png", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/trooper-bust.png", "healing-snacks": "img/snack.png", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
 // hand-drawn icons for terms the game has no icon or picture for, so each card is recognisable at a glance
 var GSVG = {
   "bonus-damage": '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
@@ -5423,12 +5423,13 @@ function gameText(g) { // the game's own name for the effect and the message it 
   if (!t.msg && !nm) return "";
   return '<div class="gig"><span>In game</span>' + (nm ? "<b>" + esc(nm) + "</b>" : "") + (nm && t.msg ? " · " : "") + (t.msg ? "“" + esc(t.msg) + "”" : "") + "</div>";
 }
+var SOUL_I = function () { return '<img class="pi" alt="souls" src="' + GA + 'hud/icons/icon_soul.svg">'; }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }; // the souls icon in place of the word, and the game's heal icon on heal cards
 var BUFF_TILE = { "Spirit Power": "big", "Fire Rate": "big wtile", "Max Stamina": "big btile", "Max Health": "big htile" }; // map buff cards in the colour of what they boost: spirit purple, gun orange, stamina blue, health green
 function mechHtml(g) { // the numbers behind a map term, from the game data
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
   var E = M.economy || {};
   if (g.k === "souls") return unlocksHtml();
-  if (g.k === "healing-snacks") return '<div class="stats"><div class="stat big htile"><b>14%</b><i>Max health healed</i></div></div>'; // 14%: Oct 30, 2026 patch (was 10%)
+  if (g.k === "healing-snacks") return '<div class="stats"><div class="stat big htile"><b>' + HEAL_I() + '14%</b><i>Max health healed</i></div></div>'; // 14%: Oct 30, 2026 patch (was 10%)
   if (g.k === "shop") { var SH = M.shop || {}; return econCard((SH.tier_prices || []).map(function (v, i) { return [Number(v).toLocaleString(), "Tier " + (i + 1)]; }).concat([[SH.sell_ratio != null ? Math.round(SH.sell_ratio * 100) + "%" : null, "Sell-back value"]])); }
   if (g.k === "kill-bounty") return econCard([[E.first_kill_bonus != null ? "+" + E.first_kill_bonus : null, "First kill of the match"], [E.killer_assist_ratio != null ? "×" + E.killer_assist_ratio : null, "Killer’s share vs an assist"], [E.assist_window_sec != null ? E.assist_window_sec + "s" : null, "Assist window"]]) +
     (E.kill_min != null ? '<div class="gsft">The base bounty grows from ' + E.kill_min.toLocaleString() + " to " + E.kill_max.toLocaleString() + " souls over the first " + Math.round(E.kill_ramp_sec / 60) + " minutes. The actual amount also depends on the hero who died, so treat this as a rough guide.</div>" : "");
@@ -5436,14 +5437,15 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   if (g.k === "comeback-souls") return econCard([[E.comeback_redirect != null ? Math.round(E.comeback_redirect * 100) + "%" : null, "Passed to the two poorest"], [E.tick_start_sec != null ? Math.round(E.tick_start_sec / 60) + " min" : null, "Payouts start"]]);
   var f = function (n) { return n == null ? null : Number(n).toLocaleString(); }, T = [];
   var add = function (v, l) { if (v != null) T.push('<div class="stat"><b>' + esc(v) + "</b><i>" + esc(l) + "</i></div>"); };
+  var addS = function (v, l, plus) { if (v != null) T.push('<div class="stat"><b>' + (plus ? "+" : "") + SOUL_I() + esc(v) + "</b><i>" + esc(l) + "</i></div>"); }; // a number of souls: the icon instead of the word
   var x = { troopers: M.trooper, guardian: M.guardian, walker: M.walker, "base-guardian": M.base_guardian, shrine: M.shrine, patron: M.patron, "mid-boss": M.mid_boss }[g.k] || {};
   if (g.k === "troopers") { // DPS and the medic heal as cards, health and waves as lists
     var rows = function (r) { r = r.filter(function (x) { return x[1] != null; }); return r.length ? '<div class="mrows two">' + r.map(function (x) { return '<div class="mrow"><span>' + esc(x[0]) + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" : ""; };
-    var cards = (x.dps_vs_heroes != null ? '<div class="stat big wtile"><b>' + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>" : "") + // troopers shoot bullets: weapon damage, so orange
-      (x.medic_heal ? '<div class="stat big htile"><b>' + esc(f(x.medic_heal)) + " + " + esc(x.medic_heal_pct) + "%</b><i>Medic heal over " + esc(x.medic_heal_sec) + "s (the % is of missing health)</i></div>" : "");
+    var cards = x.dps_vs_heroes != null ? '<div class="stat big wtile"><b>' + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>" : ""; // troopers shoot bullets: weapon damage, so orange
+    var medic = x.medic_heal ? '<div class="blk">On medic death</div><div class="stats"><div class="stat big htile"><b>' + HEAL_I() + esc(f(x.medic_heal)) + "</b><i>Heal over " + esc(x.medic_heal_sec) + 's</i></div><div class="stat big htile"><b>' + HEAL_I() + esc(x.medic_heal_pct) + "%</b><i>Of missing health</i></div></div>" : "";
     var hp = rows([["Trooper", f(x.health)], ["Melee trooper", f(x.melee_health)], ["Medic trooper", f(x.medic_health)]]);
     var wv = x.wave_sec ? rows([[x.squad ? "Troopers per squad" : null, x.squad ? String(x.squad) : null], ["Start of the match", "every " + x.wave_sec + "s"], [x.wave_late_sec ? "From " + x.wave_late_min + " min" : "", x.wave_late_sec ? "every " + x.wave_late_sec + "s" : null], [x.wave_very_late_sec ? "From " + x.wave_very_late_min + " min" : "", x.wave_very_late_sec ? "every " + x.wave_very_late_sec + "s" : null]]) : "";
-    if (cards || hp || wv) return (cards ? '<div class="stats">' + cards + "</div>" : "") + (hp ? '<div class="blk">Health</div>' + hp : "") + (wv ? '<div class="blk">Waves</div>' + wv : "");
+    if (cards || medic || hp || wv) return (cards ? '<div class="stats">' + cards + "</div>" : "") + medic + (hp ? '<div class="blk">Health</div>' + hp : "") + (wv ? '<div class="blk">Waves</div>' + wv : "");
   }
   else if (g.k === "mid-boss") { // three groups: how tough it is, how it hits, what it's worth
     var pct = function (v) { return v == null ? null : f(v) + "%"; }, blocks = [], grp = function (name) { if (T.length) blocks.push('<div class="blk">' + name + '</div><div class="stats">' + T.join("") + "</div>"); T = []; };
@@ -5453,7 +5455,7 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
     grp("Toughness");
     add(f(x.dps), "Damage per second"); add(x.range != null ? Math.round(x.range) + "m" : null, "Range");
     grp("Attack");
-    add(x.souls != null ? f(x.souls) : null, "Souls for the team"); add(x.souls_per_min != null ? "+" + f(x.souls_per_min) : null, "Souls per minute"); add("2", "Permanent buffs each");
+    addS(x.souls != null ? f(x.souls) : null, "For the team"); addS(x.souls_per_min != null ? f(x.souls_per_min) : null, "Per minute", 1); add("2", "Permanent buffs each");
     var first = x.respawn_sec ? Math.round(x.respawn_sec / 60) : 7; add(first + " → 6 → 5 min", "Respawn after each kill"); // deadlock.wiki, Midboss: 6 minutes after the second kill, 5 after each one after
     grp("Reward");
     var notes = [];
@@ -5470,25 +5472,25 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
     add(r.duration != null ? Math.round(r.duration / 60) + " min" : null, "Revives last up to");
   }
   else if (g.k === "soul-urn" && M.urn) {
-    var U = M.urn; add(U.souls != null ? f(U.souls) : null, "Souls to start"); add(U.souls_per_min != null ? "+" + f(U.souls_per_min) : null, "Souls per minute"); add("4", "Permanent buffs");
+    var U = M.urn; addS(U.souls != null ? f(U.souls) : null, "At start"); addS(U.souls_per_min != null ? f(U.souls_per_min) : null, "Per minute", 1); add("4", "Permanent buffs");
     add(U.first_sec ? Math.round(U.first_sec / 60) + " min" : null, "First one"); add(U.respawn_sec ? "Every " + Math.round(U.respawn_sec / 60) + " min" : null, "After that");
     return '<div class="stats">' + T.join("") + '</div><div class="gsft">The value is set when the Urn spawns and is paid out as soul orbs the enemy can deny; an ally who grabs one splits it with the carrier.</div>';
   }
   else if (g.k === "unstable-rift" && M.rift) {
-    var R = M.rift; add(R.souls_base != null ? f(R.souls_base + (R.souls_per_min || 0)) : null, "Souls to start"); add(R.souls_per_min != null ? "+" + f(R.souls_per_min) : null, "Souls per minute, from 13 min");
+    var R = M.rift; addS(R.souls_base != null ? f(R.souls_base + (R.souls_per_min || 0)) : null, "At start"); addS(R.souls_per_min != null ? f(R.souls_per_min) : null, "Per minute, from 13 min", 1);
     add(R.capture_sec ? R.capture_sec + "s" : null, "To capture"); add(R.capture_sec_behind ? R.capture_sec_behind + "s / " + R.capture_sec_ahead + "s" : null, "Team behind / ahead, at most"); add(R.radius_m ? R.radius_m + "m" : null, "Circle radius");
     return '<div class="stats">' + T.join("") + "</div>" + (R.draw_sec ? '<div class="gsft">Contested for ' + R.draw_sec + "s, it ends in a draw: no Rift Troopers, and the souls drop as orbs for either team.</div>" : "");
   }
   else if (g.k === "neutral-camps") {
     var out = (M.camps || []).map(function (c) {
-      T = []; T.push('<div class="stat"><b data-base="' + c.souls + '" data-pct="' + (c.souls_pct_per_min || 0) + '">' + f(c.souls) + "</b><i>Soul Bounty</i></div>"); add(f(c.health), "Health");
+      T = []; T.push('<div class="stat"><b data-base="' + c.souls + '" data-pct="' + (c.souls_pct_per_min || 0) + '">' + SOUL_I() + f(c.souls) + "</b><i>Bounty</i></div>"); add(f(c.health), "Health");
       return '<div class="blk">' + ["Small", "Medium", "Large"][c.tier - 1] + ' <span class="blkn">from ' + Math.round(c.from_sec / 60) + ' min</span></div><div class="stats">' + T.join("") + "</div>";
     }).join("");
     var pct = (M.camps || [])[0] && M.camps[0].souls_pct_per_min;
     if (out) return out + (pct ? '<div class="gslide"><div class="gslh"><span>Bounty at</span><b id="gsmin">0 min</b></div><input type="range" id="gsr" min="0" max="50" step="5" value="0" aria-label="Match minute"><div class="gsticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div><div class="gsft">Bounties grow about ' + pct + "% of their base value a minute (an estimate from the game data).</div></div>" : "");
   }
   else if (g.k === "walker") {
-    add(f(x.health), "Health"); add(f(x.souls), "Soul Bounty");
+    add(f(x.health), "Health"); addS(f(x.souls), "Bounty");
     var A = [];
     if (x.rocket_damage) A.push(["Rocket Barrage", x.rocket_damage + " damage, then fire for " + x.rocket_fire_dps + "/s over " + x.rocket_fire_sec + "s" + (x.rocket_shred ? ", and " + x.rocket_shred + "% bullet and spirit resist" : "") + (x.rocket_cd ? ". Every " + x.rocket_cd + "s." : ".")]);
     if (x.laser_dps) A.push(["Laser", x.laser_dps + " damage a second plus " + x.laser_maxhp_dps + "% of max health a second, for up to " + x.laser_sec + "s."]);
@@ -5504,14 +5506,15 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   else if (g.k === "lane-layout") return laneHtml();
   else if (g.k === "map-buffs" && state.pw && state.pw.powerups) {
     var P = state.pw.powerups, pk0 = Object.keys(P)[0];
-    return Object.keys(P).map(function (nm) {
+    var chips = '<div class="chips gch"><div class="g"><span class="chip cd" data-tip="A new stone every 5 minutes">' + pIcon(GP + "cooldown.svg") + '300s</span><span class="cdsep"></span><span class="chip" data-tip="How long the buff lasts">' + pIcon(GP + "duration.svg") + esc(Math.round(P[pk0].duration || 160)) + "s</span></div></div>";
+    return chips + Object.keys(P).map(function (nm) {
       T = []; P[nm].values.forEach(function (v) { var tc = BUFF_TILE[v.stat]; if (tc) T.push('<div class="stat ' + tc + '"><b>' + esc(v.min + v.unit + " → " + v.max + v.unit) + "</b><i>" + esc(v.stat) + "</i></div>"); else add(v.min + v.unit + " → " + v.max + v.unit, v.stat); });
       return '<div class="blk">' + esc(nm.replace(/ Powerup$/, " Buff")) + '</div><div class="stats">' + T.join("") + "</div>";
-    }).join("") + '<div class="gsft">Each lasts ' + Math.round(P[pk0].duration || 160) + "s. Values grow from the first number at " + P[pk0].from_min + " minutes to the second at " + P[pk0].to_min + ".</div>";
+    }).join("") + '<div class="gsft">Values grow from the first number at ' + P[pk0].from_min + " minutes to the second at " + P[pk0].to_min + ".</div>";
   }
   else if (g.k === "golden-statues" && state.pw && state.pw.crates) return statueTable();
   else if (g.k === "permanent-buffs" && state.pw && state.pw.crates) return '<div class="blk">The list</div>' + statueTable() + '<div class="gsft">Sizes as Golden Statues drop them. They get bigger at ' + state.pw.crates.levels_from_min[1] + " and " + state.pw.crates.levels_from_min[2] + " minutes." + statueOdds() + "</div>";
-  else { add(f(x.health), "Health"); add(f(x.souls), "Soul Bounty"); add(f(x.dps_vs_heroes), "Damage to heroes per second"); }
+  else { add(f(x.health), "Health"); addS(f(x.souls), "Bounty"); add(f(x.dps_vs_heroes), "DPS to heroes"); }
   return T.length ? '<div class="stats">' + T.join("") + "</div>" : "";
 }
 function statueOdds() { // which pickups the game rolls more (or less) often than the rest, from their weights
