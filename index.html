@@ -883,7 +883,7 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .gls.gate{margin-top:10px;padding-top:12px;border-top:1px dashed rgba(210,166,121,.4)}
 .gld{position:relative;display:flex;align-items:flex-start;gap:14px;width:100%;background:none;border:0;padding:0;margin:0 0 14px;color:var(--fg);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;scroll-margin-top:24px}
 .gpic{position:relative;z-index:1;flex:none;width:66px;height:66px;border-radius:14px;border:2px solid #9c7a55;background:#2a231c;box-shadow:0 6px 14px rgba(0,0,0,.55)}
-.gpic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.gpic img{width:100%;height:100%;object-fit:cover;border-radius:12px}.gpic img[src$="trooper.png"]{object-fit:contain} /* the trooper is a full-figure cut-out: shown whole, not cropped */
 .gld.wave .gpic{border-color:#d2a679}
 .gbd{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:50%;background:#2b231b;border:1.5px solid #e6b45a;color:#e6b45a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}.gbd svg{width:13px;height:13px}
 .gnx{position:absolute;right:-7px;bottom:-7px;min-width:24px;height:22px;padding:0 5px;border-radius:11px;background:#f1e9d8;color:#231b14;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -4955,7 +4955,7 @@ var GSI = { headshot: "gcrit", "fire-rate": "bps", melee: "fist", "spirit-power"
   "move-speed": "boot", stun: "stun", silence: "silence", sleep: "sleep", immobilize: "root", disarm: "disarm", bleed: "bleed", curse: "curse", burn: "burn",
   displace: "knock", slide: "slide", falloff: "range", dot: "duration" };
 // map terms that have a picture of their own (img/)
-var GIMG = { crates: "img/heavy-crate.png", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.png", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/trooper.png", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
+var GIMG = { crates: "img/heavy-crate.png", "soul-urn": "img/soul-urn.png", "unstable-rift": "img/rift.png", "map-buffs": "img/map-buff.jpg", "neutral-camps": "img/haunt-gutter-ghoul.png", troopers: "img/green-trooper.png", guardian: "img/guardian.jpg", walker: "img/walker.jpg", "base-guardian": "img/base-guardian.jpg", shrine: "img/shrine.jpg", patron: "img/patron.jpg", "golden-statues": "img/golden-statue-full.png" };
 // hand-drawn icons for terms the game has no icon or picture for, so each card is recognisable at a glance
 var GSVG = {
   "bonus-damage": '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
@@ -5145,7 +5145,7 @@ function laneMap() {
   var chip = function (v, l) { if (!v) return ""; if (l === "souls") return '<span class="glc"><img class="glsi" alt="souls" src="' + GA + 'hud/icons/icon_soul.svg"><b>' + esc(v) + "</b></span>"; return '<span class="glc"><b>' + esc(v) + "</b> " + esc(l) + "</span>"; };
   var step = function (k, name, note, chips, opt) {
     opt = opt || {};
-    return '<button class="gld' + (opt.wave ? " wave" : "") + (k === "patron" ? " end" : "") + '" id="g-' + k + '" data-g="' + k + '"><span class="gpic"><img alt="" src="img/' + k + '.jpg" onerror="this.remove()">' +
+    return '<button class="gld' + (opt.wave ? " wave" : "") + (k === "patron" ? " end" : "") + '" id="g-' + k + '" data-g="' + k + '"><span class="gpic"><img alt="" src="' + (k === "troopers" ? GIMG.troopers : "img/" + k + ".jpg") + '" onerror="this.remove()">' +
       (opt.bd ? '<span class="gbd" title="Backdoor protection">' + shield + "</span>" : "") + (opt.n ? '<span class="gnx">×' + opt.n + "</span>" : "") + "</span>" +
       '<span class="gbody"><span class="gbn"><b>' + esc(name) + '</b><span class="gtc">›</span></span>' + (note ? '<span class="gbt">' + esc(note) + "</span>" : "") + (chips ? '<span class="glcs">' + chips + "</span>" : "") + "</span></button>";
   };
