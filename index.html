@@ -310,7 +310,7 @@ details.lore summary{cursor:pointer;color:var(--gold);font-size:13px;margin-bott
 .stat.big.ptile{border-color:#f3ece0;background:linear-gradient(180deg,#2f2c36,#26242c);box-shadow:0 0 14px rgba(255,246,225,.28),inset 0 0 12px rgba(255,255,255,.05)}
 .stat.big.ptile b{color:#fff;text-shadow:0 0 10px rgba(255,250,235,.55)}
 .desc .pure,.pure{color:#fff;font-weight:700}
-.stat.big.wtile{border-color:var(--weapon);background:#3a2814}.stat.big.rtile{border-color:var(--red);background:#3a1a1c}.stat.big.rtile b{color:#ffc9c4} /* a stat the item takes away: red */.stat.big.htile{border-color:var(--vital);background:#1d3320}.stat.big.btile{border-color:#6AA6FF;background:#1c2a44}
+.stat.big.wtile{border-color:var(--weapon);background:#3a2814}.stat.big.rtile{border-color:var(--red);background:#3a1a1c} /* a stat the item takes away: red */.stat.big.htile{border-color:var(--vital);background:#1d3320}.stat.big.btile{border-color:#6AA6FF;background:#1c2a44}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-bottom:12px}.bgrid .stats{grid-template-columns:1fr;margin-bottom:0;flex:1}.bcell{display:flex;flex-direction:column} /* inside a grid cell the space under the cards and over the next heading would add up instead of overlapping, so the cards drop theirs; side by side they share a height */.blk .suit{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
 .up{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .up.on{border-color:var(--spirit)}
@@ -459,7 +459,7 @@ html.lock,html.lock body{overflow:hidden}
 .bon.s-spirit{--sp:var(--spirit);--spbg:#402b68;--spglow:rgba(181,131,240,.45)} /* purple is darker, so its wash and glow are stronger to read as strongly as the orange and green */
 .bg div.spike{border-color:var(--sp);background:linear-gradient(160deg,var(--spbg),var(--panel2));box-shadow:0 0 12px var(--spglow)}
 .bg div.spike u{background:var(--sp)}
-.bg div.spike b{color:var(--sp)}.bg b .psoul{vertical-align:-.19em}
+.bg div.spike b{color:var(--sp)}.bg b .psoul{vertical-align:-.11em}
 @keyframes popup{0%,100%{text-shadow:0 0 0 rgba(255,208,72,0)}
  40%{color:#ffe7a6;text-shadow:0 0 4px rgba(255,214,110,.95),0 0 10px rgba(240,190,70,.8),0 0 22px rgba(230,180,60,.5)}}
 @keyframes popdown{0%,100%{text-shadow:0 0 0 rgba(100,140,255,0)}
@@ -1177,7 +1177,7 @@ body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 /* on a hero page the floating ability bar and its two round buttons slide down behind the tab bar while you scroll down, and back up when you scroll up
    (no fade: a fading blurred bar stuttered). They sit under the tab bar (z-index 4 < 5) so it covers them on the way down; shown, they never overlap it */
 body.jump #jbar,body.jump #toppill,body.jump #hsecnav{z-index:4;transition:translate .34s cubic-bezier(.4,0,.2,1)}
-body.tpsc #toppill{transition:translate .34s cubic-bezier(.4,0,.2,1)}body.tpsc.barhide #toppill,body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{translate:0 calc(100% + 96px);pointer-events:none;transition-timing-function:cubic-bezier(.5,0,.75,0)}
+body.tpsc #toppill{z-index:4;transition:translate .34s cubic-bezier(.4,0,.2,1)}body.tpsc.barhide #toppill,body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{translate:0 calc(100% + 96px);pointer-events:none;transition-timing-function:cubic-bezier(.5,0,.75,0)}
 /* tier boxes you haven't selected are dim grey, so the selected ones (purple) stand out */
 .ab .up:not(.on){border-color:#352d44}
 .ab .up:not(.on)>div:first-child{background:#2b2536;color:#a99fba}
@@ -1978,7 +1978,7 @@ function tile(v, l, r) {
   var stealHeal = r && r.heal && /Health Steal|Lifesteal On Hit/.test(l); // damage you heal back one for one (Fire Scarabs, Combo): green
   var tech = r && ((r.tech && isDmgLbl(l)) || sp); // purple boxes are for damage; a spirit-scaling heal, barrier or buff keeps its purple ★ tag on a plain card
   var barrier = r && /Barrier$/.test(l); // a barrier card is blue
-  return '<div class="stat' + (r && r.d ? " scaled " + scCls(r) : "") + (r && r.bad ? " big rtile" : r && r.pure ? " big ptile" : r && r.wpn ? " big wtile" : stealHeal ? " big htile" : tech ? " big" : r && r.heal ? " big htile" : barrier ? " big btile" : "") + '">' + corner + "<b>" + (r ? pIcon(r.icon) : "") + esc(v) + "</b><i>" + esc(l) + "</i>" + markD(r, v) + "</div>";
+  return '<div class="stat' + (r && r.d ? " scaled " + scCls(r) : "") + (r && r.bad ? " big rtile" : r && r.pure ? " big ptile" : r && r.wpn ? " big wtile" : stealHeal ? " big htile" : tech ? " big" : r && r.heal ? " big htile" : barrier ? " big btile" : "") + '">' + corner + "<b>" + (r && r.soul ? SOUL_I() : r ? pIcon(r.icon) : "") + esc(v) + "</b><i>" + esc(l) + "</i>" + markD(r, v) + "</div>";
 }
 // abilities use tooltip_details.info_sections
 // stats the game lumps in with the caster's own buffs but which land on the enemy get their own heading
@@ -4403,6 +4403,7 @@ function renderShop(slot) {
   var sbx = document.querySelector("#main .sbx"); if (sbx) sbx.addEventListener("toggle", function () { state.sbOpen = sbx.open; });
   bindCommon();
 }
+var SOUL_LBL = { "Souls per Minute": "per Minute", "Soul Value per Minute": "Egg Value per Minute" };
 var LBL_ICON = { "Bullet Resist": "armor_bullet_color.svg", "Spirit Resist": "armor_spirit_color.svg", "Fire Rate": "fire_rate.svg", "Move Speed": "move_speed.svg", "Sprint Speed": "move_speed.svg", "Slow Resist": "move_speed.svg", "Ability Range": "range.svg", "Ammo": "ammo_clip_size.svg", "Melee Damage": "melee.svg", "Debuff Resist": "duration.svg", "Ability Duration": "duration.svg", "Freeze Duration": "duration.svg", "Spirit Lifesteal": "heal.svg", "Bullet Lifesteal": "heal.svg", "Ability Cooldown Reduction": "cooldown.svg", "Item Cooldown Reduction": "cooldown.svg", "Reload Time": "ammo_reload.svg", "Bullet Velocity": "damage_bullet_color.svg", "Damage Penalty": "damage_crit.svg" }; // item stat cards: the icon the game gives each stat where it gives one, for the items where it doesn't
 var ISTACK = [], FSTACK = [], FWD = false; // FSTACK: cards you stepped back from, so a swipe left can bring them back; opening anything new or closing the pop-up clears it
 function itemSecHtml(it, sec, used) {
@@ -4413,6 +4414,7 @@ function itemSecHtml(it, sec, used) {
       if (used[k]) return; var r = propRec(it, k); if (!r) return; used[k] = 1;
       if (type === "innate") r = { v: r.v, l: r.l, kind: r.kind, rate: r.rate, sub: r.sub, icon: r.icon };
       if (!r.icon && LBL_ICON[r.l]) r = Object.assign({}, r, { icon: GP + LBL_ICON[r.l] }); // the same stat gets the same icon on every item
+      if (/icon_soul/.test(r.icon || "") || SOUL_LBL[r.l]) r = Object.assign({}, r, { soul: true, l: SOUL_LBL[r.l] || r.l }); // souls: our souls icon, and the word dropped from the label
       var up = !/^-/.test(r.v);
       if (type === "innate" && ((!up && /^(Max Health|Bonus Health|Move Speed|Stamina Recovery|Spirit Power|Fire Rate)$|Weapon Damage/.test(r.l)) || /^(Damage Penalty|Increased Respawn Time)$/.test(r.l))) r = Object.assign({}, r, { bad: true, wpn: false, heal: false, tech: false }); // something the item costs you (Glass Cannon's health, Soul Rebirth's respawn time): red
       else if (up && /Weapon Damage/.test(r.l) && !/Penalty|Reduction|Resist|Taken|Received/.test(r.l)) r = Object.assign({}, r, { wpn: true, icon: r.icon || ICON_WEAPON }); // weapon damage, wherever it is: orange, with the bullet icon
