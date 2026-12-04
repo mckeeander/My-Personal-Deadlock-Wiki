@@ -4431,7 +4431,7 @@ function itemSecHtml(it, sec, used) {
 function recipeRow(cn, depth, flat) {
   var c = state.byClass[cn]; if (!c) return "";
   var html = '<button class="rc" data-item="' + esc(cn) + '" style="margin-left:' + (depth * 16) + 'px;width:calc(100% - ' + (depth * 16) + 'px)">' + imgTag(itemArt(c), itemImg(c)) + "<span>" + esc(nameOf(c)) +
-    (c.item_tier ? "<em>T" + esc(c.item_tier) + "</em>" : "") + '</span><span class="cost" style="flex:none">' + (c.cost ? "$" + Number(c.cost).toLocaleString() : "") + "</span></button>";
+    (c.item_tier ? "<em>T" + esc(c.item_tier) + "</em>" : "") + '</span><span class="cost" style="flex:none">' + (c.cost ? SOUL_I() + Number(c.cost).toLocaleString() : "") + "</span></button>";
   if (!flat && depth < 3) (c.component_items || []).forEach(function (x) { html += recipeRow(x, depth + 1); });
   return html;
 }
@@ -4471,7 +4471,7 @@ function itemBodyHtml(it) { // an item's card: header, pills, its text and stats
   var hasText = (it.tooltip_sections || []).some(function (sec) { return (sec.section_attributes || []).some(function (a) { return a.loc_string; }); });
   var topDesc = !hasText ? rich(descText(it.description)) : "";
   var comps = it.component_items || [], into = (state.into || {})[cn] || [];
-  var html = '<div class="abh">' + imgTag(itemArt(it), itemImg(it)) + "<h3>" + esc(nameOf(it)) + '</h3><span class="cost">' + (it.cost ? "$" + Number(it.cost).toLocaleString() : "") + "</span></div>" +
+  var html = '<div class="abh">' + imgTag(itemArt(it), itemImg(it)) + "<h3>" + esc(nameOf(it)) + '</h3><span class="cost">' + (it.cost ? SOUL_I() + Number(it.cost).toLocaleString() : "") + "</span></div>" +
     '<div class="pills">' + (slot ? '<span class="pill2 ' + esc(slot) + '">' + esc(slot.charAt(0).toUpperCase() + slot.slice(1)) + "</span>" : "") +
     (it.item_tier ? '<span class="pill2">Tier ' + esc(it.item_tier) + "</span>" : "") + (kind ? '<span class="pill2">' + kind + "</span>" : "") + "</div>" +
     (topDesc ? '<div class="desc">' + topDesc + "</div>" : "") + secs +
@@ -6886,7 +6886,7 @@ function bpvSlots(h) { // the categories whose investment changes this hero's ab
       (x.upgrades || []).forEach(function (u) { ((u && u.property_upgrades) || []).forEach(function (pu) { if (pu.scale_stat_filter === "ETechPower") out.spirit = true; if (pu.scale_stat_filter === "EWeaponPower") out.weapon = true; }); }); }); });
   return ["weapon", "spirit"].filter(function (s) { return out[s]; });
 }
-function bpvCur(h, slot) { var t = bpvInv(h, slot); return t ? "$" + Number(t.gold_threshold).toLocaleString() : "None"; } // the price, beside the name
+function bpvCur(h, slot) { var t = bpvInv(h, slot); return t ? SOUL_I() + Number(t.gold_threshold).toLocaleString() : "None"; } // the price, beside the name, after the souls icon
 function bpvGain(h, slot) { var t = bpvInv(h, slot); return !t ? "" : slot === "weapon" ? '<span class="w2">+' + fmtNum(t.bonus) + "% weapon damage</span>" : '<span class="s2">+' + fmtNum(t.bonus) + " Spirit</span>"; } // what it gives, on the right
 function bpvBoonLbl(h) { var b = BOONS_PAGE; return b + (b === 1 ? " boon" : " boons"); }
 function bpvBoonGain(h) { var b = BOONS_PAGE; return !b || bpvSlots(h).indexOf("spirit") < 0 ? "" : '<span class="s2">+' + fmtNum(Math.round(b * spPerBoon(h) * 10) / 10) + " Spirit</span>"; }
@@ -6946,7 +6946,7 @@ function bpvPage() { // the page's cards at the slider's boons and the picked in
     Array.prototype.forEach.call(box.querySelectorAll(".bpvx"), function (x) { var k = x.getAttribute("data-bpvx"), off = k === "boons" ? !BOONS_PAGE : BPV_INV[k] < 0; if (off === x.classList.contains("off")) return; // only on a change, so a drag never restarts it
       x.classList.toggle("off", off); x.classList.remove("goff", "gon"); void x.offsetWidth; x.classList.add(off ? "goff" : "gon"); });
     box.querySelector("[data-bpvbl]").textContent = bpvBoonLbl(h); bpvFade(box.querySelector("[data-bpvbr]"), bpvBoonGain(h));
-    Array.prototype.forEach.call(box.querySelectorAll(".bpvs.sp,.bpvs.wp"), function (e) { var sl = e.classList.contains("wp") ? "weapon" : "spirit"; e.querySelector("[data-bpvl]").textContent = bpvCur(h, sl); bpvFade(e.querySelector("[data-bpvr]"), bpvGain(h, sl)); });
+    Array.prototype.forEach.call(box.querySelectorAll(".bpvs.sp,.bpvs.wp"), function (e) { var sl = e.classList.contains("wp") ? "weapon" : "spirit"; e.querySelector("[data-bpvl]").innerHTML = bpvCur(h, sl); bpvFade(e.querySelector("[data-bpvr]"), bpvGain(h, sl)); });
     Array.prototype.forEach.call(box.querySelectorAll("[data-bpvsl]"), function (e) { var slot = e.getAttribute("data-bpvsl"), v = BPV_INV[slot] + 1, st = bpvStops(h, slot), w = e.parentNode;
       if (document.activeElement !== e) e.value = Math.round(st[v] * 1000); w.style.setProperty("--p", (st[v] * 100).toFixed(2) + "%");
       Array.prototype.forEach.call(w.querySelectorAll(".dt"), function (d) { d.classList.toggle("got", +d.getAttribute("data-dk") <= v); }); });
