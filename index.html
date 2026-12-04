@@ -176,7 +176,7 @@ body.jump #backpill{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .wc b .si{height:1.15em;width:1.15em;vertical-align:-.2em;margin-right:5px;color:var(--weapon)}
 .pi{height:1.15em;width:1.15em;object-fit:contain;vertical-align:-.22em;margin-right:4px}
 .stat b .pi{height:1em;width:1em;vertical-align:-.12em}
-.psoul{display:inline-block;width:.5em;height:.95em;vertical-align:-.1em;margin-right:.14em;background:currentColor;-webkit-mask:url(img/soul.svg) center/contain no-repeat;mask:url(img/soul.svg) center/contain no-repeat}.psoul.pl{margin-left:.12em} /* the souls icon painted in the text colour, snug against its number */
+.psoul{display:inline-block;width:.6em;height:.95em;vertical-align:-.1em;margin-right:.09em;background:currentColor;-webkit-mask:url(img/soul.svg) center/contain no-repeat;mask:url(img/soul.svg) center/contain no-repeat}.psoul.pl{margin-left:.07em} /* the souls icon painted in the text colour, snug against its number */
 .ic{height:1.1em;width:1.1em;vertical-align:-.2em;margin-right:4px}.ic.key{margin:0 2px 0 4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .chip{background:var(--panel2);border-radius:5px;padding:4px 8px;font-size:13px}
@@ -231,8 +231,8 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 #main.fsanim .fsw button{transition:color .6s ease-in-out}
 /* the same switch as a button at the left end of the floating ability bar: plain until Lycan is on, then gold */
 .sbx{margin:18px 0 8px;border-top:1px solid var(--line)}
-.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--disp);font-weight:700;font-size:14px;color:#fff;padding:12px 0 4px}
-.tc span{writing-mode:vertical-rl;white-space:nowrap}
+.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--disp);font-weight:700;font-size:16px;color:#fff;padding:10px 0 4px}
+.tc span{white-space:nowrap}
 .tc.weapon{background:#a8651a}.tc.vitality{background:#3d7d3c}.tc.spirit{background:#6b45a8}
 .tl{flex:1;min-width:0;display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
 .it2{width:50%;display:flex;align-items:center;gap:8px;padding:5px 4px;background:none;border:0;text-align:left;font-size:13px;line-height:1.15;border-radius:6px;min-width:0}
@@ -407,7 +407,7 @@ details.notes > summary + *{margin-top:2px} /* content starts the same distance 
 .itag.info{color:#9cc6e6;border-color:#3f7599;background:rgba(63,117,153,.18)}
 .itag.st{color:var(--dim);border-color:var(--line)}
 .ibox p{margin:0;font-size:14px;line-height:1.45}.ibox ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.ibox li{margin-bottom:3px}.rc em{font-style:normal;color:var(--dim);font-size:11px;margin-left:6px}
-.rc .cost{font-size:13px}
+.rc .cost{font-size:13px}.rc .cost .psoul{height:1.12em;width:.7em;vertical-align:-.2em}
 .ihd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 2px}
 .srow em{font-style:normal;color:var(--vital);font-size:12px}
 .wpn{text-align:center}
@@ -1780,7 +1780,7 @@ function propRec0(it, key) {
   if (key === "RatSwarmWidth" && v != null) { v = Math.round(parseFloat(v) / 39.37 * 10) / 10 + "m"; label = "Swarm Width"; } // game units: 39.37 per meter
   if (PLAIN_OV[it.name + "|" + key]) return v == null ? null : { icon: p0.icon || "", v: v, l: label, kind: sk.kind, rate: sk.rate, sub: sk.sub, wpn: false, tech: false, heal: false }; // a "damage" stat that isn't damage you deal (Afterburn: enemies deal less): a plain card
   if (WP_TECH[it.name + "|" + key]) return v == null ? null : { icon: p0.icon || "", v: v, l: label, kind: sk.kind, rate: sk.rate, sub: sk.sub, wpn: false, tech: true, heal: false }; // spirit damage that grows with weapon damage: a purple card, its weapon tag kept
-  var wpn = (((sk.kind === "weapon" || sk.kind === "melee") && /damage/i.test(label)) || /^(Bonus )?Weapon Damage( per Stack)?$/i.test(label)) || !!SPIRIT_WP[it.name + "|" + key];
+  var wpn = (((sk.kind === "weapon" || sk.kind === "melee") && /damage/i.test(label)) || /^(Bonus |Secondary Fire )?Weapon Damage( per Stack)?$/i.test(label)) || !!SPIRIT_WP[it.name + "|" + key];
   var heal = (p0.css_class === "healing" || /^(Missing HP Heal|Heal Per Shot)$/.test(label)) && !/Bonus|Amp|Reduction|Effectiveness|Penalty|Threshold|Radius|Duration|Cooldown|Lifesteal|Headshot|Max /.test(label) && !/%$/.test(v) || label === "Missing HP Heal" || /^(Heal|Damage Regenerated|Max Health|Bonus Health|Melee Bonus Health|Missing Health as Healing|Heal per Death Collected|Max Health Restored|Replicated Healing|Max Health Heal|Damage Healed|Heal vs Heroes|Max Health Regen|Bonus Max Health Per Kill|Health Steal Per Sec|Lifesteal On Hit|Missing Health Healed|Hero Lifesteal|Max HP Heal On Kill|Max Health Healed|Lifesteal vs Heroes|Lifesteal vs Target)$/.test(label); // a card that heals outright (a heal, health regen) or adds health: green
   return v == null ? null : { heal: heal, icon: p0.icon || "", v: v, l: label, kind: sk.kind, rate: sk.rate, sub: sk.sub, wpn: wpn, tech: !wpn && (sk.kind === "spirit" || p0.css_class === "tech_damage" || /^Spirit Power$/.test(label) || !!TECH_OV[it.name + "|" + key]) };
 }
@@ -4388,7 +4388,7 @@ function renderShop(slot) {
   var brawl = "", nb = 0; // $9,999 items only exist in Street Brawl, so they sit in a collapsed section at the end
   Object.keys(tiers).sort(function (a, b) { return a - b; }).forEach(function (t) {
     var arr = tiers[t].sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
-    var cost = arr[0].cost ? Number(arr[0].cost).toLocaleString() : "T" + t;
+    var cost = ["", "I", "II", "III", "IV", "V"][t] || (arr[0].cost ? Number(arr[0].cost).toLocaleString() : "T" + t); // the tier as a roman numeral
     var sb = Number(arr[0].cost) === 9999, out = html; if (sb) { html = ""; nb += arr.length; }
     html += '<div class="trow"><div class="tc ' + slot + '"><span>' + esc(cost) + '</span></div><div class="tl ' + slot + '">';
     arr.forEach(function (it) {
