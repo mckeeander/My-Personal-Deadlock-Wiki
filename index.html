@@ -239,7 +239,7 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 .it2 img{width:34px;height:34px;object-fit:contain;flex:none;border-radius:4px;background:var(--panel2)}
 /* category-coloured ring on each item, matching item references on hero pages */
 .tl.weapon .it2 img{box-shadow:0 0 0 1.5px var(--weapon)}.tl.vitality .it2 img{box-shadow:0 0 0 1.5px var(--vital)}.tl.spirit .it2 img{box-shadow:0 0 0 1.5px var(--spirit)}
-.it2 em{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:.06em;margin-left:4px}
+.it2 em{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:.06em}
 .chips{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
 .chips .g{display:flex;gap:6px;flex-wrap:wrap}
 .chips .g:last-child{margin-left:auto}
@@ -4392,7 +4392,7 @@ function renderShop(slot) {
     var sb = Number(arr[0].cost) === 9999, out = html; if (sb) { html = ""; nb += arr.length; }
     html += '<div class="trow"><div class="tc ' + slot + '"><span>' + esc(cost) + '</span></div><div class="tl ' + slot + '">';
     arr.forEach(function (it) {
-      html += '<button class="it2" data-item="' + esc(it.class_name) + '">' + imgTag(itemArt(it), itemImg(it)) + "<div>" + esc(nameOf(it)) + (it.is_active_item ? "<em>ACTIVE</em>" : "") + "</div></button>";
+      html += '<button class="it2" data-item="' + esc(it.class_name) + '">' + imgTag(itemArt(it), itemImg(it)) + "<div>" + esc(nameOf(it)) + (it.is_active_item ? " <em>ACTIVE</em>" : "") + "</div></button>";
     });
     html += "</div></div>";
     if (sb) { brawl += html; html = out; }
