@@ -1177,7 +1177,7 @@ body.sbkon #main > #back{display:none}body.sbkon #main .hero-h{margin-top:22px}
 /* on a hero page the floating ability bar and its two round buttons slide down behind the tab bar while you scroll down, and back up when you scroll up
    (no fade: a fading blurred bar stuttered). They sit under the tab bar (z-index 4 < 5) so it covers them on the way down; shown, they never overlap it */
 body.jump #jbar,body.jump #toppill,body.jump #hsecnav{z-index:4;transition:translate .34s cubic-bezier(.4,0,.2,1)}
-body.tpsc #toppill{z-index:4;transition:translate .34s cubic-bezier(.4,0,.2,1)}body.tpsc.barhide #toppill,body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{translate:0 calc(100% + 96px);pointer-events:none;transition-timing-function:cubic-bezier(.5,0,.75,0)}
+#toppill.out{z-index:4;translate:0 calc(100% + 96px);pointer-events:none;transition:translate .34s cubic-bezier(.5,0,.75,0)}body.tpsc #toppill{z-index:4;transition:translate .34s cubic-bezier(.4,0,.2,1)}body.tpsc.barhide #toppill,body.jump.barhide #jbar,body.jump.barhide #toppill,body.jump.barhide #hsecnav{translate:0 calc(100% + 96px);pointer-events:none;transition-timing-function:cubic-bezier(.5,0,.75,0)}
 /* tier boxes you haven't selected are dim grey, so the selected ones (purple) stand out */
 .ab .up:not(.on){border-color:#352d44}
 .ab .up:not(.on)>div:first-child{background:#2b2536;color:#a99fba}
@@ -5981,14 +5981,17 @@ function glossBack() { // back to the page the glossary was opened from (Abrams,
   state.tab = f.tab; state.hero = f.hero; state.from = null; setTabsUI(f.tab); render(); window.scrollTo(0, f.y);
   if (f.back) { if (f.back.search != null) showBackSearch(f.back.search); else showBack(f.back.hero, f.back.y); }
 }
+var TPOUT = 0;
 function topPill() { // glossary: a round ↑ on the right once you've scrolled past the category cards, and "‹ Back to Abrams" when you came from somewhere
   var tp = $("toppill"), gb = $("glbpill"), c = document.querySelector("#main .gopen"), inG = state.tab === "glossary" && !searchOn();
   var inN = state.tab === "news" && !searchOn(), nt = inN && document.querySelector("#main .gtitle");
   var inH = state.tab === "heroes" && !!state.hero && !searchOn(), hh = inH && document.querySelector("#main .hero-h"); // hero pages: once the header is a screen behind you
-  var inM = !searchOn() && ((state.tab === "heroes" && !state.hero) || /^(weapon|vitality|spirit)$/.test(state.tab)); // the hero list and the shop tabs: once you're a screen or so down
-  document.body.classList.toggle("tpsc", inM); // lets the button step aside while you scroll down, as on hero pages
+  var inS = !searchOn() && /^(weapon|vitality|spirit)$/.test(state.tab), inM = inS || (!searchOn() && state.tab === "heroes" && !state.hero); // the hero list and the shop tabs: once you're a screen or so down
+  document.body.classList.toggle("tpsc", inS); // the shops: the button steps aside while you scroll down, as on hero pages (on the hero list it stays put)
   var show = (inM && $("backpill").hidden && (window.pageYOffset || 0) > 700) || (inH && $("backpill").hidden && !!hh && hh.getBoundingClientRect().bottom < -400) || (inG && $("backpill").hidden && !!c && c.getBoundingClientRect().bottom < 0) || (inN && $("backpill").hidden && !!nt && nt.getBoundingClientRect().bottom < -300); // What's New: once you've scrolled a screen or so down
-  if (show !== !tp.hidden) { tp.hidden = !show; if (show) { tp.classList.remove("in"); void tp.offsetWidth; tp.classList.add("in"); } }
+  var vis = !tp.hidden && !tp.classList.contains("out");
+  if (show && !vis) { clearTimeout(TPOUT); tp.classList.remove("out", "in"); tp.hidden = false; void tp.offsetWidth; tp.classList.add("in"); }
+  else if (!show && vis) { tp.classList.remove("in"); tp.classList.add("out"); clearTimeout(TPOUT); TPOUT = setTimeout(function () { if (tp.classList.contains("out")) { tp.hidden = true; tp.classList.remove("out"); } }, 340); } // near the top: it slides down out of sight, behind the tab bar, rather than vanishing
   // glossary: a Sections button on the left once the tabs are behind you, opening a menu of the page's sections
   // glossary: the Sections button sits bottom left the whole time; with a "Back to" pill showing it shrinks to its icon so the two don't collide
   var sn = $("secnav"), sshow = inG && $("backpill").hidden;
