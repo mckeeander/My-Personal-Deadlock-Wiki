@@ -4388,7 +4388,7 @@ function renderShop(slot) {
   var brawl = "", nb = 0; // $9,999 items only exist in Street Brawl, so they sit in a collapsed section at the end
   Object.keys(tiers).sort(function (a, b) { return a - b; }).forEach(function (t) {
     var arr = tiers[t].sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
-    var cost = arr[0].cost ? "$" + Number(arr[0].cost).toLocaleString() : "T" + t;
+    var cost = arr[0].cost ? Number(arr[0].cost).toLocaleString() : "T" + t;
     var sb = Number(arr[0].cost) === 9999, out = html; if (sb) { html = ""; nb += arr.length; }
     html += '<div class="trow"><div class="tc ' + slot + '"><span>' + esc(cost) + '</span></div><div class="tl ' + slot + '">';
     arr.forEach(function (it) {
