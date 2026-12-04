@@ -231,7 +231,7 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 #main.fsanim .fsw button{transition:color .6s ease-in-out}
 /* the same switch as a button at the left end of the floating ability bar: plain until Lycan is on, then gold */
 .sbx{margin:18px 0 8px;border-top:1px solid var(--line)}
-.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--body);font-weight:700;font-size:15px;color:#fff;padding:10px 0 4px}
+.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--body);font-weight:700;font-size:14px;color:#fff;padding:11px 0 4px}
 .tc span{white-space:nowrap}
 .tc.weapon{background:#a8651a}.tc.vitality{background:#3d7d3c}.tc.spirit{background:#6b45a8}
 .tl{flex:1;min-width:0;display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
@@ -456,7 +456,7 @@ html.lock,html.lock body{overflow:hidden}
 .wc i{display:block;margin-top:2px}
 .bon.s-weapon{--sp:var(--weapon);--spbg:#3a2814;--spglow:rgba(232,162,74,.32)}
 .bon.s-vitality{--sp:var(--vital);--spbg:#1c3320;--spglow:rgba(111,197,109,.3)}
-.bon.s-spirit{--sp:var(--spirit);--spbg:#2d2145;--spglow:rgba(181,131,240,.32)}
+.bon.s-spirit{--sp:var(--spirit);--spbg:#402b68;--spglow:rgba(181,131,240,.45)} /* purple is darker, so its wash and glow are stronger to read as strongly as the orange and green */
 .bg div.spike{border-color:var(--sp);background:linear-gradient(160deg,var(--spbg),var(--panel2));box-shadow:0 0 12px var(--spglow)}
 .bg div.spike u{background:var(--sp)}
 .bg div.spike b{color:var(--sp)}
@@ -4370,7 +4370,7 @@ function bonusCard(slot) {
     var sp = Number(r.gold_threshold) === 4800;
     if (sp && prev != null) spike = " The 4,800 “spike” jumps this bonus from +" + fmtNum(prev) + unit + " to +" + fmtNum(r.bonus) + unit + ".";
     var step = prev == null ? r.bonus : r.bonus - prev; // what this threshold adds on its own
-    html += '<div' + (sp ? ' class="spike"' : "") + ">" + (sp ? "<u>SPIKE</u>" : "") + "<b>$" + Number(r.gold_threshold).toLocaleString() + "</b><p class=\"bgv\"><em>+" + esc(fmtNum(Math.round(step * 100) / 100)) + unit + "</em><span>+" + esc(fmtNum(r.bonus)) + unit + "</span></p></div>";
+    html += '<div' + (sp ? ' class="spike"' : "") + ">" + (sp ? "<u>SPIKE</u>" : "") + "<b>" + SOUL_I() + Number(r.gold_threshold).toLocaleString() + "</b><p class=\"bgv\"><em>+" + esc(fmtNum(Math.round(step * 100) / 100)) + unit + "</em><span>+" + esc(fmtNum(r.bonus)) + unit + "</span></p></div>";
     prev = r.bonus;
   });
   return '<details class="bon s-' + slot + '"><summary>Category bonuses: <span class="bl">' + label + '</span></summary><div class="bg">' + html + "</div></details>";
@@ -4411,6 +4411,10 @@ function itemSecHtml(it, sec, used) {
     function big(k) {
       if (used[k]) return; var r = propRec(it, k); if (!r) return; used[k] = 1;
       if (type === "innate") r = { v: r.v, l: r.l, kind: r.kind, rate: r.rate, sub: r.sub };
+      var up = !/^-/.test(r.v); // a penalty (Glass Cannon's lost health) stays a plain card
+      if (up && /Weapon Damage/.test(r.l) && !/Penalty|Reduction|Resist|Taken|Received/.test(r.l)) r = Object.assign({}, r, { wpn: true, icon: r.icon || ICON_WEAPON }); // weapon damage, wherever it is: orange, with the bullet icon
+      else if (up && /^(Bonus |Max |Base |Extra )?Health$/.test(r.l)) r = Object.assign({}, r, { heal: true, icon: r.icon || GP + "health.svg" }); // extra health: green, with the health icon
+      else if (r.heal && !r.icon && /Regen/.test(r.l)) r = Object.assign({}, r, { icon: GP + "heal.svg" }); // a green regen card without an icon gets the heal icon
       tiles += tile(r.v, r.l, r);
     }
     (a.elevated_properties || []).forEach(big);
