@@ -176,7 +176,7 @@ body.jump #backpill{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .wc b .si{height:1.15em;width:1.15em;vertical-align:-.2em;margin-right:5px;color:var(--weapon)}
 .pi{height:1.15em;width:1.15em;object-fit:contain;vertical-align:-.22em;margin-right:4px}
 .stat b .pi{height:1em;width:1em;vertical-align:-.12em}
-.psoul{display:inline-block;width:.6em;height:.95em;vertical-align:-.1em;margin-right:.09em;background:currentColor;-webkit-mask:url(img/soul.svg) center/contain no-repeat;mask:url(img/soul.svg) center/contain no-repeat}.psoul.pl{margin-left:.07em} /* the souls icon painted in the text colour, snug against its number */
+.psoul{display:inline-block;width:.5em;height:.95em;vertical-align:-.1em;margin-right:.14em;overflow:visible}.psoul.pl{margin-left:.12em} /* the souls icon painted in the text colour, snug against its number */
 .ic{height:1.1em;width:1.1em;vertical-align:-.2em;margin-right:4px}.ic.key{margin:0 2px 0 4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .chip{background:var(--panel2);border-radius:5px;padding:4px 8px;font-size:13px}
@@ -231,7 +231,7 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 #main.fsanim .fsw button{transition:color .6s ease-in-out}
 /* the same switch as a button at the left end of the floating ability bar: plain until Lycan is on, then gold */
 .sbx{margin:18px 0 8px;border-top:1px solid var(--line)}
-.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--disp);font-weight:700;font-size:16px;color:#fff;padding:10px 0 4px}
+.tc{flex:none;width:32px;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;font-family:var(--body);font-weight:700;font-size:15px;color:#fff;padding:10px 0 4px}
 .tc span{white-space:nowrap}
 .tc.weapon{background:#a8651a}.tc.vitality{background:#3d7d3c}.tc.spirit{background:#6b45a8}
 .tl{flex:1;min-width:0;display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
@@ -407,7 +407,7 @@ details.notes > summary + *{margin-top:2px} /* content starts the same distance 
 .itag.info{color:#9cc6e6;border-color:#3f7599;background:rgba(63,117,153,.18)}
 .itag.st{color:var(--dim);border-color:var(--line)}
 .ibox p{margin:0;font-size:14px;line-height:1.45}.ibox ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.ibox li{margin-bottom:3px}.rc em{font-style:normal;color:var(--dim);font-size:11px;margin-left:6px}
-.rc .cost{font-size:13px}.rc .cost .psoul{height:1.12em;width:.7em;vertical-align:-.2em}
+.rc .cost{font-size:13px}.rc .cost .psoul{height:1.12em;width:.59em;vertical-align:-.2em}.abh .cost .psoul{height:1.08em;width:.57em;vertical-align:-.17em}
 .ihd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 2px}
 .srow em{font-style:normal;color:var(--vital);font-size:12px}
 .wpn{text-align:center}
@@ -5449,7 +5449,7 @@ function gameText(g) { // the game's own name for the effect and the message it 
   if (!t.msg && !nm) return "";
   return '<div class="gig"><span>In game</span>' + (nm ? "<b>" + esc(nm) + "</b>" : "") + (nm && t.msg ? " · " : "") + (t.msg ? "“" + esc(t.msg) + "”" : "") + "</div>";
 }
-var SOUL_I = function (plus) { return (plus ? '+<span class="psoul pl"' : '<span class="psoul"') + ' role="img" aria-label="souls"></span>'; }, HP_I = function () { return pIcon(GP + "health.svg"); }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }, WPN_I = function () { return pIcon(ICON_WEAPON); }; // and the weapon-damage icon on cards for things that shoot bullets // the souls icon in place of the word, and the game's heal icon on heal cards
+var SOUL_P = SOUL_SVG.match(/<path[^>]*>/)[0], SOUL_I = function (plus) { return (plus ? '+<svg class="psoul pl"' : '<svg class="psoul"') + ' viewBox="0 0 35 67" role="img" aria-label="souls">' + SOUL_P + "</svg>"; }, HP_I = function () { return pIcon(GP + "health.svg"); }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }, WPN_I = function () { return pIcon(ICON_WEAPON); }; // and the weapon-damage icon on cards for things that shoot bullets // the souls icon in place of the word, and the game's heal icon on heal cards
 var BUFF_TILE = { "Spirit Power": "big", "Fire Rate": "big wtile", "Max Stamina": "big btile", "Max Health": "big htile" }; // map buff cards in the colour of what they boost: spirit purple, gun orange, stamina blue, health green
 function mechHtml(g) { // the numbers behind a map term, from the game data
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
