@@ -1967,7 +1967,9 @@ function markD(r, v) { // a stat the boon preview raised: what it added, and wha
   if (!r || !r.d) return ""; var u = String(v != null ? v : r.v).replace(/^[-+]?[\d.]+/, ""), c = r.dk === "weapon" ? "wp" : r.dk === "boons" ? "bn" : "sp", nv = parseFloat(String(v != null ? v : r.v).replace(/^\+/, ""));
   return '<em class="dlt ' + c + '">+' + fmtNum(Math.round(r.d * 10) / 10) + u + '</em><s class="bse">' + fmtNum(Math.round((nv - r.d) * 10) / 10) + u + "</s>";
 }
+var ABIL_COST = { "Essence Bomb|Health Cost": 1, "Malice|Health Cost": 1, "Jumpstart|Current Health as Self Damage": 1, "Wretched Vapors|Action Speed": 1, "Wretched Vapors|Extra Damage Taken": 1 }; // ability cards for what it costs you (or the ally you cast it on: Wretched Vapors' crash): red, as items' costs are
 function tile(v, l, r) {
+  if (r && CTX && CTX.ab && ABIL_COST[CTX.ab + "|" + l]) r = Object.assign({}, r, { bad: true, wpn: false, heal: false, tech: false });
   if (!(r && r.plus)) v = unsign(v);
   if (r && r.kind === "melee" && l === "Damage") l = "Melee Damage"; // the corner tag says light/heavy; the label stays "Melee Damage" at every tier
   var badge = scaleBadge(r);
@@ -1976,7 +1978,7 @@ function tile(v, l, r) {
   var sp = /Spirit Power/.test(l) && !/^-/.test(String(v)); // Spirit Power powers spirit damage, so its card is purple too, with the spirit icon (a reduction on an enemy, like Focus Lens's, stays plain)
   if (sp && r && !r.icon) r = Object.assign({}, r, { icon: ICON_SPIRIT });
   var stealHeal = r && r.heal && /Health Steal|Lifesteal On Hit/.test(l); // damage you heal back one for one (Fire Scarabs, Combo): green
-  var tech = r && ((r.tech && isDmgLbl(l)) || sp); // purple boxes are for damage; a spirit-scaling heal, barrier or buff keeps its purple ★ tag on a plain card
+  var tech = r && ((r.tech && isDmgLbl(l) && !/^-/.test(String(v))) || sp); // a negative damage card is a debuff on the enemy (Silencer's Spirit Damage Reduction): plain, not purple // purple boxes are for damage; a spirit-scaling heal, barrier or buff keeps its purple ★ tag on a plain card
   var barrier = r && /Barrier$/.test(l); // a barrier card is blue
   return '<div class="stat' + (r && r.d ? " scaled " + scCls(r) : "") + (r && r.bad ? " big rtile" : r && r.pure ? " big ptile" : r && r.wpn ? " big wtile" : stealHeal ? " big htile" : tech ? " big" : r && r.heal ? " big htile" : barrier ? " big btile" : "") + '">' + corner + "<b>" + (r && r.soul ? SOUL_I() : r ? pIcon(r.icon) : "") + esc(v) + "</b><i>" + esc(l) + "</i>" + markD(r, v) + "</div>";
 }
@@ -2726,7 +2728,7 @@ function minorCase(html) { // every small-stat line: its labels and its sentence
 function abilityCard(it, h) {
   var sel = SEL[it.class_name] || 0, op = ABOPT[it.class_name] || {};
   var bx = h && state.hero === h.class_name ? bpvCtx(h) : { boons: 0, wpp: 0, spx: 0 }; // boon preview: the slider's boons and the picked investment
-  CTX = { hero: h || null, mods: modsFor(it, sel), bullet: (bulletOf(h) + bx.boons * bulletPerBoon(h)) * (1 + bx.wpp / 100), boons: bx.boons, wpp: bx.wpp, spx: bx.spx };
+  CTX = { ab: it.name, hero: h || null, mods: modsFor(it, sel), bullet: (bulletOf(h) + bx.boons * bulletPerBoon(h)) * (1 + bx.wpp / 100), boons: bx.boons, wpp: bx.wpp, spx: bx.spx };
   try {
     var CH = chipsHtml(it);
     return glossOnce('<section class="ab" data-ab="' + esc(it.class_name) + '"><div class="abh">' + imgTag(op.img || itemImg(it)) + "<h3>" + esc(nameOf(it)) + "</h3></div>" +
