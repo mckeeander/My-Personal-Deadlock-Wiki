@@ -4405,6 +4405,8 @@ function renderShop(slot) {
 }
 var SOUL_LBL = { "Souls per Minute": "per Minute", "Soul Value per Minute": "Egg Value per Minute" };
 var LBL_ICON = { "Bullet Resist": "armor_bullet_color.svg", "Spirit Resist": "armor_spirit_color.svg", "Fire Rate": "fire_rate.svg", "Move Speed": "move_speed.svg", "Sprint Speed": "move_speed.svg", "Slow Resist": "move_speed.svg", "Ability Range": "range.svg", "Ammo": "ammo_clip_size.svg", "Melee Damage": "melee.svg", "Debuff Resist": "duration.svg", "Ability Duration": "duration.svg", "Freeze Duration": "duration.svg", "Spirit Lifesteal": "heal.svg", "Bullet Lifesteal": "heal.svg", "Ability Cooldown Reduction": "cooldown.svg", "Item Cooldown Reduction": "cooldown.svg", "Reload Time": "ammo_reload.svg", "Bullet Velocity": "damage_bullet_color.svg", "Damage Penalty": "damage_crit.svg" }; // item stat cards: the icon the game gives each stat where it gives one, for the items where it doesn't
+var ITEM_DUR = { "Phantom Strike|SlowPercent": "SlowDuration" }; // a timer tag on an item card: the stat whose value is how long it lasts
+var ITEM_MINI_LBL = { "Phantom Strike|SlowDuration": "Disarm" }; // a small stat named for what it times, shown as "Disarm 3s" (the same 3s also times the slow, tagged on its card)
 var ISTACK = [], FSTACK = [], FWD = false; // FSTACK: cards you stepped back from, so a swipe left can bring them back; opening anything new or closing the pop-up clears it
 function itemSecHtml(it, sec, used) {
   var type = sec.section_type || "passive", tiles = "", mini = "", chips = "", desc = "";
@@ -4421,16 +4423,19 @@ function itemSecHtml(it, sec, used) {
       else if (up && /^(Bonus |Max |Base |Extra )?Health$/.test(r.l)) r = Object.assign({}, r, { heal: true, icon: r.icon || GP + "health.svg" }); // extra health: green, with the health icon
       else if (up && /^(Out of Combat Regen|Health Regen)$/.test(r.l)) r = Object.assign({}, r, { heal: true, icon: r.icon || GP + "heal.svg" }); // regen: green, with the heal icon
       else if (r.heal && !r.icon && /Regen/.test(r.l)) r = Object.assign({}, r, { icon: GP + "heal.svg" }); // a green regen card without an icon gets the heal icon
+      if (ITEM_DUR[it.name + "|" + k]) { var dr = propRec(it, ITEM_DUR[it.name + "|" + k]); if (dr) r = Object.assign({}, r, { dur: dr.v }); }
       tiles += tile(r.v, r.l, r);
     }
     (a.elevated_properties || []).forEach(big);
-    (a.important_properties || []).forEach(big);
+    var dmgFirst = function (ks) { if (type === "innate") return ks; var dm = function (k) { var p = (it.properties || {})[k]; return p && isDmgLbl(p.label || k) ? 0 : 1; }; return ks.slice().sort(function (x, y) { return dm(x) - dm(y); }); }; // damage cards lead, as on ability cards (the sort keeps the game's order otherwise)
+    dmgFirst(a.important_properties || []).forEach(big);
     (a.properties || []).forEach(function (k) {
       if (used[k]) return;
       if (type === "innate") { big(k); return; }
       var r = propRec(it, k); if (!r) return; used[k] = 1;
       if (k === "AbilityCooldown") chips = '<span class="chip" data-tip="Cooldown">' + (pIcon(r.icon) || "⟳ ") + esc(r.v) + "</span>" + chips; // the cooldown always leads, as on ability cards
       else if (k === "AbilityDuration") chips += '<span class="chip" data-tip="Duration">' + (pIcon(r.icon) || "⏳ ") + esc(r.v) + "</span>";
+      else if (ITEM_MINI_LBL[it.name + "|" + k]) mini += "<span>" + esc(ITEM_MINI_LBL[it.name + "|" + k]) + " <b>" + esc(r.v) + "</b>" + markD(r) + "</span>";
       else mini += "<span><b>" + esc(r.v) + "</b> " + esc(r.l) + scaleBadge(r) + markD(r) + "</span>";
     });
   });
