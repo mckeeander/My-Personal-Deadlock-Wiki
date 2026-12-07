@@ -310,7 +310,7 @@ details.lore summary{cursor:pointer;color:var(--gold);font-size:13px;margin-bott
 .stat.big.ptile{border-color:#f3ece0;background:linear-gradient(180deg,#2f2c36,#26242c);box-shadow:0 0 14px rgba(255,246,225,.28),inset 0 0 12px rgba(255,255,255,.05)}
 .stat.big.ptile b{color:#fff;text-shadow:0 0 10px rgba(255,250,235,.55)}
 .desc .pure,.pure{color:#fff;font-weight:700}
-.stat.big.wtile{border-color:var(--weapon);background:#3a2814}.stat.big.rtile{border-color:var(--red);background:#3a1a1c} /* a stat the item takes away: red */.stat.big.htile{border-color:var(--vital);background:#1d3320}.stat.big.btile{border-color:#6AA6FF;background:#1c2a44}
+.stat.big.wtile{border-color:var(--weapon);background:#3a2814}.stat.big.rtile{border-color:var(--red);background:#3a1a1c} /* a stat the item takes away: red */.minor b.cost{color:var(--red)} /* a small stat that costs you: its value in red */.stat.big.htile{border-color:var(--vital);background:#1d3320}.stat.big.btile{border-color:#6AA6FF;background:#1c2a44}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-bottom:12px}.bgrid .stats{grid-template-columns:1fr;margin-bottom:0;flex:1}.bcell{display:flex;flex-direction:column} /* inside a grid cell the space under the cards and over the next heading would add up instead of overlapping, so the cards drop theirs; side by side they share a height */.blk .suit{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
 .up{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .up.on{border-color:var(--spirit)}
@@ -1967,9 +1967,10 @@ function markD(r, v) { // a stat the boon preview raised: what it added, and wha
   if (!r || !r.d) return ""; var u = String(v != null ? v : r.v).replace(/^[-+]?[\d.]+/, ""), c = r.dk === "weapon" ? "wp" : r.dk === "boons" ? "bn" : "sp", nv = parseFloat(String(v != null ? v : r.v).replace(/^\+/, ""));
   return '<em class="dlt ' + c + '">+' + fmtNum(Math.round(r.d * 10) / 10) + u + '</em><s class="bse">' + fmtNum(Math.round((nv - r.d) * 10) / 10) + u + "</s>";
 }
-var ABIL_COST = { "Essence Bomb|Health Cost": 1, "Malice|Health Cost": 1, "Jumpstart|Current Health as Self Damage": 1, "Wretched Vapors|Action Speed": 1, "Wretched Vapors|Extra Damage Taken": 1 }; // ability cards for what it costs you (or the ally you cast it on: Wretched Vapors' crash): red, as items' costs are
+var ABIL_COST = { "Essence Bomb|Health Cost": 1, "Malice|Health Cost": 1, "Jumpstart|Current Health as Self Damage": 1, "Wretched Vapors|Action Speed": "neg", "Wretched Vapors|Extra Damage Taken": 1 }; // ability cards for what it costs you (or the ally you cast it on: Wretched Vapors' crash): red, as items' costs are; "neg": only the negative one (the crash's Action Speed, not the rush's)
+var SMALL_COST = { "Slam Fire|weapon accuracy": 1, "Metal Skin|active movespeed penalty": 1, "Metal Skin|gravity scale": 1, "Metal Skin|dash distance": 1, "Cheat Death|damage reduction": 1, "Cheat Death|incoming healing": 1, "Cursed Relic|damage penalty": 1, "Express Shot|extra ammo consumed": 1 }; // small stats that cost you: the value in red (plus any "Self stun" or "Self damage")
 function tile(v, l, r) {
-  if (r && CTX && CTX.ab && ABIL_COST[CTX.ab + "|" + l]) r = Object.assign({}, r, { bad: true, wpn: false, heal: false, tech: false });
+  var ac = r && CTX && CTX.ab && ABIL_COST[CTX.ab + "|" + l]; if (ac && (ac !== "neg" || /^-/.test(String(v)))) r = Object.assign({}, r, { bad: true, wpn: false, heal: false, tech: false });
   if (!(r && r.plus)) v = unsign(v);
   if (r && r.kind === "melee" && l === "Damage") l = "Melee Damage"; // the corner tag says light/heavy; the label stays "Melee Damage" at every tier
   var badge = scaleBadge(r);
@@ -2479,6 +2480,7 @@ var TIER_STATS = [["heavy melee damage", TIER_WP], ["light melee damage", TIER_W
   ["total hp regen", TIER_VT], ["hp regen", TIER_VT], ["regen", TIER_VT], ["stamina", "mv"],
   ["incoming healing", "heal"], ["healing", "heal"], ["heals", "heal"], ["heal", "heal"],
   ["burn damage", TIER_SP], ["burn dps", TIER_SP], // every burn in the game data is spirit damage // green when it adds healing, red when it cuts it
+  ["move and dash slow", TIER_RD], ["movement and dash slow", TIER_RD], ["move and dash speed", "mv"], ["lunge speed &amp; distance", "mv"], ["throw and cast range", TIER_BL], // a shared tail colours the whole phrase (Aura of Suffering, Heavy Barrage, Sleep Dagger, Flawless Advance, Telekinesis)
   ["movement slow", TIER_RD], ["fading slow", TIER_RD], ["max slow", TIER_RD], ["dash slow", TIER_RD], ["slow", TIER_RD],
   ["debuff resistance", TIER_VT], ["debuff resist", TIER_VT], ["melee resist", TIER_WP], ["weapon range", TIER_WP], ["dash distance", "mv"], ["stamina recovery", "mv"], ["air control", TIER_VT], ["jump velocity", TIER_VT], ["health steal", TIER_VT],
   ["damage penalty", TIER_RD], ["knocked up", TIER_RD], ["knocked back", TIER_RD], ["slowed", TIER_RD], ["bullets", TIER_WP], ["dash range", "mv"], ["damage regenerated", TIER_VT],
@@ -2498,7 +2500,7 @@ function tierDmg(it) {
   return Object.keys(m).filter(function (l) { return m[l]; }).sort(function (a, b) { return b.length - a.length; }).map(function (l) { return [l, m[l]]; });
 }
 // stats whose name reads as a buff but here is done to the enemy (opposite colour)
-var TIER_OV = { "Bloodscent": [["damage", null]], "Leaping Slash": [["cooldown refund", TIER_BL]], "Ava": [["buff duration", TIER_BL]], "Return to Shadows": [["refund all ability cooldowns", TIER_BL]], "Frost Grenade": [["stamina regen", TIER_RD]], "Scrap Grenade": [["move speed", TIER_RD]], "Sleep Dagger": [["move and dash speed", TIER_RD]],
+var TIER_OV = { "Lycan Curse": [["bullet", TIER_WP]], "Bloodscent": [["damage", null]], "Leaping Slash": [["cooldown refund", TIER_BL]], "Ava": [["buff duration", TIER_BL]], "Return to Shadows": [["refund all ability cooldowns", TIER_BL]], "Frost Grenade": [["stamina regen", TIER_RD]], "Scrap Grenade": [["move speed", TIER_RD]], "Sleep Dagger": [["move and dash speed", TIER_RD]],
   "Riposte": [["bullet, spirit &amp; melee lifesteal", TIER_VT]], "Threadsap": [["per bullet", ""], ["debuff duration", TIER_RD]], "Granny Long Legs": [["resists", TIER_VT]], "Itani Lo Sahn": [["bonus damage", TIER_SP]], "Death Slam": [["radius", ""]], "Love Bites": [["per bullet", ""]], "Lycan Curse": [["bullet", TIER_WP]], "Exploding Uppercut": [["health", TIER_VT]],
   "Seismic Impact": [["unstoppable", TIER_BL]], "Eternal Night": [["max target", TIER_BL]], "Scorn": [["damage to them", null]], "Pulse Grenade": [["damage amp", null]], "Rabbit Hex": [["damage amp", null]], "Kinetic Carbine": [["charge hold duration", TIER_BL], ["damage scaling", TIER_WP]], "Rule, Ratannia!": [["damage reduction", TIER_VT]], "Feed The Birds": [["max duration", TIER_BL]], "Telekinesis": [["throw and cast range", TIER_BL], ["debuff duration", TIER_RD]], "Naptime": [["stamina regen", TIER_RD], ["stamina", TIER_RD]] };
 // wording fixes for a single tier line: [ability, tier 1-3, from, to]
@@ -2718,10 +2720,12 @@ function sentenceCase(t) {
   }
   return out.join(" ");
 }
-function minorCase(html) { // every small-stat line: its labels and its sentences
+function minorCase(html, nm) { // every small-stat line: its labels and its sentences; nm: the item or ability, for SMALL_COST
   return String(html).replace(/<div class="minor">([\s\S]*?)<\/div>/g, function (m, body) {
     body = body.replace(/(<span class="fl">)([^<]+)(<\/span>)/g, function (a, o, t, c) { return o + sentenceCase(t) + c; })
-      .replace(/(<span><b>[^<]*<\/b> )([^<]+)/g, function (a, o, t) { return o + sentenceCase(t).replace(/^./, function (c) { return c.toUpperCase(); }); });
+      .replace(/(<span><b>[^<]*<\/b> )([^<]+)/g, function (a, o, t) {
+        if (/\bself (stun|damage)\s*$/i.test(t) || SMALL_COST[nm + "|" + t.trim().toLowerCase()]) o = o.replace("<b>", '<b class="cost">'); // a cost to you: the value in red
+        return o + sentenceCase(t).replace(/^./, function (c) { return c.toUpperCase(); }); });
     return '<div class="minor">' + body + "</div>";
   });
 }
@@ -2734,7 +2738,7 @@ function abilityCard(it, h) {
     return glossOnce('<section class="ab" data-ab="' + esc(it.class_name) + '"><div class="abh">' + imgTag(op.img || itemImg(it)) + "<h3>" + esc(nameOf(it)) + "</h3></div>" +
       CH +
       '<div class="desc">' + rich(descText(it.description && typeof it.description === "object" ? { desc: abilityDesc(it) } : it.description)) + "</div>" +
-      minorCase(flagOnes(dropChipDupes(tooltipHtml(it), CH))) + (op.noTiers ? "" : upgradesHtml(it, sel)) + wikiHtml(h, it) + "</section>");
+      minorCase(flagOnes(dropChipDupes(tooltipHtml(it), CH)), it.name) + (op.noTiers ? "" : upgradesHtml(it, sel)) + wikiHtml(h, it) + "</section>");
   } finally { CTX = null; }
 }
 // a "1" that is really an on/off switch ("1 Purge Debuffs") reads better as plain text with the small stats
@@ -4475,7 +4479,7 @@ function itemSecHtml(it, sec, used) {
   });
   if (!desc && !tiles && !mini && !chips) return "";
   var title = type === "innate" ? "Innate" : type === "active" ? "Active" : "Passive";
-  return '<div class="isec ' + type + '"><h4>' + title + chips + "</h4>" + desc + (tiles ? '<div class="stats">' + tiles + "</div>" : "") + (mini ? minorCase('<div class="minor">' + mini + "</div>") : "") + "</div>";
+  return '<div class="isec ' + type + '"><h4>' + title + chips + "</h4>" + desc + (tiles ? '<div class="stats">' + tiles + "</div>" : "") + (mini ? minorCase('<div class="minor">' + mini + "</div>", it.name) : "") + "</div>";
 }
 function recipeRow(cn, depth, flat) {
   var c = state.byClass[cn]; if (!c) return "";
