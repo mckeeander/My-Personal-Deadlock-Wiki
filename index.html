@@ -4190,18 +4190,20 @@ function popPick(dot) { // tap an item on the chart: name it underneath, light u
   inner.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 90, easing: "ease-out", fill: "backwards" });
   Array.prototype.forEach.call(inner.querySelectorAll(".ric"), function (ic, k) { ic.animate([{ transform: "scale(.8)" }, { transform: "none" }], { duration: 260, delay: 90 + k * 30, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "backwards" }); });
 }
-function popLayout(root) { // chart icons that land on top of each other are nudged up or down until they're clear
+function popLayout(root) { // chart icons that would land on top of each other move just enough to stay tappable: sideways first (buy time is only an estimate), up or down only as a last resort, since the height is the number that matters
+  var S = 30, GAP = 22; // icons are 30px; two may overlap as long as their centres stay 22px apart across or down, which leaves each a 22px strip to tap
   Array.prototype.forEach.call((root || document).querySelectorAll(".ppch"), function (ch) {
-    var plot = ch.querySelector(".ppplot"), ds = Array.prototype.slice.call(plot.querySelectorAll(".ppdot")), placed = [], W = plot.clientWidth, H = plot.clientHeight, S = 30;
+    var plot = ch.querySelector(".ppplot"), ds = Array.prototype.slice.call(plot.querySelectorAll(".ppdot")), placed = [], W = plot.clientWidth, H = plot.clientHeight;
+    var cands = []; for (var ix = -15; ix <= 15; ix++) for (var iy = -10; iy <= 10; iy++) cands.push([ix * 4, iy * 4]); // every spot within 60px across and 40px down, in 4px steps
+    cands.sort(function (a, b) { return (Math.abs(a[0]) + 3 * Math.abs(a[1])) - (Math.abs(b[0]) + 3 * Math.abs(b[1])); }); // a step up or down costs three steps sideways
     ds.forEach(function (d) { d.style.transform = ""; });
     ds.map(function (d) { return { d: d, x: d.offsetLeft + S / 2, y: d.offsetTop + S / 2 }; }).forEach(function (q) {
-      var x = Math.min(Math.max(q.x, S / 2), W - S / 2), best = Math.min(Math.max(q.y, S / 2), H - S / 2);
-      for (var k = 0; k < 14; k++) {
-        var dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 17, y = Math.min(Math.max(q.y + dy, S / 2), H - S / 2);
-        if (!placed.some(function (o) { return Math.abs(o.x - x) < S && Math.abs(o.y - y) < S; })) { best = y; break; }
-      }
-      placed.push({ x: x, y: best, c: q.d.getAttribute("data-c") });
-      q.d.style.transform = "translate(" + Math.round(x - q.x) + "px," + Math.round(best - q.y) + "px)";
+      var cx = function (x) { return Math.min(Math.max(x, S / 2), W - S / 2); }, cy = function (y) { return Math.min(Math.max(y, S / 2), H - S / 2); };
+      var free = function (x, y) { return !placed.some(function (o) { return Math.abs(o.x - x) < GAP && Math.abs(o.y - y) < GAP; }); };
+      var bx = cx(q.x), by = cy(q.y);
+      for (var k = 0; k < cands.length; k++) { var x = cx(q.x + cands[k][0]), y = cy(q.y + cands[k][1]); if (free(x, y)) { bx = x; by = y; break; } }
+      placed.push({ x: bx, y: by });
+      q.d.style.transform = "translate(" + Math.round(bx - q.x) + "px," + Math.round(by - q.y) + "px)";
     });
   });
 }
