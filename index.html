@@ -1973,7 +1973,7 @@ function tile(v, l, r) {
   var badge = scaleBadge(r);
   var dur = r && r.dur ? '<span class="dur">' + siIcon("hourglass") + esc(r.dur) + "</span>" : ""; // how long this effect lasts, tagged in the corner
   var corner = dur ? '<span class="corner">' + dur + badge + "</span>" : badge;
-  var sp = /Spirit Power/.test(l); // Spirit Power powers spirit damage, so its card is purple too, with the spirit icon
+  var sp = /Spirit Power/.test(l) && !/^-/.test(String(v)); // Spirit Power powers spirit damage, so its card is purple too, with the spirit icon (a reduction on an enemy, like Focus Lens's, stays plain)
   if (sp && r && !r.icon) r = Object.assign({}, r, { icon: ICON_SPIRIT });
   var stealHeal = r && r.heal && /Health Steal|Lifesteal On Hit/.test(l); // damage you heal back one for one (Fire Scarabs, Combo): green
   var tech = r && ((r.tech && isDmgLbl(l)) || sp); // purple boxes are for damage; a spirit-scaling heal, barrier or buff keeps its purple ★ tag on a plain card
@@ -4408,19 +4408,25 @@ var LBL_ICON = { "Bullet Resist": "armor_bullet_color.svg", "Spirit Resist": "ar
 var ITEM_DUR = { // a timer tag on an item card: the stat whose value is how long that card's effect lasts (that stat then leaves the small stats, unless ITEM_MINI_LBL renames it)
   "Phantom Strike|SlowPercent": "SlowDuration", "Split Shot|WeaponDamagePerStack": "WeaponDamageBonusDuration", "Warp Stone|BulletResist": "CasterBuffDuration",
   "Crushing Fists|BulletResistReduction": "DebuffDuration", "Escalating Resilience|MaxArmorStacks": "BulletResistDuration", "Grit|CombatBarrier": "BarrierDuration",
-  "Healing Nova|TotalHealthRegen": "RegenDuration", "Healing Rite|TotalHealthRegen": "RegenDuration", "Hollow Point|BulletArmorReduction": "DebuffDuration",
+  "Healing Nova|TotalHealthRegen": "RegenDuration", "Hollow Point|BulletArmorReduction": "DebuffDuration",
   "Juggernaut|FireRateSlow": "FireRateSlowDuration", "Lifestrike|SlowPercent": "SlowDuration", "Majestic Leap|CombatBarrier": "BarrierDuration",
   "Point Blank|SlowPercent": "SlowDuration", "Rebuttal|BonusDamagePercent": "BuffDuration", "Silencer|TechDamageReduction": "DebuffDuration",
   "Siphon Bullets|HealthStealPctHero": "StealDuration", "Slowing Bullets|SlowPercent": "SlowDuration", "Weighted Shots|SlowPercent": "SlowDuration",
   "Spirit Rend|MagicResistReduction": "DebuffDuration", "Surge of Power|BonusMoveSpeed": "MovementSpeedBonusDuration", "Toxic Bullets|DotHealthPercent": "DotDuration",
   "Veil Walker|BonusMoveSpeed": "InvisDuration", "Weakening Headshot|BulletResistReduction": "DebuffDuration",
   "Ethereal Shift|BonusSpirit": "BuffDuration", "Ethereal Shift|TechResist": "BuffDuration", "Ethereal Shift|BonusMoveSpeed": "BuffDuration", // tags, not a chip: these have a Duration card of their own
-  "Shadow Weave|AmbushBonusWeaponDamage": "AmbushDuration", "Shadow Weave|AmbushBonusTechPower": "AmbushDuration"
+  "Shadow Weave|AmbushBonusWeaponDamage": "AmbushDuration", "Shadow Weave|AmbushBonusTechPower": "AmbushDuration",
+  "Dispel Magic|ActiveBonusMoveSpeed": "BuffDuration", "Surge of Power|FireRateBonus": "MovementSpeedBonusDuration",
+  "Focus Lens|MagicResistReduction": "ResistReductionDuration", "Focus Lens|TechPowerReduction": "ResistReductionDuration" // both last 12s (11-21-2025 patch: "reduces Spirit Resistance by 12% and reduces Spirit Power by 30 for 12s")
 };
-var ITEM_CHIP = { // a duration that times every card in its section: a chip beside the section title, as Duration is, instead of a small stat
+var ITEM_CHIP = { // a chip beside the section title, as Duration is, instead of a small stat or a card: a duration that times every card in its section, or a range
+  "Healing Rite|RegenDuration": 1, "Ethereal Shift|AbilityDuration": 1, "Shadow Weave|AbilityDuration": 1, "Focus Lens|AbilityCastRange": 1,
   "Split Shot|BonusShotsDuration": 1, "Crippling Headshot|DebuffDuration": 1, "Divine Barrier|BuffDuration": 1, "Diviner's Kevlar|BuffDuration": 1, 
   "Guardian Ward|BuffDuration": 1, "Inhibitor|DebuffDuration": 1, "Spellslinger|BuffDuration": 1, "Spirit Shredder|DebuffDuration": 1
 };
+var ITEM_CARD = { "Shadow Weave|InvisMoveSpeedMod": 1, "Crushing Fists|StunDuration": 1, "Dispel Magic|ActiveBonusMoveSpeed": 1, "Focus Lens|MagicResistReduction": 1, "Focus Lens|TechPowerReduction": 1 }; // a small stat shown as a card
+var ITEM_SMALL = { "Crushing Fists|MaxStacks": 1 }; // a card shown as a small stat
+var ITEM_LBL = { "Surge of Power|ImbuedTechPower": "Imbued Spirit Power" }; // a shorter label
 var ITEM_FIRST = { "Split Shot": ["BulletSplitShot"], "Fortitude": ["HealLifePercentOutOfCombat"] }; // cards that lead even ahead of damage cards: what the item is about
 var ITEM_MINI_LBL = { "Phantom Strike|SlowDuration": "Disarm" }; // a small stat named for what it times, shown as "Disarm 3s" (the same 3s also times the slow, tagged on its card)
 var ISTACK = [], FSTACK = [], FWD = false; // FSTACK: cards you stepped back from, so a swipe left can bring them back; opening anything new or closing the pop-up clears it
@@ -4428,8 +4434,13 @@ function itemSecHtml(it, sec, used) {
   var type = sec.section_type || "passive", tiles = "", mini = "", chips = "", desc = "", tagged = {};
   (sec.section_attributes || []).forEach(function (a) {
     if (a.loc_string) desc += '<div class="desc">' + rich(a.loc_string) + "</div>";
+    function chip(r) { chips += '<span class="chip" data-tip="' + esc(r.l) + '">' + pIcon(r.icon || GP + (/Range/.test(r.l) ? "range.svg" : "duration.svg")) + esc(r.v) + "</span>"; }
+    function small(r) { mini += "<span><b>" + esc(r.v) + "</b> " + esc(r.l) + scaleBadge(r) + markD(r) + "</span>"; }
     function big(k) {
       if (used[k]) return; var r = propRec(it, k); if (!r) return; used[k] = 1;
+      var ik = it.name + "|" + k; if (ITEM_LBL[ik]) r = Object.assign({}, r, { l: ITEM_LBL[ik] });
+      if (ITEM_CHIP[ik]) { chip(r); return; }
+      if (ITEM_SMALL[ik]) { small(r); return; }
       if (type === "innate") r = { v: r.v, l: r.l, kind: r.kind, rate: r.rate, sub: r.sub, icon: r.icon };
       if (!r.icon && LBL_ICON[r.l]) r = Object.assign({}, r, { icon: GP + LBL_ICON[r.l] }); // the same stat gets the same icon on every item
       if (/icon_soul/.test(r.icon || "") || SOUL_LBL[r.l]) r = Object.assign({}, r, { soul: true, l: SOUL_LBL[r.l] || r.l }); // souls: our souls icon, and the word dropped from the label
@@ -4447,11 +4458,11 @@ function itemSecHtml(it, sec, used) {
     dmgFirst(a.important_properties || []).forEach(big);
     (a.properties || []).forEach(function (k) {
       if (used[k]) return;
-      if (type === "innate") { big(k); return; }
+      if (type === "innate" || ITEM_CARD[it.name + "|" + k]) { big(k); return; }
       var r = propRec(it, k); if (!r) return; used[k] = 1;
       if (k === "AbilityCooldown") chips = '<span class="chip" data-tip="Cooldown">' + (pIcon(r.icon) || "⟳ ") + esc(r.v) + "</span>" + chips; // the cooldown always leads, as on ability cards
       else if (k === "AbilityDuration") chips += '<span class="chip" data-tip="Duration">' + (pIcon(r.icon) || "⏳ ") + esc(r.v) + "</span>";
-      else if (ITEM_CHIP[it.name + "|" + k]) chips += '<span class="chip" data-tip="' + esc(r.l) + '">' + pIcon(r.icon || GP + "duration.svg") + esc(r.v) + "</span>";
+      else if (ITEM_CHIP[it.name + "|" + k]) chip(r);
       else if (tagged[k] && !ITEM_MINI_LBL[it.name + "|" + k]) return; // shown as a timer tag on its card
       else if (ITEM_MINI_LBL[it.name + "|" + k]) mini += "<span>" + esc(ITEM_MINI_LBL[it.name + "|" + k]) + " <b>" + esc(r.v) + "</b>" + markD(r) + "</span>";
       else mini += "<span><b>" + esc(r.v) + "</b> " + esc(r.l) + scaleBadge(r) + markD(r) + "</span>";
