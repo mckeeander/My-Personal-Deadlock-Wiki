@@ -4844,6 +4844,7 @@ var GLOSS = [
   { k: "tunnel-vents", c: "map", t: "Tunnel vents", a: ["tunnel vent", "tunnel vents", "vent", "vents", "tunnels"], d: "Grates leading into the tunnels under the map, home to rats and cockroaches worth a soul each. Only a few heroes can travel them: Rat King, Rem, Calico while in Ava, and Mo & Krill while using Burrow. None of them can enter while carrying the [[soul-urn|Soul Urn]]." },
   { k: "healing-snacks", c: "map", t: "Healing Snacks", a: ["healing snack", "healing snacks", "snack", "snacks"], d: "Winged green apples tucked into high or awkward spots around the map. Grab one to heal. They first appear at 2:30 and come back 2 minutes after being picked up." }, // 14%: Oct 30, 2026 patch (was 10%); 2 minutes: Nov 26, 2026 patch (was 3)
   { k: "steam-vents", c: "map", t: "Steam vents", a: ["steam vent", "steam vents"], d: "Stand in one to be [[invisible|invisible]] and [[untargetable|untargetable]], with faster health and [[stamina|stamina]] regen." },
+  { k: "respawn-time", c: "map", t: "Respawn time", a: ["respawn time", "respawn timer", "respawn timers", "death timer", "death timers"], d: "How long you wait after dying before you come back at your base. It grows over the match: about 8 seconds at 5 minutes, 38 seconds by 20 minutes, and a little more later on. From 10 minutes, players richer than the enemy team’s average net worth wait longer: nothing extra at the average, the full penalty at 20% richer, and the penalty itself grows until 25 minutes. A [[rejuvenator|Rejuvenator]] revive skips the wait." }, // Jun 30 (8–35s over 5–20 min), Sep 16 (38s at 20 min) and Nov 29, 2026 (rich penalty from 0–20% richer, was 15–30%) patches
   { k: "juke-rooms", c: "map", t: "Juke Rooms", a: ["juke room", "juke rooms"], d: "Dead ends behind a shadowy doorway under a red sign. You can see out but enemies can’t see in, so they’re good for breaking a chase or waiting out a cooldown." },
   { k: "unstable-rift", c: "map", t: "Unstable Rift", a: ["unstable rift", "rift", "the rift"], d: "A capture point that opens on a random side-lane bridge around 11 minutes and about every 7 after. It glows on the bridge first, is announced a minute later, and opens 20 seconds after that. A team captures it by being the only one in the circle; both teams fill their bar while inside, and anyone there shows on the [[minimap-reveal|minimap]]. The winners get souls straight away and a wave of big black Rift Troopers in that lane." },
   { k: "golden-statues", c: "map", t: "Golden Statues", a: ["golden statue", "golden statues", "statue", "statues"], d: "Golden statues around the map that drop a small [[permanent-buffs|permanent stat boost]] when broken. The boosts stack for the rest of the match, and later statues drop bigger ones." },
@@ -5019,6 +5020,7 @@ var GSVG = {
   "comeback-souls": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   "movement-silence": '<path d="M3 7l5 5-5 5M9 7l5 5-5 5"/><path d="M19 3v18"/><path d="M19 7l2.5-1.5M19 12h2.5M19 17l2.5 1.5"/>',
   "damage-reduction": '<path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 20h14"/>',
+  "respawn-time": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/>',
   "hidden-minimap": '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M2 2l20 20"/>'
 };
 function gTile(g) { // the square at the start of a term: its picture, the game's icon (tinted in its category colour unless it has colours of its own), or the category's icon
@@ -5461,6 +5463,7 @@ function gameText(g) { // the game's own name for the effect and the message it 
 }
 var SOUL_P = SOUL_SVG.match(/<path[^>]*>/)[0], SOUL_I = function (plus) { return (plus ? '+<svg class="psoul pl"' : '<svg class="psoul"') + ' viewBox="0 0 35 67" role="img" aria-label="souls">' + SOUL_P + "</svg>"; }, HP_I = function () { return pIcon(GP + "health.svg"); }, HEAL_I = function () { return pIcon(GP + "heal.svg"); }, WPN_I = function () { return pIcon(ICON_WEAPON); }; // and the weapon-damage icon on cards for things that shoot bullets // the souls icon in place of the word, and the game's heal icon on heal cards
 var BUFF_TILE = { "Spirit Power": "big", "Fire Rate": "big wtile", "Max Stamina": "big btile", "Max Health": "big htile" }; // map buff cards in the colour of what they boost: spirit purple, gun orange, stamina blue, health green
+var OBJ_SPLIT = '<div class="gsft">40% of the bounty is shared by the heroes nearby when it falls; the other 60% is split across the whole team.</div>'; // Nov 29, 2026 patch (was 25%)
 function mechHtml(g) { // the numbers behind a map term, from the game data
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
   var E = M.economy || {};
@@ -5525,9 +5528,10 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
     return '<div class="stats">' + T.join("") + "</div>" + cap + (R.draw_sec ? '<div class="gsft">Contested for ' + R.draw_sec + "s, it ends in a draw: no Rift Troopers, and the souls drop as orbs for either team.</div>" : "");
   }
   else if (g.k === "neutral-camps") {
+    var CAMP_BACK = { 2: "4:40", 3: "5:20" }; // Nov 29, 2026 patch: Medium 280s (was 290s), Hard 320s (was 335s); the game data the site reads has no camp respawn, and no patch gives the small one
     var out = (M.camps || []).map(function (c) {
       T = []; T.push('<div class="stat"><b data-base="' + c.souls + '" data-pct="' + (c.souls_pct_per_min || 0) + '">' + SOUL_I() + f(c.souls) + "</b><i>Bounty</i></div>"); add(f(c.health), "Health");
-      return '<div class="blk">' + ["Small", "Medium", "Large"][c.tier - 1] + ' <span class="blkn">from ' + Math.round(c.from_sec / 60) + ' min</span></div><div class="stats">' + T.join("") + "</div>";
+      return '<div class="blk">' + ["Small", "Medium", "Large"][c.tier - 1] + ' <span class="blkn">from ' + Math.round(c.from_sec / 60) + ' min' + (CAMP_BACK[c.tier] ? ", back " + CAMP_BACK[c.tier] + " after clearing" : "") + '</span></div><div class="stats">' + T.join("") + "</div>";
     }).join("");
     var pct = (M.camps || [])[0] && M.camps[0].souls_pct_per_min;
     if (out) return out + (pct ? '<div class="gslide"><div class="gslh"><span>Bounty at</span><b id="gsmin">0 min</b></div><input type="range" id="gsr" min="0" max="50" step="5" value="0" aria-label="Match minute"><div class="gsticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div><div class="gsft">Bounties grow about ' + pct + "% of their base value a minute (an estimate from the game data).</div></div>" : "");
@@ -5539,7 +5543,7 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
     if (x.laser_dps) A.push(["Laser", x.laser_dps + " damage a second plus " + x.laser_maxhp_dps + "% of max health a second, for up to " + x.laser_sec + "s."]);
     if (x.stomp_cd) A.push(["Stomp", "A close-range stomp, every " + x.stomp_cd + "s."]);
     if (x.wave_damage) A.push(["Shockwave", x.wave_damage + " damage in a wide ring" + (x.wave_at_health ? " once its health drops below " + Math.round(x.wave_at_health * 100) + "%." : ".")]);
-    return '<div class="stats">' + T.join("") + "</div>" + (A.length ? '<div class="grh">Attacks</div><div class="mlist">' + A.map(function (a) { return "<div><b>" + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span></div>"; }).join("") + "</div>" : "");
+    return '<div class="stats">' + T.join("") + "</div>" + OBJ_SPLIT + (A.length ? '<div class="grh">Attacks</div><div class="mlist">' + A.map(function (a) { return "<div><b>" + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span></div>"; }).join("") + "</div>" : "");
   }
   else if (g.k === "patron") {
     add(f(x.health), "Phase 1 health"); add(f(x.phase2_health), "Phase 2 health");
@@ -5569,7 +5573,7 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
     var B = M.breakables, bc = function (c, name) { if (!c || c.souls == null) return ""; T = []; addS(f(c.souls), "Souls"); addS(c.souls_per_min != null ? f(c.souls_per_min) : null, "Per minute", 1); return '<div class="blk">' + name + '</div><div class="stats">' + T.join("") + "</div>" + (c.chance != null ? '<div class="minor"><span>' + (c.chance >= 100 ? "<b>Always</b> drops souls" : "<b>" + Math.round(c.chance) + "%</b> Chance to drop") + "</span></div>" : ""); };
     return bc(B.crate, "Crate") + bc(B.tough, "Tough Crate") + '<div class="gsft">Souls grow from the first minute of the match, even before the crates appear.</div>';
   }
-  else { if (x.dps_vs_heroes != null) T.push('<div class="stat big wtile"><b>' + WPN_I() + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>"); add(f(x.health), "Health"); addS(f(x.souls), "Bounty"); } // damage first, then health, then bounty // Guardians and Base Guardians shoot bullets: weapon damage
+  else { if (x.dps_vs_heroes != null) T.push('<div class="stat big wtile"><b>' + WPN_I() + esc(f(x.dps_vs_heroes)) + "</b><i>DPS to heroes</i></div>"); add(f(x.health), "Health"); addS(f(x.souls), "Bounty"); if (x.souls != null && T.length) return '<div class="stats">' + T.join("") + "</div>" + OBJ_SPLIT; } // damage first, then health, then bounty // Guardians and Base Guardians shoot bullets: weapon damage
   return T.length ? '<div class="stats">' + T.join("") + "</div>" : "";
 }
 function statueOdds() { // which pickups the game rolls more (or less) often than the rest, from their weights
