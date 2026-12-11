@@ -1153,7 +1153,7 @@
        "ac": "ability_artist_homingbrush",
        "lines": [
         "Fixed Draw strokes causing the Mid-Boss to spawn underground",
-        "Fixed it's bullet damage having falloff",
+        "Fixed its bullet damage having falloff",
         "Melee troopers (allied and enemy) now swing at a drawing that blocks their path, takes 5 hits from a melee trooper to break it (~5.7s)",
         "Drawing is now cancelled if the stroke being drawn gets broken (previously it kept drawing invisible paint)",
         "T3 bullet damage increased from +30% to +45%"
@@ -1265,15 +1265,10 @@
      "hc": "hero_yamato",
      "groups": [
       {
-       "label": "Stats",
-       "lines": [
-        "Shadow Tranformation - Fixed issues casting your other abilities as the transformation ends"
-       ]
-      },
-      {
        "ability": "Shadow Transformation",
        "ac": "citadel_ability_infinity_slash",
        "lines": [
+        "Fixed issues casting your other abilities as the transformation ends",
         "Fixed being able to waste stamina and an air dash while transforming"
        ]
       }
