@@ -4471,6 +4471,7 @@ function itemSecHtml(it, sec, used) {
       var add = ITEM_ADD[it.name + "|" + k]; if (add) { (add.card || []).forEach(big); (add.small || []).forEach(function (x) { if (used[x]) return; var rx = propRec(it, x); if (rx) { used[x] = 1; small(rx); } }); }
       if (type === "innate" || ITEM_CARD[it.name + "|" + k]) { big(k); return; }
       var r = propRec(it, k); if (!r) return; used[k] = 1;
+      if (k === "AbilityChargeUpTime" && parseFloat(r.v) > 0) { used.AbilityCooldown = 1; chips = '<span class="chip" data-tip="Charge-up time">' + pIcon(GP + "cooldown.svg") + esc(r.v) + "</span>" + chips; return; } // a passive that charges up (Mystic Burst, Tankbuster, Quicksilver Reload, Mercurial Magnum): its charge-up time is its cooldown, shown as the chip; it is the number the tooltip and patch notes use (Mercurial Magnum's hidden AbilityCooldown says 15s, its charge-up 14s)
       if (k === "AbilityCooldown") chips = '<span class="chip" data-tip="Cooldown">' + (pIcon(r.icon) || "⟳ ") + esc(r.v) + "</span>" + chips; // the cooldown always leads, as on ability cards
       else if (k === "AbilityDuration") chips += '<span class="chip" data-tip="Duration">' + (pIcon(r.icon) || "⏳ ") + esc(r.v) + "</span>";
       else if (ITEM_CHIP[it.name + "|" + k]) chip(r);
