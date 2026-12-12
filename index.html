@@ -4479,6 +4479,9 @@ function itemSecHtml(it, sec, used) {
       else mini += "<span><b>" + esc(r.v) + "</b> " + esc(r.l) + scaleBadge(r) + markD(r) + "</span>";
     });
   });
+  if (type === "active" && !used.AbilityCooldown && !(it.tooltip_sections || []).some(function (s2) { return (s2.section_attributes || []).some(function (a2) { return [].concat(a2.properties || [], a2.important_properties || [], a2.elevated_properties || []).indexOf("AbilityCooldown") >= 0; }); })) {
+    var rc = propRec(it, "AbilityCooldown"); if (rc && parseFloat(rc.v) > 0) { used.AbilityCooldown = 1; chips = '<span class="chip" data-tip="Cooldown">' + (pIcon(rc.icon) || "⟳ ") + esc(rc.v) + "</span>" + chips; } // the game has a cooldown but leaves it out of the tooltip (Magic Carpet, Knockdown, Echo Shard, Shadow Weave): the chip anyway, on the first Active section
+  }
   if (!desc && !tiles && !mini && !chips) return "";
   var title = type === "innate" ? "Innate" : type === "active" ? "Active" : "Passive";
   return '<div class="isec ' + type + '"><h4>' + title + chips + "</h4>" + desc + (tiles ? '<div class="stats">' + tiles + "</div>" : "") + (mini ? minorCase('<div class="minor">' + mini + "</div>", it.name) : "") + "</div>";
