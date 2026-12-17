@@ -5417,12 +5417,12 @@ function heroEffectIcons(x) {
   return '<span class="gheff">' + (h ? '<span class="gsp">' + imgTag(pick(h.images, ["icon_image_small", "icon_hero_card"]) || heroImg(h)) + "</span>" : "") + (ab ? '<span class="gsa">' + imgTag(itemImg(ab)) + "</span>" : "") + "</span>";
 }
 function econCard(rows) { var t = rows.filter(function (r) { return r[0] != null; }).map(function (r) { return '<div class="stat"><b>' + (r[2] ? SOUL_I(r[2] === "+s") : "") + esc(r[0]) + "</b><i>" + esc(r[1]) + "</i></div>"; }).join(""); return t ? '<div class="stats">' + t + "</div>" : ""; } // a third entry "s" (or "+s") puts the souls icon before the number
-function unlocksHtml() { // soul totals (starting souls included) for each boon
+function unlocksHtml(onBoons) { // soul totals (starting souls included) for each boon; onBoons: the Boons card, which names the list for what it is and says where the count starts
   var U = state.mc && state.mc.soul_unlocks; if (!U || !U.length) return "";
   var st = (state.mc.economy && state.mc.economy.starting_souls) || 0, f = function (n) { return Number(n + st).toLocaleString(); };
   var bo = U.filter(function (u) { return u.PowerIncrease; });
-  return '<div class="grh">Boons at</div><div class="sul" style="grid-template-rows:repeat(' + Math.ceil(bo.length / 4) + ',auto)">' + bo.map(function (u, i) { return "<span><i>" + (i + 1) + "</i>" + f(u.RequiredSouls) + "</span>"; }).join("") + "</div>" +
-    "";
+  return '<div class="grh">' + (onBoons ? "Total souls for each boon" : "Boons at") + '</div><div class="sul" style="grid-template-rows:repeat(' + Math.ceil(bo.length / 4) + ',auto)">' + bo.map(function (u, i) { return "<span><i>" + (i + 1) + "</i>" + f(u.RequiredSouls) + "</span>"; }).join("") + "</div>" +
+    (onBoons ? '<div class="gsft">Counted from the start of the match, including the ' + Number(st).toLocaleString() + " souls you start with.</div>" : "");
 }
 function laneHtml() { // the order you fight through a lane, top to bottom
   var M = state.mc || {}, f = function (n) { return n == null ? "" : Number(n).toLocaleString(); };
@@ -5514,6 +5514,7 @@ var SOUL_P = SOUL_SVG.match(/<path[^>]*>/)[0], SOUL_I = function (plus) { return
 var BUFF_TILE = { "Spirit Power": "big", "Fire Rate": "big wtile", "Max Stamina": "big btile", "Max Health": "big htile" }; // map buff cards in the colour of what they boost: spirit purple, gun orange, stamina blue, health green
 var OBJ_SPLIT = '<div class="gsft">40% of the bounty is shared by the heroes nearby when it falls; the other 60% is split across the whole team.</div>'; // Nov 29, 2026 patch (was 25%)
 function mechHtml(g) { // the numbers behind a map term, from the game data
+  if (g.k === "boons") return unlocksHtml(true); // the one Scaling term with game-data numbers
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
   var E = M.economy || {};
   if (g.k === "souls") return unlocksHtml();
