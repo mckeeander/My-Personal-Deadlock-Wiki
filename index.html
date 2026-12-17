@@ -4821,7 +4821,7 @@ var GLOSS = [
 
   { k: "spirit-power", c: "scale", t: "Spirit Power", a: ["spirit power"], d: "The stat that makes abilities stronger. You gain it from [[boons|boons]], spirit items, [[investment|spirit shop spending]] and golden statues on the map. Any number with a ★ badge grows with it; see [[scaling|Scaling]]." },
   { k: "scaling", c: "scale", t: "Scaling (★ ×0.6)", a: ["scaling", "spirit scaling"], d: "The ★ ×N badge on a stat is its spirit scaling: final value = base + Spirit Power × N. For example, 22 damage per second with ×0.6 at 50 Spirit Power becomes 22 + 50 × 0.6 = 52. Some stats grow per [[boons|boon]] instead, shown as “+X / boon”." },
-  { k: "souls", c: "econ", t: "Souls", a: ["souls", "soul"], d: "Deadlock’s currency and experience in one. You earn them from troopers, heroes, objectives and more, and spend them in the shop. Your total souls unlock abilities, ability points and [[boons|boons]], shown below. You start with {start}.{abilities}" },
+  { k: "souls", c: "econ", t: "Souls", a: ["souls", "soul"], d: "Deadlock’s currency and experience in one. You earn them from troopers, heroes, objectives and more, and spend them in the shop. Your total souls unlock abilities, ability points and [[boons|boons]] (the Boons card lists how many souls each one takes). You start with {start}.{abilities}" },
   { k: "boons", c: "scale", t: "Boons", a: ["boon", "boons"], d: "Each level-up grants a boon, which raises base health, bullet damage, melee damage and Spirit Power by set amounts per hero (the “+X / boon” values on hero pages). You can reach 35 boons." },
   { k: "ability-points", c: "scale", t: "Ability points & tiers", a: ["ability points", "ability point"], d: "Level-ups also give ability points. Each ability has three upgrade tiers costing 1, 2 and 5 points (8 in total), shown as ◆1, ◆2 and ◆5. Your ultimate unlocks at 3,800 souls (level 7)." },
   { k: "investment", c: "scale", t: "Shop investment bonus", a: ["investment", "investment bonus"], d: "Spending souls in one shop category gives free stats on top of the items themselves: weapon spending raises weapon damage, spirit spending raises Spirit Power, and vitality spending raises health. The bonus steps up as your total in that category grows." },
@@ -5517,7 +5517,7 @@ function mechHtml(g) { // the numbers behind a map term, from the game data
   if (g.k === "boons") return unlocksHtml(true); // the one Scaling term with game-data numbers
   var M = state.mc; if (!M || (g.c !== "map" && g.c !== "econ")) return "";
   var E = M.economy || {};
-  if (g.k === "souls") return unlocksHtml();
+  if (g.k === "souls") return ""; // the boon list lives on the Boons card
   if (g.k === "healing-snacks") return ((M.snack || {}).heal_sec ? '<div class="chips gch"><div class="g"><span class="chip" data-tip="Heal duration">' + pIcon(GP + "duration.svg") + esc(M.snack.heal_sec) + "s</span></div></div>" : "") + '<div class="stats"><div class="stat big htile"><b>' + HEAL_I() + '14%</b><i>Max health healed</i></div></div>'; // 14%: Oct 30, 2026 patch (was 10%)
   if (g.k === "shop") { var SH = M.shop || {}; return econCard((SH.tier_prices || []).map(function (v, i) { return [Number(v).toLocaleString(), "Tier " + (i + 1), "s"]; })) + (SH.sell_ratio != null ? '<div class="minor"><span><b>' + Math.round(SH.sell_ratio * 100) + "%</b> Sell-back value</span></div>" : ""); }
   if (g.k === "kill-bounty") return econCard([[E.first_kill_bonus != null ? String(E.first_kill_bonus) : null, "First kill of the match", "+s"], [E.killer_assist_ratio != null ? "×" + E.killer_assist_ratio : null, "Killer’s share vs an assist"], [E.assist_window_sec != null ? E.assist_window_sec + "s" : null, "Assist window"]]) +
@@ -5937,9 +5937,9 @@ function showBack(hero, y, stat) { // stat: the pop-up you followed a hero from,
   b.innerHTML = "‹ Back to " + esc(h.name) + '<span class="bx" aria-label="Dismiss">×</span>';
   b.hidden = false; b.classList.remove("in"); void b.offsetWidth; b.classList.add("in");
 }
-function showBackSearch(q) { // after opening a hero or ability from search: a pill back to the same results
+function showBackSearch(q, from) { // after opening a hero or ability from search: a pill back to the same results; from: the page you searched from, put back under them
   var b = $("backpill"); if (!b) return;
-  BACK = { search: q };
+  BACK = { search: q, from: from || null };
   b.innerHTML = "‹ Back to search" + '<span class="bx" aria-label="Dismiss">×</span>';
   b.hidden = false; b.classList.remove("in"); void b.offsetWidth; b.classList.add("in");
 }
@@ -5985,7 +5985,10 @@ $("backpill").onclick = function (e) {
     return;
   }
   slideBack(function () {
-    if (bk.search != null) { showSearch(bk.search); return; }
+    if (bk.search != null) { // the results again, over the page you searched from (not the hero you opened), so leaving search goes back there
+      var f0 = bk.from; if (f0) { state.tab = f0.tab; state.hero = f0.hero; state.from = null; setTabsUI(f0.tab); render(); window.scrollTo(0, f0.y); }
+      showSearch(bk.search); return;
+    }
     state.tab = "heroes"; state.from = null; setTabsUI("heroes"); renderHero(bk.hero); window.scrollTo(0, bk.y);
     if (bk.stat) setTimeout(function () { if (bk.stat.same) openSameOn(bk.stat.same); else statSheet(bk.stat.sk, bk.stat.st, document.querySelector("#stats1 .scs." + bk.stat.cat)); }, 180);
   });
@@ -6033,7 +6036,7 @@ function leaveToHome() { // the lit header button, tapped again: back to the rea
 function glossBack() { // back to the page the glossary was opened from (Abrams, say), then the hero list
   var f = state.glossFrom; state.glossFrom = null; if (!f) { $("brand").onclick(); return; }
   state.tab = f.tab; state.hero = f.hero; state.from = null; setTabsUI(f.tab); render(); window.scrollTo(0, f.y);
-  if (f.back) { if (f.back.search != null) showBackSearch(f.back.search); else showBack(f.back.hero, f.back.y); }
+  if (f.back) { if (f.back.search != null) showBackSearch(f.back.search, f.back.from); else showBack(f.back.hero, f.back.y); }
 }
 var TPOUT = 0;
 function topPill() { // glossary: a round ↑ on the right once you've scrolled past the category cards, and "‹ Back to Abrams" when you came from somewhere
@@ -6177,8 +6180,8 @@ $("sarea").addEventListener("click", function (e) {
   if (!sr) return;
   var kind = sr.getAttribute("data-kind");
   if (kind === "item" || kind === "term") { openResult(sr); return; } // these open as a sheet over the results
-  var q = state.sq; $("sq").blur();
-  slideForward(function () { endSearch(false); openResult(sr); showBackSearch(q); });
+  var q = state.sq, from = { tab: state.tab, hero: state.hero, y: SEARCH_Y }; $("sq").blur();
+  slideForward(function () { endSearch(false); openResult(sr); showBackSearch(q, from); });
 });
 // A short burst on every stat that changed when a tier was tapped
 function tileId(el) { // what a tile is, so it stays the same tile when an upgrade renames it ("Melee Damage" becomes "Damage") or the damage cards swap places
