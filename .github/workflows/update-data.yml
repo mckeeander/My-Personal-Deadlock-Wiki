@@ -43,6 +43,19 @@ jobs:
           python3 tools/keepdeps.py prev data
           date -u +"%Y-%m-%dT%H:%M:%SZ" > data/updated.txt
 
+      - name: Game text (deadlock-wiki/deadlock-data)
+        # the wiki's data repo on GitHub, used here and by Patch notes and powerups below. New items can reach the API before their
+        # names and descriptions do; tools/itemtext.py fills those in from the game's text file (or from yesterday's copy if this
+        # clone fails). Before Record revisions, so filled-in text isn't recorded as a change.
+        if: steps.download.outcome == 'success'
+        continue-on-error: true
+        run: |
+          (
+            git clone -q --depth 1 --filter=blob:none --sparse https://github.com/deadlock-wiki/deadlock-data /tmp/deadlock-data
+            git -C /tmp/deadlock-data sparse-checkout set --no-cone /data/changelogs/wiki/ /data/json/ /data/localizations/english.json
+          ) || true
+          python3 tools/itemtext.py prev data /tmp/deadlock-data/data/localizations/english.json
+
       - name: Record revisions
         continue-on-error: true
         run: |
@@ -76,8 +89,6 @@ jobs:
         # site's bot check doesn't apply. Only two folders are fetched; a failure leaves the last good copies.
         continue-on-error: true
         run: |
-          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/deadlock-wiki/deadlock-data /tmp/deadlock-data
-          git -C /tmp/deadlock-data sparse-checkout set --no-cone /data/changelogs/wiki/ /data/json/ /data/localizations/english.json
           python3 tools/wikidata.py /tmp/deadlock-data
 
       - name: Popular items (Deadlock API match statistics)
