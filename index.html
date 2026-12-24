@@ -239,6 +239,7 @@ body.reveal .credits{opacity:0}.credits{transition:opacity .5s ease}
 .it2 img{width:34px;height:34px;object-fit:contain;flex:none;border-radius:4px;background:var(--panel2)}
 /* category-coloured ring on each item, matching item references on hero pages */
 .tl.weapon .it2 img{box-shadow:0 0 0 1.5px var(--weapon)}.tl.vitality .it2 img{box-shadow:0 0 0 1.5px var(--vital)}.tl.spirit .it2 img{box-shadow:0 0 0 1.5px var(--spirit)}
+.it2 div{min-width:0;overflow-wrap:anywhere} /* a long name wraps instead of running over its neighbour */
 .it2 em{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:.06em}
 .chips{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
 .chips .g{display:flex;gap:6px;flex-wrap:wrap}
@@ -1305,6 +1306,14 @@ var SELS = {};    // every hero's choices, kept while you move between tabs, sea
 function prettify(k) {
   return String(k).replace(/^citadel_ability_|^citadel_weapon_|^ability_/, "").replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 }
+// Items the game data has no display name for yet arrive named by their id (upgrade_santas_sleigh): a readable name made from it.
+// Once the data has the real name, that is used instead.
+function idName(cn) {
+  var POS = { santas: "Santa's", scrooges: "Scrooge's", winters: "Winter's", years: "Year's" }, LOW = { a: 1, an: 1, and: 1, "in": 1, "for": 1, of: 1, the: 1, to: 1 };
+  return String(cn).replace(/^upgrade_/, "").split("_").map(function (w, i) { return POS[w] || (i && LOW[w] ? w : w.charAt(0).toUpperCase() + w.slice(1)); }).join(" ").replace(/ a (Milking|Laying)\b/, " a-$1");
+}
+// the seasonal event an item belongs to ("christmas"), from the folder its art is in; "" for the regular shop
+function seasonOf(it) { var m = /\/items\/seasonal\/([a-z0-9_]+)\//i.exec(it.shop_image || it.image || ""); return m ? m[1].toLowerCase() : ""; }
 function nameOf(it) { return it.name || prettify(it.class_name); }
 // One colour rule for the whole site: a stat's category colour, and nothing else.
 // Orange = weapon (gun, melee, bullet resist, fire rate), purple = spirit, green = vitality (healing, health, movement).
@@ -1478,6 +1487,7 @@ function load() {
 function index() {
   state.byClass = {}; state.byName = {}; state.sidx = null;
   state.items.forEach(function (it) {
+    if (it.type === "upgrade" && it.class_name && (!it.name || it.name === it.class_name)) it.name = idName(it.class_name);
     if (it.class_name) state.byClass[it.class_name] = it;
     if (it.type === "upgrade" && it.name) state.byName[String(it.name).toLowerCase()] = it.class_name;
   });
@@ -2622,6 +2632,7 @@ function noteHtml(txt, own) {
 }
 var NICON = {
   notes: '<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 8h6M9 12h6M9 16h4"/>',
+  season: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>', // a snowflake
   brawl: '<path d="M21 3v5l-11 9-4 4-3-3 4-4 9-11zM5 13l6 6M14.3 17.3L18 21l3-3-3.7-3.7M10 5.5L8 3H3v5l3 2.5"/>',
   inter: '<path d="M4 7h3a1 1 0 0 0 1-1V5a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1a2 2 0 0 0-4 0v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a2 2 0 0 0 0-4H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>' };
 function rowSvg(d, c) { return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
@@ -4387,28 +4398,36 @@ function slotOf(it) { return String(it.item_slot_type || "").toLowerCase(); }
 function renderShop(slot) {
   var q = state.q.toLowerCase();
   var shop = state.items.filter(function (it) { return it.type === "upgrade" && slotOf(it) === slot && it.shopable !== false && !it.disabled; });
-  var tiers = {};
+  var tiers = {}, seasons = {}, found = 0; // seasonal event items (Christmas) get a collapsed section of their own, tiered like the shop
   shop.forEach(function (it) {
     if (q && String(it.name).toLowerCase().indexOf(q) < 0) return;
-    var t = it.item_tier || 0; (tiers[t] = tiers[t] || []).push(it);
+    var t = it.item_tier || 0, sn = seasonOf(it), into = sn ? (seasons[sn] = seasons[sn] || {}) : tiers;
+    (into[t] = into[t] || []).push(it); found++;
   });
   var html = statusLine() + (q ? "" : bonusCard(slot));
   var brawl = "", nb = 0; // $9,999 items only exist in Street Brawl, so they sit in a collapsed section at the end
-  Object.keys(tiers).sort(function (a, b) { return a - b; }).forEach(function (t) {
-    var arr = tiers[t].sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  function tierRow(t, arr) {
+    arr.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
     var cost = ["", "I", "II", "III", "IV", "V"][t] || (arr[0].cost ? Number(arr[0].cost).toLocaleString() : "T" + t); // the tier as a roman numeral
-    var sb = Number(arr[0].cost) === 9999, out = html; if (sb) { html = ""; nb += arr.length; }
-    html += '<div class="trow"><div class="tc ' + slot + '"><span>' + esc(cost) + '</span></div><div class="tl ' + slot + '">';
-    arr.forEach(function (it) {
-      html += '<button class="it2" data-item="' + esc(it.class_name) + '">' + imgTag(itemArt(it), itemImg(it)) + "<div>" + esc(nameOf(it)) + (it.is_active_item ? " <em>ACTIVE</em>" : "") + "</div></button>";
-    });
-    html += "</div></div>";
-    if (sb) { brawl += html; html = out; }
+    return '<div class="trow"><div class="tc ' + slot + '"><span>' + esc(cost) + '</span></div><div class="tl ' + slot + '">' + arr.map(function (it) {
+      return '<button class="it2" data-item="' + esc(it.class_name) + '">' + imgTag(itemArt(it), itemImg(it)) + "<div>" + esc(nameOf(it)) + (it.is_active_item ? " <em>ACTIVE</em>" : "") + "</div></button>";
+    }).join("") + "</div></div>";
+  }
+  function byTier(o) { return Object.keys(o).sort(function (a, b) { return a - b; }); }
+  byTier(tiers).forEach(function (t) {
+    var row = tierRow(t, tiers[t]);
+    if (Number(tiers[t][0].cost) === 9999) { brawl += row; nb += tiers[t].length; } else html += row;
   });
-  if (brawl) html += '<details class="notes sbx"' + (state.sbOpen ? " open" : "") + ">" + nsum("Street Brawl only", "brawl", nb) + brawl + "</details>"; // same row style as Notes and Interactions
-  if (!Object.keys(tiers).length) html += '<p class="status">Nothing matched. If this stays empty, tap Refresh now.</p>';
+  var SO = state.seasonOpen = state.seasonOpen || {};
+  Object.keys(seasons).sort().forEach(function (sn) {
+    var n = 0, rows = byTier(seasons[sn]).map(function (t) { n += seasons[sn][t].length; return tierRow(t, seasons[sn][t]); }).join("");
+    html += '<details class="notes sbx" data-season="' + esc(sn) + '"' + (q || SO[sn] ? " open" : "") + ">" + nsum(esc(prettify(sn)), "season", n) + rows + "</details>";
+  });
+  if (brawl) html += '<details class="notes sbx" data-brawl' + (state.sbOpen ? " open" : "") + ">" + nsum("Street Brawl only", "brawl", nb) + brawl + "</details>"; // same row style as Notes and Interactions
+  if (!found) html += '<p class="status">Nothing matched. If this stays empty, tap Refresh now.</p>';
   $("main").innerHTML = html;
-  var sbx = document.querySelector("#main .sbx"); if (sbx) sbx.addEventListener("toggle", function () { state.sbOpen = sbx.open; });
+  var sbx = document.querySelector("#main .sbx[data-brawl]"); if (sbx) sbx.addEventListener("toggle", function () { state.sbOpen = sbx.open; });
+  document.querySelectorAll("#main .sbx[data-season]").forEach(function (d) { d.addEventListener("toggle", function () { if (!q) SO[d.getAttribute("data-season")] = d.open; }); });
   bindCommon();
 }
 var SOUL_LBL = { "Souls per Minute": "per Minute", "Soul Value per Minute": "Egg Value per Minute" };
